@@ -1,0 +1,30 @@
+name: Sync npm package
+
+on:
+  schedule:
+    - cron: '23 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/sync.yml'
+      - 'scripts/sync.sh'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: npm-package-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - id: sync
+        run: bash scripts/sync.sh
+      - name: Publish snapshot
+        run: git push origin HEAD:main
+        if: steps.sync.outputs.changed == 'true'

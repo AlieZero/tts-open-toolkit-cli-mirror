@@ -1,0 +1,1386 @@
+{
+  "module": "document",
+  "schemaVersion": 2,
+  "defaults": {
+    "responseOmitFields": [],
+    "enumMappings": {},
+    "sources": [],
+    "routing": {
+      "strategy": "account-site"
+    }
+  },
+  "interfaces": [
+    {
+      "id": "GET:/api/v1/document/detail",
+      "command": [
+        "document",
+        "get"
+      ],
+      "description": "Get a Partner Center document body and metadata",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/document/detail",
+        "auth": "optional",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/GetDocumentDetailRequest"
+        },
+        "query": {
+          "fields": [
+            "document_id",
+            "workspace_id"
+          ],
+          "required": [
+            "document_id"
+          ]
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {
+          "workspace_id": "3"
+        },
+        "descriptions": {
+          "input.document_id": "PC source document ID or document_path; numeric strings select an internal document ID",
+          "input.workspace_id": "Workspace ID as an int64 decimal string; defaults to 3"
+        },
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/GetDocumentDetailResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "consequence": "Read the PC document body and metadata.",
+          "effect": "read",
+          "level": "L1",
+          "requiresConfirmation": false,
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "A server-visible PC document; anonymous reads are allowed, with a valid Toolkit OAuth token attached only when available"
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "code=0 indicates success; data contains content, title, update_time and document metadata",
+            "redirect_document_path is metadata and does not trigger an automatic request"
+          ]
+        },
+        "runtimeNote": "PC document detail only. 2026-11-20 user-confirmed knowledge policy allows anonymous document reads: omit Authorization without a valid token, retain Toolkit/PPE headers, and do not refresh or log in. Anonymous visibility and deployed behavior remain unverified this session. Feishu Docx/Wiki bodies require a separately authorized Feishu document tool."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-4",
+          "contract-source-5",
+          "contract-source-1"
+        ],
+        "ownership": {
+          "source": "contract-source-5",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetDocumentDetail",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-route-admission-and-environment-verification"
+        ]
+      }
+    },
+    {
+      "id": "GET:/api/v1/document/api_meta",
+      "command": [
+        "document",
+        "api-meta",
+        "get"
+      ],
+      "description": "Get OpenAPI document metadata",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/document/api_meta",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/developer__open_serv_GetDocumentAPIMetaRequest"
+        },
+        "query": {
+          "fields": [
+            "document_id",
+            "src_document_id",
+            "workspace_id"
+          ],
+          "required": [
+            "src_document_id"
+          ]
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/developer__open_serv_GetDocumentAPIMetaResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "consequence": "Read the metadata of the API document.",
+          "effect": "read",
+          "level": "L1",
+          "requiresConfirmation": false,
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": []
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": []
+        },
+        "runtimeNote": null
+      },
+      "compatibility": [
+        {
+          "catalog": "oauth",
+          "name": "document-api-meta",
+          "order": 5,
+          "methodName": "documentApiMeta"
+        }
+      ],
+      "provenance": {
+        "sources": [
+          "contract-source-3",
+          "contract-source-2",
+          "contract-source-6",
+          "contract-source-4",
+          "contract-source-5"
+        ],
+        "ownership": {
+          "source": "contract-source-2",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetDocumentAPIMeta",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "field-meaning-and-policy-review",
+          "normalized-input-schema",
+          "normalized-output-schema",
+          "outcomes-and-result-judges",
+          "permissions-and-prerequisites"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "GetDocumentDetailRequest": {
+      "type": "object",
+      "required": [
+        "document_id"
+      ],
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "pattern": "\\S",
+          "x-binding": {
+            "api.query": "document_id"
+          },
+          "x-proto-type": "string",
+          "description": "Document locator: if the backend can parse it as int64, query by the internal DocumentId; otherwise, query by the original SrcDocumentId. Keep it as a string; do not truncate large integers in the CLI.",
+          "x-description-status": "verified",
+          "x-description-sources": [
+            "contract-source-4",
+            "contract-source-9",
+            "contract-source-8"
+          ]
+        },
+        "workspace_id": {
+          "type": "string",
+          "pattern": "^-?[0-9]+$",
+          "x-binding": {
+            "api.query": "workspace_id"
+          },
+          "x-proto-type": "string",
+          "description": "The document's workspace ID as a decimal int64 string. The backend parses it independently and passes it to the document RPC. Toolkit defaults to 3; the user may explicitly override it.",
+          "x-description-status": "verified",
+          "x-description-sources": [
+            "contract-source-4",
+            "contract-source-9",
+            "contract-source-8"
+          ]
+        }
+      },
+      "x-source": "contract-source-4"
+    },
+    "GetDocumentDetailResponse": {
+      "type": "object",
+      "required": [
+        "code",
+        "message",
+        "data"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-proto-type": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/DocumentDetail"
+        }
+      },
+      "x-source": "contract-source-4"
+    },
+    "DocumentDetail": {
+      "type": "object",
+      "required": [
+        "title",
+        "content",
+        "update_time",
+        "view_count",
+        "is_api_doc"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        },
+        "update_time": {
+          "type": "string",
+          "description": "Document update time in milliseconds as a decimal string"
+        },
+        "view_count": {
+          "type": "integer",
+          "x-proto-type": "int64"
+        },
+        "prev_document_id": {
+          "type": "string"
+        },
+        "prev_document_path": {
+          "type": "string"
+        },
+        "next_document_id": {
+          "type": "string"
+        },
+        "next_document_path": {
+          "type": "string"
+        },
+        "is_api_doc": {
+          "type": "boolean"
+        },
+        "document_id": {
+          "type": "string"
+        },
+        "doc_type": {
+          "$ref": "#/$defs/DocumentDetailType",
+          "description": "Protocol values for DocType; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-status": "protocol-documented",
+          "x-description-sources": [
+            "contract-source-4",
+            "contract-source-7"
+          ]
+        },
+        "keywords": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/DocumentKeyword"
+          }
+        },
+        "redirect_document_path": {
+          "type": "string",
+          "description": "Source comment: when this field has a value, the frontend uses it to redirect.",
+          "x-description-status": "source-comment",
+          "x-description-sources": [
+            "contract-source-4",
+            "contract-source-7"
+          ]
+        }
+      },
+      "x-source": "contract-source-4"
+    },
+    "DocumentDetailType": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        10
+      ],
+      "x-protocol-enum": [
+        {
+          "symbol": "DOC_TYPE_UNKNOWN",
+          "value": 0,
+          "description": "Unknown document type"
+        },
+        {
+          "symbol": "DOC_TYPE_API_DOC",
+          "value": 1,
+          "description": "API documentation"
+        },
+        {
+          "symbol": "DOC_TYPE_NORMAL",
+          "value": 2,
+          "description": "General document"
+        },
+        {
+          "symbol": "DOC_TYPE_CHANGELOG",
+          "value": 3,
+          "description": "Changelog"
+        },
+        {
+          "symbol": "DOC_TYPE_API_NORMAL",
+          "value": 10,
+          "description": "General API explanatory document (also marked as is_api_doc by the backend)"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-source": "contract-source-4",
+      "x-business-mapping-sources": [
+        "contract-source-4",
+        "contract-source-7"
+      ],
+      "description": "Protocol values for DocType; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "DocumentKeyword": {
+      "type": "object",
+      "properties": {
+        "keyword": {
+          "type": "string"
+        },
+        "font_color": {
+          "type": "string"
+        },
+        "background_color": {
+          "type": "string"
+        }
+      },
+      "x-source": "contract-source-4"
+    },
+    "developer__open_serv_APIAuthType": {
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "type": "integer",
+      "x-source": "contract-source-4",
+      "x-protocol-enum": [
+        {
+          "symbol": "API_Auth_Type_Unknown",
+          "value": 0,
+          "description": "Unknown API authorization type"
+        },
+        {
+          "symbol": "API_Auth_Type_Seller_Auth",
+          "value": 1,
+          "description": "Seller authorization"
+        },
+        {
+          "symbol": "API_Auth_Type_Creator_Auth",
+          "value": 2,
+          "description": "Creator authorization"
+        },
+        {
+          "symbol": "API_Auth_Type_Unset_Auth",
+          "value": 3,
+          "description": "No seller/creator authorization required"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-4",
+        "contract-source-7"
+      ],
+      "description": "Protocol values for APIAuthType; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__open_serv_AuthPackageMetaInfo": {
+      "properties": {
+        "auth_info": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "auth_info_starling_key": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "auth_type": {
+          "$ref": "#/$defs/developer__open_serv_APIAuthType",
+          "x-binding": {},
+          "x-description-status": "protocol-documented",
+          "x-proto-type": "enum",
+          "description": "Protocol values for APIAuthType; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-sources": [
+            "contract-source-4",
+            "contract-source-7"
+          ]
+        },
+        "create_time": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "int64"
+        },
+        "data_source_list": {
+          "items": {
+            "$ref": "#/$defs/developer__open_serv_AuthScopeDataSource"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "enum"
+        },
+        "launch_time": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "int64"
+        },
+        "operator": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "package_description": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "package_description_starling_key": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "package_id": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "int32"
+        },
+        "package_name": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "package_name_starling_key": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "package_status": {
+          "$ref": "#/$defs/developer__open_serv_AuthPackageStatus",
+          "x-binding": {},
+          "x-description-status": "protocol-documented",
+          "x-proto-type": "enum",
+          "description": "Protocol values for AuthPackageStatus; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-sources": [
+            "contract-source-4",
+            "contract-source-7"
+          ]
+        },
+        "package_type": {
+          "$ref": "#/$defs/developer__open_serv_AuthPackageType",
+          "x-binding": {},
+          "x-description-status": "protocol-documented",
+          "x-proto-type": "enum",
+          "description": "Protocol values for AuthPackageType; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-sources": [
+            "contract-source-4",
+            "contract-source-7"
+          ]
+        },
+        "scope_key": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "scope_tags": {
+          "items": {
+            "$ref": "#/$defs/developer__open_serv_AuthScopeTag"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "enum"
+        },
+        "update_time": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "int64"
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-4"
+    },
+    "developer__open_serv_AuthPackageStatus": {
+      "enum": [
+        0,
+        100,
+        200
+      ],
+      "type": "integer",
+      "x-source": "contract-source-4",
+      "x-protocol-enum": [
+        {
+          "symbol": "Package_Status_Unknown",
+          "value": 0,
+          "description": "Unknown permission package status"
+        },
+        {
+          "symbol": "Package_Status_Draft",
+          "value": 100,
+          "description": "Draft"
+        },
+        {
+          "symbol": "Package_Status_Active",
+          "value": 200,
+          "description": "In effect"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-4",
+        "contract-source-7"
+      ],
+      "description": "Protocol values for AuthPackageStatus; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__open_serv_AuthPackageType": {
+      "enum": [
+        0,
+        100,
+        200,
+        300,
+        400
+      ],
+      "type": "integer",
+      "x-source": "contract-source-4",
+      "x-protocol-enum": [
+        {
+          "symbol": "Auth_Package_Type_Unknown",
+          "value": 0,
+          "description": "Unknown permission package type"
+        },
+        {
+          "symbol": "Auth_Package_Type_Public",
+          "value": 100,
+          "description": "Public permission package"
+        },
+        {
+          "symbol": "Auth_Package_Type_Custom",
+          "value": 200,
+          "description": "Custom permission package"
+        },
+        {
+          "symbol": "Auth_Package_Type_Private",
+          "value": 300,
+          "description": "Private permission package"
+        },
+        {
+          "symbol": "Auth_Package_Type_Internel",
+          "value": 400,
+          "description": "Internal permission package"
+        }
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-4",
+        "contract-source-7",
+        "contract-source-10"
+      ],
+      "description": "Business values for AuthPackageType; checked against frontend display/consumption and the backend protocol."
+    },
+    "developer__open_serv_AuthScopeDataSource": {
+      "enum": [
+        0,
+        100,
+        200
+      ],
+      "type": "integer",
+      "x-source": "contract-source-4",
+      "x-protocol-enum": [
+        {
+          "symbol": "Auth_Scope_Data_Source_Unknown",
+          "value": 0,
+          "description": "Unknown Scope data source"
+        },
+        {
+          "symbol": "Auth_Scope_Data_Source_Tiktok_Shop",
+          "value": 100,
+          "description": "TikTok Shop"
+        },
+        {
+          "symbol": "Auth_Scope_Data_Source_FBT",
+          "value": 200,
+          "description": "FBT"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-4",
+        "contract-source-7"
+      ],
+      "description": "Protocol values for AuthScopeDataSource; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__open_serv_AuthScopeTag": {
+      "enum": [
+        0,
+        100
+      ],
+      "type": "integer",
+      "x-source": "contract-source-4",
+      "x-protocol-enum": [
+        {
+          "symbol": "Auth_Scope_Tag_Unknown",
+          "value": 0,
+          "description": "No Scope tag assigned"
+        },
+        {
+          "symbol": "Auth_Scope_Tag_Sensitive_Data",
+          "value": 100,
+          "description": "Scope with sensitive data"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-4",
+        "contract-source-7"
+      ],
+      "description": "Protocol values for AuthScopeTag; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__open_serv_DocumentAPIMeta": {
+      "properties": {
+        "api_basic_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "api_meta_origin": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "document_api_meta": {
+          "$ref": "#/$defs/developer__open_serv_DocumentAPIMetaData",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "document_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "next_document_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "prev_document_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "redirect_document_path": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "source_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: api_basic.source_id; string to preserve int64 precision",
+          "x-description-sources": [
+            "contract-source-4",
+            "contract-source-7"
+          ]
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-4"
+    },
+    "developer__open_serv_DocumentAPIMetaAPIAuthInfo": {
+      "properties": {
+        "package": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "package_type": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-4"
+    },
+    "developer__open_serv_DocumentAPIMetaData": {
+      "properties": {
+        "api_auth_info_list": {
+          "items": {
+            "$ref": "#/$defs/developer__open_serv_DocumentAPIMetaAPIAuthInfo"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "api_auth_info_sheet": {
+          "$ref": "#/$defs/developer__open_serv_DocumentAPIMetaSheet",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "api_request_body_sheet": {
+          "$ref": "#/$defs/developer__open_serv_DocumentAPIMetaSheet",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "api_request_header_sheet": {
+          "$ref": "#/$defs/developer__open_serv_DocumentAPIMetaSheet",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "api_request_path_sheet": {
+          "$ref": "#/$defs/developer__open_serv_DocumentAPIMetaSheet",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "api_request_query_sheet": {
+          "$ref": "#/$defs/developer__open_serv_DocumentAPIMetaSheet",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "api_response_sheet": {
+          "$ref": "#/$defs/developer__open_serv_DocumentAPIMetaSheet",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "document_path": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "dynamic_configuration": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "type": "object",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "env_desc": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "error_code_list": {
+          "items": {
+            "$ref": "#/$defs/developer__open_serv_DocumentAPIMetaErrorCode"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "error_code_sheet": {
+          "$ref": "#/$defs/developer__open_serv_DocumentAPIMetaSheet",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "interface_path": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "is_post_method": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "bool"
+        },
+        "is_request_body_exist": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "bool"
+        },
+        "is_request_path_exist": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "bool"
+        },
+        "is_request_query_exist": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "bool"
+        },
+        "is_shop_chiper_exist": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "bool"
+        },
+        "is_v2": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "bool"
+        },
+        "method": {
+          "$ref": "#/$defs/developer__open_serv_Method",
+          "x-binding": {},
+          "x-description-status": "protocol-documented",
+          "x-proto-type": "enum",
+          "description": "Protocol values for Method; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-sources": [
+            "contract-source-4",
+            "contract-source-7"
+          ]
+        },
+        "query": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "request_body": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "request_body_param": {
+          "items": {
+            "$ref": "#/$defs/developer__open_serv_DocumentAPIMetaParam"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "request_header_param": {
+          "items": {
+            "$ref": "#/$defs/developer__open_serv_DocumentAPIMetaParam"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "request_path_param": {
+          "items": {
+            "$ref": "#/$defs/developer__open_serv_DocumentAPIMetaParam"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "request_query_param": {
+          "items": {
+            "$ref": "#/$defs/developer__open_serv_DocumentAPIMetaParam"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "response_body": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "response_param": {
+          "items": {
+            "$ref": "#/$defs/developer__open_serv_DocumentAPIMetaParamWithExample"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "sample_code": {
+          "items": {
+            "$ref": "#/$defs/developer__open_serv_SampleCode"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "scenario": {
+          "$ref": "#/$defs/developer__open_serv_Scenario",
+          "x-binding": {},
+          "x-description-status": "protocol-documented",
+          "x-proto-type": "enum",
+          "description": "Protocol values for Scenario; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-sources": [
+            "contract-source-4",
+            "contract-source-7"
+          ]
+        },
+        "scope_list": {
+          "items": {
+            "$ref": "#/$defs/developer__open_serv_AuthPackageMetaInfo"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "title": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "title_list": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-4"
+    },
+    "developer__open_serv_DocumentAPIMetaErrorCode": {
+      "properties": {
+        "code": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "msg": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-4"
+    },
+    "developer__open_serv_DocumentAPIMetaParam": {
+      "properties": {
+        "desc": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "name": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "required": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "type": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-4"
+    },
+    "developer__open_serv_DocumentAPIMetaParamWithExample": {
+      "properties": {
+        "desc": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "example": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "name": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "required": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "type": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-4"
+    },
+    "developer__open_serv_DocumentAPIMetaSheet": {
+      "properties": {
+        "header_list": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "value_sheet": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-4"
+    },
+    "developer__open_serv_GetDocumentAPIMetaRequest": {
+      "properties": {
+        "document_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "src_document_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "workspace_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-4"
+    },
+    "developer__open_serv_GetDocumentAPIMetaResponse": {
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "int32"
+        },
+        "data": {
+          "$ref": "#/$defs/developer__open_serv_DocumentAPIMeta",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "message": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "data"
+      ],
+      "type": "object",
+      "x-source": "contract-source-4"
+    },
+    "developer__open_serv_Method": {
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "type": "integer",
+      "x-source": "contract-source-4",
+      "x-protocol-enum": [
+        {
+          "symbol": "POST",
+          "value": 1,
+          "description": "POST"
+        },
+        {
+          "symbol": "GET",
+          "value": 2,
+          "description": "GET"
+        },
+        {
+          "symbol": "PUT",
+          "value": 3,
+          "description": "PUT"
+        },
+        {
+          "symbol": "DELETE",
+          "value": 4,
+          "description": "DELETE"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-4",
+        "contract-source-7"
+      ],
+      "description": "Protocol values for Method; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__open_serv_SampleCode": {
+      "properties": {
+        "key": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "label": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "language": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "value": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-4"
+    },
+    "developer__open_serv_Scenario": {
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        100
+      ],
+      "type": "integer",
+      "x-source": "contract-source-4",
+      "x-protocol-enum": [
+        {
+          "symbol": "ScenarioUnknown",
+          "value": 0,
+          "description": "Unknown API scenario"
+        },
+        {
+          "symbol": "ScenarioShop",
+          "value": 1,
+          "description": "Shop"
+        },
+        {
+          "symbol": "ScenarioSeller",
+          "value": 2,
+          "description": "Seller"
+        },
+        {
+          "symbol": "ScenarioAPP",
+          "value": 3,
+          "description": "App"
+        },
+        {
+          "symbol": "ScenarioCreator",
+          "value": 4,
+          "description": "Creator"
+        },
+        {
+          "symbol": "ScenarioSelectedProduct",
+          "value": 5,
+          "description": "Product selection"
+        },
+        {
+          "symbol": "ScenarioAsset",
+          "value": 6,
+          "description": "Creative asset"
+        },
+        {
+          "symbol": "ScenarioAccount",
+          "value": 7,
+          "description": "Account"
+        },
+        {
+          "symbol": "ScenarioGlobalSellingSupplier",
+          "value": 8,
+          "description": "Global Selling supplier"
+        },
+        {
+          "symbol": "ScenarioOthers",
+          "value": 100,
+          "description": "Other scenarios"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-4",
+        "contract-source-7"
+      ],
+      "description": "Protocol values for Scenario; the applicable business conditions have not yet been jointly reviewed."
+    }
+  },
+  "sources": [
+    {
+      "id": "contract-source-1",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-2",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-3",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-4",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-5",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-6",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-7",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-8",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-9",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-10",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    }
+  ]
+}

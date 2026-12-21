@@ -1,0 +1,80 @@
+openapi: 3.1.1
+info:
+  title: TikTok Shop Webhooks
+  description: OpenAPI specification for TikTok Shop webhook notifications.
+  version: 1.0.0
+components:
+  securitySchemes:
+    TikTokShopWebhookSignature:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Lowercase hex HMAC-SHA256 of `{app_key}{raw_webhook_payload}`, keyed by the app secret. Not a bearer token; no `Bearer` prefix.
+webhooks:
+  Product category change:
+    post:
+      summary: (18) Product category change
+      description: When the category of a product is changed, all apps authorized by the shop (using `shop_id`) receive this webhook. When you receive the webhook, you can get more detailed product information by using the [Get Product](get-product) API. This webhook is triggered regardless of how a product category is changed. Categories can be changed by the seller, developer, or TikTok Shop.
+      operationId: receiveProductCategoryChange18
+      security:
+        - TikTokShopWebhookSignature: []
+      parameters:
+        - name: Authorization
+          in: header
+          description: Lowercase hex HMAC-SHA256 signature of `{app_key}{raw_webhook_payload}` keyed by the app secret. Not a bearer token.
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - type: object
+                  required: []
+                  properties:
+                    type:
+                      type: integer
+                      description: The ID of the webhook type.
+                      example: 18
+                    shop_id:
+                      type: string
+                      description: The ID of the shop.
+                      example: "7494049642642441621"
+                    tts_notification_id:
+                      type: string
+                      description: The ID of the notification.
+                      example: "7327112393057371910"
+                    timestamp:
+                      type: integer
+                      description: The time when this webhook was triggered, represented by Unix timestamp.
+                      example: 1644412885
+                    data:
+                      type: object
+                      description: ""
+                      properties:
+                        product_id:
+                          type: string
+                          description: ID of the product promoted in the creator's video.
+                          example: "789078671231"
+                        previous_category_id:
+                          type: string
+                          description: The category ID of the product before the category update.
+                          example: "600001"
+                        current_category_id:
+                          type: string
+                          description: The category ID of the product after the category update.
+                          example: "600002"
+                        update_time:
+                          type: integer
+                          description: The time when this category update happens, represented by Unix timestamp.
+                          example: 1644412845
+      responses:
+        "200":
+          description: Notification accepted. Return HTTP 200 with an empty body within 3 seconds; TikTok Shop treats the notification as delivered.
+        "401":
+          description: Signature or authentication failed. Return an empty body. This is a valid semantic response but not a success acknowledgement; TikTok Shop treats it as a failed delivery and may retry per the retry schedule.
+        default:
+          description: Timeout, network failure, or any non-200 response. Delivery failed or was not acknowledged in time; TikTok Shop retries per the retry schedule.

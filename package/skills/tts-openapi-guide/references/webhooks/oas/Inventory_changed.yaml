@@ -1,0 +1,172 @@
+openapi: 3.1.1
+info:
+  title: TikTok Shop Webhooks
+  description: OpenAPI specification for TikTok Shop webhook notifications.
+  version: 1.0.0
+components:
+  securitySchemes:
+    TikTokShopWebhookSignature:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Lowercase hex HMAC-SHA256 of `{app_key}{raw_webhook_payload}`, keyed by the app secret. Not a bearer token; no `Bearer` prefix.
+webhooks:
+  Inventory changed:
+    post:
+      summary: (68) Inventory changed
+      description: |-
+        The inventory_update webhook will be triggered when any of the following events cause SKU inventory quantity changes:
+        - order_created: Order successfully placed, inventory is committed.
+        - order_canceled: Order canceled by user or seller, committed inventory is released back to available stock.
+        - order_shipped: Order shipped, committed inventory is deducted.
+        - manual_adjustment: Seller manually modifies inventory in Seller Center.
+        - api_sync: Developer updates inventory via inventory-related OpenAPIs.
+        - campaign_lock: Seller signs up for platform marketing campaigns, part of the inventory is locked.
+        - campaign_unlock: Marketing campaign ends or seller withdraws, locked inventory is released.
+        - creator_lock: Seller establishes collaboration with a creator, allocating exclusive inventory.
+        - creator_unlock: Collaboration with creator ends, locked inventory is released.
+        - system_auto_replenish: System automatically replenishes inventory (e.g., order failure due to exceptions).
+      operationId: receiveInventoryChanged68
+      security:
+        - TikTokShopWebhookSignature: []
+      parameters:
+        - name: Authorization
+          in: header
+          description: Lowercase hex HMAC-SHA256 signature of `{app_key}{raw_webhook_payload}` keyed by the app secret. Not a bearer token.
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - type: object
+                  required:
+                    - seller_open_id
+                    - type
+                    - tts_notification_id
+                    - timestamp
+                    - data
+                  properties:
+                    seller_open_id:
+                      type: string
+                      description: ""
+                    type:
+                      type: integer
+                      description: ""
+                    tts_notification_id:
+                      type: string
+                      description: ""
+                    timestamp:
+                      type: integer
+                      description: ""
+                    data:
+                      type: object
+                      description: ""
+                      required:
+                        - event_id
+                        - occurred_at
+                        - seller_id
+                        - product_id
+                        - sku_id
+                        - quantity_snapshot_after_change
+                        - change_detail
+                      properties:
+                        event_id:
+                          type: string
+                          description: ""
+                        occurred_at:
+                          type: string
+                          description: ""
+                        seller_id:
+                          type: integer
+                          description: ""
+                        product_id:
+                          type: integer
+                          description: ""
+                        sku_id:
+                          type: integer
+                          description: ""
+                        quantity_snapshot_after_change:
+                          type: object
+                          description: ""
+                          required:
+                            - total_quantity
+                            - total_available_quantity
+                            - total_committed_quantity
+                            - in_shop_quantity
+                            - campaign_locked_quantity
+                            - creator_locked_quantity
+                          properties:
+                            total_quantity:
+                              type: integer
+                              description: ""
+                            total_available_quantity:
+                              type: integer
+                              description: ""
+                            total_committed_quantity:
+                              type: integer
+                              description: ""
+                            in_shop_quantity:
+                              type: integer
+                              description: ""
+                            campaign_locked_quantity:
+                              type: integer
+                              description: ""
+                            creator_locked_quantity:
+                              type: integer
+                              description: ""
+                        change_detail:
+                          type: array
+                          description: ""
+                          items:
+                            type: object
+                            description: ""
+                            required:
+                              - idempotency_key
+                              - trigger_source
+                              - occurred_at
+                              - total_quantity_delta
+                              - available_quantity_delta
+                              - committed_quantity_delta
+                              - in_shop_quantity_delta
+                              - campaign_locked_quantity_delta
+                              - creator_locked_quantity_delta
+                            properties:
+                              idempotency_key:
+                                type: string
+                                description: ""
+                              trigger_source:
+                                type: string
+                                description: ""
+                              occurred_at:
+                                type: string
+                                description: ""
+                              total_quantity_delta:
+                                type: integer
+                                description: ""
+                              available_quantity_delta:
+                                type: integer
+                                description: ""
+                              committed_quantity_delta:
+                                type: integer
+                                description: ""
+                              in_shop_quantity_delta:
+                                type: integer
+                                description: ""
+                              campaign_locked_quantity_delta:
+                                type: integer
+                                description: ""
+                              creator_locked_quantity_delta:
+                                type: integer
+                                description: ""
+      responses:
+        "200":
+          description: Notification accepted. Return HTTP 200 with an empty body within 3 seconds; TikTok Shop treats the notification as delivered.
+        "401":
+          description: Signature or authentication failed. Return an empty body. This is a valid semantic response but not a success acknowledgement; TikTok Shop treats it as a failed delivery and may retry per the retry schedule.
+        default:
+          description: Timeout, network failure, or any non-200 response. Delivery failed or was not acknowledged in time; TikTok Shop retries per the retry schedule.

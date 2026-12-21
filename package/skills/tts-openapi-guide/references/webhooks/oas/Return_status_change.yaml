@@ -1,0 +1,88 @@
+openapi: 3.1.1
+info:
+  title: TikTok Shop Webhooks
+  description: OpenAPI specification for TikTok Shop webhook notifications.
+  version: 1.0.0
+components:
+  securitySchemes:
+    TikTokShopWebhookSignature:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Lowercase hex HMAC-SHA256 of `{app_key}{raw_webhook_payload}`, keyed by the app secret. Not a bearer token; no `Bearer` prefix.
+webhooks:
+  Return status change:
+    post:
+      summary: (12) Return status change
+      description: 'The **return status change** webhook is triggered when the return_status of an order changes: * The BUYER initiates a return or refund request and is pending SELLER review: RETURN_OR_REFUND_REQUEST_PENDING * The SELLER declines the BUYER''s return or refund request: REFUND_OR_RETURN_REQUEST_REJECT * The return request is approved and the SELLER is waiting for the BUYER to return the approved items: AWAITING_BUYER_SHIP. If the BUYER doesn''t ship the items to the SELLER before the deadline, the request will be closed automatically. * To return the items to the SELLER, the BUYER drops off the package successfully or the BUYER ships the package and uploads the tracking number: BUYER_SHIPPED_ITEM * The SELLER declines the refund request for the return: REJECT_RECEIVE_PACKAGE * The SELLER accepts the refund request or issues a refund for the return: RETURN_OR_REFUND_REQUEST_SUCCESS * The BUYER or SYSTEM closes the return or refund request: RETURN_OR_REFUND__REQUEST_CANCELLED * The return or refund is successful: RETURN_OR_REFUND_REQUEST_COMPLETE Additionally, a BUYER may request an identical replacement item instead of a refund: * The BUYER initiates a replacement request and is pending SELLER review: REPLACEMENT_REQUEST_PENDING * The SELLER declines the BUYER''s replacement request: REPLACEMENT_REQUEST_REJECT * The SELLER decides to issue a refund to the BUYER without replacement: REPLACEMENT_REQUEST_REFUND_SUCCESS * The BUYER cancels the replacement request: REPLACEMENT_REQUEST_CANCEL * The SELLER approves the replacement request: REPLACEMENT_REQUEST_COMPLETE'
+      operationId: receiveReturnStatusChange12
+      security:
+        - TikTokShopWebhookSignature: []
+      parameters:
+        - name: Authorization
+          in: header
+          description: Lowercase hex HMAC-SHA256 signature of `{app_key}{raw_webhook_payload}` keyed by the app secret. Not a bearer token.
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - type: object
+                  required: []
+                  properties:
+                    type:
+                      type: integer
+                      description: ""
+                      example: 12
+                    tts_notification_id:
+                      type: string
+                      description: ""
+                      example: "7327112393057371910"
+                    shop_id:
+                      type: string
+                      description: ""
+                      example: "7494049642642441621"
+                    timestamp:
+                      type: integer
+                      description: ""
+                      example: 1644412885
+                    data:
+                      type: object
+                      description: ""
+                      properties:
+                        order_id:
+                          type: string
+                          description: The identification of a TikTok Shop order
+                          example: "576486316948490001"
+                        return_role:
+                          type: string
+                          description: 'Return or refund request user, with possible values: * BUYER * SELLER * SYSTEM'
+                          example: BUYER
+                        return_type:
+                          type: string
+                          description: 'The return or refund request type, with possible values: * REFUND * REPLACEMENT * RETURN_AND_REFUND'
+                          example: REFUND
+                        return_status:
+                          type: string
+                          description: 'The return status for a request, with possible values: * AWAITING_BUYER_SHIP * BUYER_SHIPPED_ITEM * REFUND_OR_RETURN_REQUEST_REJECT * REJECT_RECEIVE_PACKAGE * REPLACEMENT_REQUEST_CANCEL * REPLACEMENT_REQUEST_COMPLETE * REPLACEMENT_REQUEST_PENDING * REPLACEMENT_REQUEST_REFUND_SUCCESS * REPLACEMENT_REQUEST_REJECT * RETURN_OR_REFUND_REQUEST_CANCEL * RETURN_OR_REFUND_REQUEST_COMPLETE * RETURN_OR_REFUND_REQUEST_PENDING * RETURN_OR_REFUND_REQUEST_SUCCESS'
+                          example: RETURN_OR_REFUND_REQUEST_PENDING
+                        return_id:
+                          type: string
+                          description: The identifier of a specific return
+                          example: "576486316948490001"
+                        create_time:
+                          type: integer
+                          description: The time when the request was created.
+                          example: 1627587600
+      responses:
+        "200":
+          description: Notification accepted. Return HTTP 200 with an empty body within 3 seconds; TikTok Shop treats the notification as delivered.
+        "401":
+          description: Signature or authentication failed. Return an empty body. This is a valid semantic response but not a success acknowledgement; TikTok Shop treats it as a failed delivery and may retry per the retry schedule.
+        default:
+          description: Timeout, network failure, or any non-200 response. Delivery failed or was not acknowledged in time; TikTok Shop retries per the retry schedule.

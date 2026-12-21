@@ -1,6 +1,6 @@
 {
   "name": "@tts-open-toolkit/cli",
-  "version": "0.1.7",
+  "version": "0.2.0",
   "description": "TTS Open Toolkit CLI for installing TTS OpenAPI coding skills, registering MCP servers, and managing npm updates.",
   "type": "module",
   "bin": {
@@ -13,7 +13,10 @@
   ],
   "scripts": {
     "build": "node scripts/build-package.mjs",
+    "prepack": "node scripts/check-public-package.mjs",
+    "prepublishOnly": "node scripts/check-public-package.mjs",
     "check": "node scripts/check-syntax.mjs && node scripts/check-shell-syntax.mjs && node scripts/check-skill-catalog.mjs",
+    "ppe:v2": "node scripts/run-toolkit-v2-ppe.mjs",
     "ppe:oauth:prepare": "node scripts/login-ttspc-oauth-ppe.mjs --prepare-session",
     "ppe:oauth:login": "node scripts/login-ttspc-oauth-ppe.mjs",
     "ppe:oauth:smoke": "node scripts/verify-ttspc-oauth-ppe.mjs",
@@ -26,7 +29,7 @@
     "registry": "https://registry.npmjs.org"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=18.17"
   },
   "keywords": [
     "mcp",
@@ -37,10 +40,16 @@
     "tts_open_toolkit"
   ],
   "license": "MIT",
+  "dependencies": {
+    "jpeg-js": "0.4.4",
+    "pngjs": "7.0.0",
+    "yaml": "2.9.0",
+    "commander": "13.1.0",
+    "undici": "6.29.1"
+  },
   "devDependencies": {
     "@logsdk-tt/node": "3.0.7",
     "@logsdk-tt/node-plugin-http": "4.0.3-alpha",
-    "commander": "13.1.0",
     "esbuild": "0.28.1"
   }
 }

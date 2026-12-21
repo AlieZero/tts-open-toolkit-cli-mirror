@@ -1,0 +1,172 @@
+{
+  "module": "onboarding-material",
+  "schemaVersion": 2,
+  "defaults": {
+    "responseOmitFields": [],
+    "enumMappings": {},
+    "sources": [],
+    "routing": {
+      "strategy": "account-site"
+    }
+  },
+  "interfaces": [
+    {
+      "id": "onboarding:UploadMaterial",
+      "command": null,
+      "description": "Upload one qualification attachment for the current Toolkit OAuth account without saving or submitting the application.",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/partner/profile/material/upload",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "file_name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 800
+            },
+            "content_base64": {
+              "type": "string",
+              "minLength": 4,
+              "maxLength": 4192940
+            }
+          },
+          "required": [
+            "file_name",
+            "content_base64"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "file_name",
+            "content_base64"
+          ],
+          "required": [
+            "file_name",
+            "content_base64"
+          ]
+        },
+        "material": {
+          "contentType": "application/json",
+          "encoding": "base64",
+          "filenameField": "file_name",
+          "contentField": "content_base64",
+          "maxBytes": 3144704,
+          "maxRequestBytes": 4194304,
+          "maxFilenameBytes": 800,
+          "source": "contract-source-1",
+          "note": "Raw file limit: 3 MiB minus 1 KiB; serialized JSON limit: 4 MiB. The current form can impose a smaller business limit."
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [
+            "file_name",
+            "content_base64"
+          ],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "integer"
+            },
+            "message": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "oid": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ]
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L3",
+          "effect": "write",
+          "requiresConfirmation": true,
+          "consequence": "Upload the local attachment to the current account's material storage without saving or submitting the application.",
+          "source": "docs/onboarding-direct.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "The Material route must be deployed and permitted for Toolkit OAuth in the target environment.",
+            "Use the current Toolkit OAuth main account and verify the original form before uploading."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Require HTTP success, code=0 and a valid data.oid before storing the attachment in the private form."
+          ]
+        },
+        "runtimeNote": "Use Toolkit OAuth and the account's API site to send JSON/Base64 directly to Partner Center. A browser session is not needed. The server uploads to WASS and associates the file with the OAuth user's identity."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1"
+        ],
+        "ownership": {
+          "source": "contract-source-2",
+          "fallback": null
+        },
+        "route": {
+          "handler": "UploadOnboardingMaterial",
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "material-route-restoration",
+          "oauth-allowlist-readback",
+          "real-material-upload-readback"
+        ]
+      }
+    }
+  ],
+  "$defs": {},
+  "sources": [
+    {
+      "id": "contract-source-1",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-2",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    }
+  ]
+}

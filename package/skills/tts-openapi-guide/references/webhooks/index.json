@@ -1,0 +1,258 @@
+{
+  "openapi": "3.1.1",
+  "split_by": "event_type",
+  "total_webhooks": 49,
+  "sanitization": {
+    "test_entries_excluded": true,
+    "unresolved_entries_excluded": true,
+    "source_metadata_included": false,
+    "specification_extensions_included": false
+  },
+  "webhooks": [
+    {
+      "event_type": 68,
+      "name": "Inventory changed",
+      "file": "oas/Inventory_changed.yaml"
+    },
+    {
+      "event_type": 67,
+      "name": "Aftersales Refund",
+      "file": "oas/Aftersales_Refund.yaml"
+    },
+    {
+      "event_type": 66,
+      "name": "Appeal Completed Webhook",
+      "file": "oas/Appeal_Completed_Webhook.yaml"
+    },
+    {
+      "event_type": 65,
+      "name": "Return Merchandise Authorization",
+      "file": "oas/Return_Merchandise_Authorization.yaml"
+    },
+    {
+      "event_type": 64,
+      "name": "Aftersales Request",
+      "file": "oas/Aftersales_Request.yaml"
+    },
+    {
+      "event_type": 63,
+      "name": "Activity change",
+      "file": "oas/Activity_change.yaml"
+    },
+    {
+      "event_type": 62,
+      "name": "Product package recommendation generated",
+      "file": "oas/Product_package_recommendation_generated.yaml"
+    },
+    {
+      "event_type": 61,
+      "name": "Seller Self Operation Block Status Change",
+      "file": "oas/Seller_Self_Operation_Block_Status_Change.yaml"
+    },
+    {
+      "event_type": 59,
+      "name": "Shoppable Video Precheck Tasks Result",
+      "file": "oas/Shoppable_Video_Precheck_Tasks_Result.yaml"
+    },
+    {
+      "event_type": 58,
+      "name": "mcf order status notify",
+      "file": "oas/mcf_order_status_notify.yaml"
+    },
+    {
+      "event_type": 56,
+      "name": "Sample Application Status Change",
+      "file": "oas/Sample_Application_Status_Change.yaml"
+    },
+    {
+      "event_type": 55,
+      "name": "Shoppable Video Precheck Task Result",
+      "file": "oas/Shoppable_Video_Precheck_Task_Result.yaml"
+    },
+    {
+      "event_type": 54,
+      "name": "Shop Status Change",
+      "file": "oas/Shop_Status_Change.yaml"
+    },
+    {
+      "event_type": 52,
+      "name": "product manage mode change",
+      "file": "oas/product_manage_mode_change.yaml"
+    },
+    {
+      "event_type": 51,
+      "name": "Product replicate status change",
+      "file": "oas/Product_replicate_status_change.yaml"
+    },
+    {
+      "event_type": 50,
+      "name": "SKU status change",
+      "file": "oas/SKU_status_change.yaml"
+    },
+    {
+      "event_type": 49,
+      "name": "SNS Eligibility Consumer",
+      "file": "oas/SNS_Eligibility_Consumer.yaml"
+    },
+    {
+      "event_type": 47,
+      "name": "Shopify product page replicate created",
+      "file": "oas/Shopify_product_page_replicate_created.yaml"
+    },
+    {
+      "event_type": 46,
+      "name": "Image Translation Completed",
+      "file": "oas/Image_Translation_Completed.yaml"
+    },
+    {
+      "event_type": 45,
+      "name": "Product attribute recommendation generated",
+      "file": "oas/Product_attribute_recommendation_generated.yaml"
+    },
+    {
+      "event_type": 42,
+      "name": "Combined Listing Change",
+      "file": "oas/Combined_Listing_Change.yaml"
+    },
+    {
+      "event_type": 39,
+      "name": "Activity status change",
+      "file": "oas/Activity_status_change.yaml"
+    },
+    {
+      "event_type": 38,
+      "name": "Strikethrough price expired",
+      "file": "oas/Strikethrough_price_expired.yaml"
+    },
+    {
+      "event_type": 37,
+      "name": "Product audit status change",
+      "file": "oas/Product_audit_status_change.yaml"
+    },
+    {
+      "event_type": 36,
+      "name": "Invoice Status Change",
+      "file": "oas/Invoice_Status_Change.yaml"
+    },
+    {
+      "event_type": 35,
+      "name": "Tokopedia Mirror Status Change",
+      "file": "oas/Tokopedia_Mirror_Status_Change.yaml"
+    },
+    {
+      "event_type": 33,
+      "name": "New Message Listener",
+      "file": "oas/New_Message_Listener.yaml"
+    },
+    {
+      "event_type": 27,
+      "name": "Inventory status change",
+      "file": "oas/Inventory_status_change.yaml"
+    },
+    {
+      "event_type": 25,
+      "name": "Opportunity matching status change",
+      "file": "oas/Opportunity_matching_status_change.yaml"
+    },
+    {
+      "event_type": 24,
+      "name": "FBT inventory update",
+      "file": "oas/FBT_inventory_update.yaml"
+    },
+    {
+      "event_type": 23,
+      "name": "Goods match",
+      "file": "oas/Goods_match.yaml"
+    },
+    {
+      "event_type": 22,
+      "name": "FBT merchant onboarding",
+      "file": "oas/FBT_merchant_onboarding.yaml"
+    },
+    {
+      "event_type": 21,
+      "name": "Inbound FBT order status change",
+      "file": "oas/Inbound_FBT_order_status_change.yaml"
+    },
+    {
+      "event_type": 20,
+      "name": "Creator deauthorization",
+      "file": "oas/Creator_deauthorization.yaml"
+    },
+    {
+      "event_type": 19,
+      "name": "Size chart change",
+      "file": "oas/Size_chart_change.yaml"
+    },
+    {
+      "event_type": 18,
+      "name": "Product category change",
+      "file": "oas/Product_category_change.yaml"
+    },
+    {
+      "event_type": 17,
+      "name": "Shoppable content posting",
+      "file": "oas/Shoppable_content_posting.yaml"
+    },
+    {
+      "event_type": 16,
+      "name": "Product creation",
+      "file": "oas/Product_creation.yaml"
+    },
+    {
+      "event_type": 15,
+      "name": "Product information change",
+      "file": "oas/Product_information_change.yaml"
+    },
+    {
+      "event_type": 14,
+      "name": "New message",
+      "file": "oas/New_message.yaml"
+    },
+    {
+      "event_type": 13,
+      "name": "New conversation",
+      "file": "oas/New_conversation.yaml"
+    },
+    {
+      "event_type": 12,
+      "name": "Return status change",
+      "file": "oas/Return_status_change.yaml"
+    },
+    {
+      "event_type": 11,
+      "name": "Cancellation status change",
+      "file": "oas/Cancellation_status_change.yaml"
+    },
+    {
+      "event_type": 7,
+      "name": "Upcoming authorization expiration",
+      "file": "oas/Upcoming_authorization_expiration.yaml"
+    },
+    {
+      "event_type": 6,
+      "name": "Seller deauthorization",
+      "file": "oas/Seller_deauthorization.yaml"
+    },
+    {
+      "event_type": 5,
+      "name": "Product status change",
+      "file": "oas/Product_status_change.yaml"
+    },
+    {
+      "event_type": 4,
+      "name": "Package update",
+      "file": "oas/Package_update.yaml"
+    },
+    {
+      "event_type": 3,
+      "name": "Recipient address update",
+      "file": "oas/Recipient_address_update.yaml"
+    },
+    {
+      "event_type": 1,
+      "name": "Order status change",
+      "file": "oas/Order_status_change.yaml"
+    }
+  ]
+}

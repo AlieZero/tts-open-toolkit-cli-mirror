@@ -1,0 +1,829 @@
+{
+  "source": {
+    "tree_url": "https://partner.tiktokshop.com/api/v1/document/tree",
+    "detail_url": "https://partner.tiktokshop.com/api/v1/document/detail",
+    "workspace_id": "3",
+    "aid": "359713",
+    "locale": "en-US",
+    "snapshot": "generated-from-source"
+  },
+  "bundled_webhook_total": 49,
+  "matched_count": 44,
+  "missing_count": 5,
+  "matched_webhooks": [
+    {
+      "event_type": 1,
+      "name": "Order status change",
+      "document_id": "650300b8a57708028b430b4a",
+      "document_path": "1-order-status-change",
+      "title": "(1) Order status change",
+      "update_time": "1751450092",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/1-order-status-change",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "1-order-status-change",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 3,
+      "name": "Recipient address update",
+      "document_id": "650301af5a12ff0294ea3bf9",
+      "document_path": "3-recipient-address-update",
+      "title": "(3) Recipient address update",
+      "update_time": "1751450083",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/3-recipient-address-update",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "3-recipient-address-update",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 4,
+      "name": "Package update",
+      "document_id": "650955cabace3e02b73cc886",
+      "document_path": "4-package-update",
+      "title": "(4) Package update",
+      "update_time": "1751450086",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/4-package-update",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "4-package-update",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 5,
+      "name": "Product status change",
+      "document_id": "650956aff1fd3102b90b6261",
+      "document_path": "5-product-status-change",
+      "title": "(5) Product status change",
+      "update_time": "1751450101",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/5-product-status-change",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "5-product-status-change",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 6,
+      "name": "Seller deauthorization",
+      "document_id": "65095746defece02be4d749d",
+      "document_path": "6-seller-deauthorization",
+      "title": "(6) Seller deauthorization",
+      "update_time": "1751450168",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/6-seller-deauthorization",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "6-seller-deauthorization",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 7,
+      "name": "Upcoming authorization expiration",
+      "document_id": "6509579c0fcef602bf11312c",
+      "document_path": "7-upcoming-authorization-expiration",
+      "title": "(7) Upcoming authorization expiration",
+      "update_time": "1751450172",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/7-upcoming-authorization-expiration",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "7-upcoming-authorization-expiration",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 11,
+      "name": "Cancellation status change",
+      "document_id": "65030150746462028285f657",
+      "document_path": "11-cancellation-status-change",
+      "title": "(11) Cancellation status change",
+      "update_time": "1751450095",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/11-cancellation-status-change",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "11-cancellation-status-change",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 12,
+      "name": "Return status change",
+      "document_id": "65030162bb2a4d028d50cc51",
+      "document_path": "12-return-status-change",
+      "title": "(12) Return status change",
+      "update_time": "1751450160",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/12-return-status-change",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "12-return-status-change",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 13,
+      "name": "New conversation",
+      "document_id": "6614330bfe9fdc02e002abfd",
+      "document_path": "13-new-conversation",
+      "title": "(13) New conversation",
+      "update_time": "1751450044",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/13-new-conversation",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "13-new-conversation",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 14,
+      "name": "New message",
+      "document_id": "66143486ef8a1202dc323258",
+      "document_path": "14-new-message",
+      "title": "(14) New message",
+      "update_time": "1770189733",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/14-new-message",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "14-new-message",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 15,
+      "name": "Product information change",
+      "document_id": "65d6f41411a60f02dc1cf8bf",
+      "document_path": "15-product-information-change",
+      "title": "(15) Product information change",
+      "update_time": "1751450106",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/15-product-information-change",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "15-product-information-change",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 16,
+      "name": "Product creation",
+      "document_id": "663c98b566828e02e4515580",
+      "document_path": "16-product-creation",
+      "title": "(16) Product creation",
+      "update_time": "1751945690",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/16-product-creation",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "16-product-creation",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 17,
+      "name": "Shoppable content posting",
+      "document_id": "66851c2c37c1a902f8f2c3ac",
+      "document_path": "17-shoppable-content-posting",
+      "title": "(17) Shoppable content posting",
+      "update_time": "1751450028",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/17-shoppable-content-posting",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "17-shoppable-content-posting",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 18,
+      "name": "Product category change",
+      "document_id": "668764a371f16d02eef1f393",
+      "document_path": "18-product-category-change",
+      "title": "(18) Product category change",
+      "update_time": "1751450119",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/18-product-category-change",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "18-product-category-change",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 19,
+      "name": "Size chart change",
+      "document_id": "66befac437ede902f8dd21d1",
+      "document_path": "19-size-chart-change",
+      "title": "(19) Size chart change",
+      "update_time": "1751450122",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/19-size-chart-change",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "19-size-chart-change",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 20,
+      "name": "Creator deauthorization",
+      "document_id": "6711e6d663de6102f8181142",
+      "document_path": "20-creator-deauthorization",
+      "title": "(20) Creator deauthorization",
+      "update_time": "1751450031",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/20-creator-deauthorization",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "20-creator-deauthorization",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 21,
+      "name": "Inbound FBT order status change",
+      "document_id": "6708f866a88d1103246fed6a",
+      "document_path": "21-inbound-fbt-order-status-change",
+      "title": "(21) Inbound FBT order status change",
+      "update_time": "1751450066",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/21-inbound-fbt-order-status-change",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "21-inbound-fbt-order-status-change",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 22,
+      "name": "FBT merchant onboarding",
+      "document_id": "6708f86842f5af03316bccff",
+      "document_path": "22-fbt-merchant-onboarding",
+      "title": "(22) FBT merchant onboarding",
+      "update_time": "1751450069",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/22-fbt-merchant-onboarding",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "22-fbt-merchant-onboarding",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 23,
+      "name": "Goods match",
+      "document_id": "6708f86aed6fab0308fa780e",
+      "document_path": "23-goods-match",
+      "title": "(23) Goods match",
+      "update_time": "1751450073",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/23-goods-match",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "23-goods-match",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 24,
+      "name": "FBT inventory update",
+      "document_id": "6708f86d24e99e035deee8b9",
+      "document_path": "24-fbt-inventory-update",
+      "title": "(24) FBT inventory update",
+      "update_time": "1751450076",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/24-fbt-inventory-update",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "24-fbt-inventory-update",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 25,
+      "name": "Opportunity matching status change",
+      "document_id": "6710c02ba88d1103248e82b2",
+      "document_path": "25-opportunity-matching-status-change",
+      "title": "(25) Opportunity matching status change",
+      "update_time": "1751450126",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/25-opportunity-matching-status-change",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "25-opportunity-matching-status-change",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 27,
+      "name": "Inventory status change",
+      "document_id": "672995e79ba2a002fe5dc92e",
+      "document_path": "27-inventory-status-change",
+      "title": "(27) Inventory status change",
+      "update_time": "1751450133",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/27-inventory-status-change",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "27-inventory-status-change",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 33,
+      "name": "New Message Listener",
+      "document_id": "6790b76eb59cf9030997b783",
+      "document_path": "33-new-message-listener",
+      "title": "(33) New message listener",
+      "update_time": "1751450037",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/33-new-message-listener",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "33-new-message-listener",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 35,
+      "name": "Tokopedia Mirror Status Change",
+      "document_id": "678f43b378f4c20311becd07",
+      "document_path": "35-tokopedia-mirror-status-change",
+      "title": "(35) Tokopedia mirror status change",
+      "update_time": "1751450178",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/35-tokopedia-mirror-status-change",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "35-tokopedia-mirror-status-change",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 36,
+      "name": "Invoice Status Change",
+      "document_id": "67b68ca185619104a6772e5d",
+      "document_path": "36-invoice-status-change",
+      "title": "(36) Invoice status change",
+      "update_time": "1779876694",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/36-invoice-status-change",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "36-invoice-status-change",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 37,
+      "name": "Product audit status change",
+      "document_id": "67b5c6cba42623049abe5062",
+      "document_path": "37-product-audit-status-change",
+      "title": "(37) Product audit status change",
+      "update_time": "1751450137",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/37-product-audit-status-change",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "37-product-audit-status-change",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 38,
+      "name": "Strikethrough price expired",
+      "document_id": "67c6f62e6704d704a6e5deed",
+      "document_path": "38-strikethrough-price-expired",
+      "title": "(38) Strikethrough price expired",
+      "update_time": "1751450141",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/38-strikethrough-price-expired",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "38-strikethrough-price-expired",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 39,
+      "name": "Activity status change",
+      "document_id": "67ff82ce550a99048d938b2e",
+      "document_path": "39-activity-status-change",
+      "title": "(39) Activity status change",
+      "update_time": "1777452300",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/39-activity-status-change",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "39-activity-status-change",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 42,
+      "name": "Combined Listing Change",
+      "document_id": "68232cac0b038904a68c3753",
+      "document_path": "42-combined-listing-change",
+      "title": "(42) Combined listing change",
+      "update_time": "1777942482",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/42-combined-listing-change",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "42-combined-listing-change",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 46,
+      "name": "Image Translation Completed",
+      "document_id": "684f8d9bcc4e44049347a12e",
+      "document_path": "46-image-translation-completed",
+      "title": "(46) Image translation completed",
+      "update_time": "1756905018",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/46-image-translation-completed",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "46-image-translation-completed",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 50,
+      "name": "SKU status change",
+      "document_id": "6a42258ef4f24b04f6ddb55d",
+      "document_path": "u94ho74u",
+      "title": "(50)SKU status change",
+      "update_time": "1782719980",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/u94ho74u",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "u94ho74u",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 51,
+      "name": "Product replicate status change",
+      "document_id": "68b83e1629f2990489c3d277",
+      "document_path": "7nzxgima",
+      "title": "(51) Global replication status change",
+      "update_time": "1756914652",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/7nzxgima",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "7nzxgima",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 52,
+      "name": "product manage mode change",
+      "document_id": "68b84210d40cf204a17e4d27",
+      "document_path": "g2wnrb57",
+      "title": "(52) Global listing method change",
+      "update_time": "1756914700",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/g2wnrb57",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "g2wnrb57",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 55,
+      "name": "Shoppable Video Precheck Task Result",
+      "document_id": "692642e6d70f1a06103f0a2c",
+      "document_path": "iygh3ycz",
+      "title": "(55) Video Precheck Result",
+      "update_time": "1773026026",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/iygh3ycz",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "iygh3ycz",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 56,
+      "name": "Sample Application Status Change",
+      "document_id": "6939a1e66ae5d8050a4bd0c4",
+      "document_path": "urzvzank",
+      "title": "(56) Sample Application Status Change",
+      "update_time": "1765390250",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/urzvzank",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "urzvzank",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 58,
+      "name": "mcf order status notify",
+      "document_id": "69844ba3a131ab04a49b6420",
+      "document_path": "gqh1f39k",
+      "title": "(58) Get FBT MCF Order Status",
+      "update_time": "1773171457",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/gqh1f39k",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "gqh1f39k",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 59,
+      "name": "Shoppable Video Precheck Tasks Result",
+      "document_id": "6981c2b6a131ab04a483745a",
+      "document_path": "arpnre1g",
+      "title": "(59) Shoppable Video Precheck Tasks Result",
+      "update_time": "1770174725",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/arpnre1g",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "arpnre1g",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 62,
+      "name": "Product package recommendation generated",
+      "document_id": "69a7a36996796b049fefc87e",
+      "document_path": "ve4gakno",
+      "title": "(62) Product Package Recommended",
+      "update_time": "1772771363",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/ve4gakno",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "ve4gakno",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 63,
+      "name": "Activity change",
+      "document_id": "69c3bda1d468e604f335362a",
+      "document_path": "x6legjl9",
+      "title": "(63) Activity change",
+      "update_time": "1777920192",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/x6legjl9",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "x6legjl9",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 64,
+      "name": "Aftersales Request",
+      "document_id": "69f8dffb4dcf9be6fd5856ba",
+      "document_path": "h4cxaxub",
+      "title": "(64) Aftersales Request Status Update",
+      "update_time": "1777920320",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/h4cxaxub",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "h4cxaxub",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 65,
+      "name": "Return Merchandise Authorization",
+      "document_id": "69f8e94f88697860b29a45f1",
+      "document_path": "2f0jrrxc",
+      "title": "(65) RMA Status Update",
+      "update_time": "1777941986",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/2f0jrrxc",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "2f0jrrxc",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 66,
+      "name": "Appeal Completed Webhook",
+      "document_id": "69fc30494dcf9be6fd5b51aa",
+      "document_path": "ohw7toic",
+      "title": "(66)Appeal Completed Webhook ",
+      "update_time": "1778135206",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/ohw7toic",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "ohw7toic",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 67,
+      "name": "Aftersales Refund",
+      "document_id": "69f93df67f5efa04fa633fd8",
+      "document_path": "8y10pibm",
+      "title": "(67) Refund Success",
+      "update_time": "1777945126",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/8y10pibm",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "8y10pibm",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    },
+    {
+      "event_type": 68,
+      "name": "Inventory changed",
+      "document_id": "69e9cba00a0aa9e23a75c941",
+      "document_path": "7u0ofsrd",
+      "title": "(68) Inventory changed",
+      "update_time": "1776931399",
+      "page_url": "https://partner.tiktokshop.com/docv2/page/7u0ofsrd",
+      "detail_request": {
+        "url": "https://partner.tiktokshop.com/api/v1/document/detail",
+        "params": {
+          "document_id": "7u0ofsrd",
+          "workspace_id": "3",
+          "aid": "359713",
+          "locale": "en-US"
+        }
+      }
+    }
+  ],
+  "missing_webhooks": [
+    {
+      "event_type": 45,
+      "name": "Product attribute recommendation generated"
+    },
+    {
+      "event_type": 47,
+      "name": "Shopify product page replicate created"
+    },
+    {
+      "event_type": 49,
+      "name": "SNS Eligibility Consumer"
+    },
+    {
+      "event_type": 54,
+      "name": "Shop Status Change"
+    },
+    {
+      "event_type": 61,
+      "name": "Seller Self Operation Block Status Change"
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+{
+  "module": "oauth",
+  "schemaVersion": 2,
+  "defaults": {
+    "responseOmitFields": [
+      "secret",
+      "app_secret",
+      "client_secret",
+      "access_token",
+      "refresh_token",
+      "secret_access_key",
+      "secret_key",
+      "private_key",
+      "code_verifier",
+      "password",
+      "seller_center_ticket",
+      "client_ticket"
+    ],
+    "enumMappings": {},
+    "sources": [
+      "contract-source-1",
+      "contract-source-2",
+      "contract-source-3"
+    ],
+    "routing": {
+      "strategy": "fixed",
+      "base": "authorization-origin"
+    }
+  },
+  "interfaces": [
+    {
+      "id": "oauth:GET:/open/toolkit/authorize",
+      "command": null,
+      "description": "Build the Partner Center OAuth authorization URL",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/open/toolkit/authorize",
+        "auth": "none",
+        "owner": null,
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/authorizeRequest"
+        },
+        "query": {
+          "fields": [
+            "client_id",
+            "cli_version",
+            "response_type",
+            "redirect_uri",
+            "state",
+            "code_challenge",
+            "code_challenge_method",
+            "scope"
+          ],
+          "required": [
+            "client_id",
+            "response_type",
+            "redirect_uri",
+            "state",
+            "code_challenge",
+            "code_challenge_method"
+          ]
+        },
+        "body": null,
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/authorizeResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": "buildAuthorizeUrl",
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "source": "docs/api-design-standard.md",
+          "consequence": "Build the authorization page URL; the OAuth lifecycle manages the authorization flow."
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": []
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": []
+        },
+        "runtimeNote": "Only fields currently used by the client are recorded. Server-side contracts, conditional requiredness, permissions and ownership remain unverified. Credential exchange results are used for internal authentication; user-output redaction is not applied directly to them."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2",
+          "contract-source-3"
+        ],
+        "ownership": {
+          "source": null,
+          "fallback": null
+        },
+        "route": {
+          "handler": null,
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "server-route-and-ownership-review",
+          "server-request-response-schema",
+          "field-meaning-and-policy-review",
+          "permissions-and-prerequisites",
+          "outcomes-and-result-judges",
+          "conditional-required-fields"
+        ]
+      }
+    },
+    {
+      "id": "oauth:POST:/api/v1/open_toolkit/oauth/token",
+      "command": null,
+      "description": "Exchange or refresh Partner Center OAuth tokens",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/open_toolkit/oauth/token",
+        "auth": "none",
+        "owner": null,
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/tokenRequest"
+        },
+        "query": null,
+        "body": {
+          "fields": [
+            "grant_type",
+            "client_id",
+            "code",
+            "redirect_uri",
+            "code_verifier",
+            "refresh_token",
+            "scope"
+          ],
+          "required": [
+            "grant_type",
+            "client_id"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {
+          "input.grant_type": "Token request type: authorization code exchange or Token refresh. The backend handles these separately."
+        },
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/tokenResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": "requestDevToolOAuthToken",
+        "risk": {
+          "level": "L2",
+          "effect": "write",
+          "requiresConfirmation": false,
+          "source": "docs/api-design-standard.md",
+          "consequence": "Exchange or refresh credentials; the OAuth lifecycle manages them and stores them for the current account."
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": []
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": []
+        },
+        "runtimeNote": "Only fields currently used by the client are recorded. Server-side contracts, conditional requiredness, permissions and ownership remain unverified. Credential exchange results are used for internal authentication; user-output redaction is not applied directly to them."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2",
+          "contract-source-3"
+        ],
+        "ownership": {
+          "source": null,
+          "fallback": null
+        },
+        "route": {
+          "handler": null,
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "server-route-and-ownership-review",
+          "server-request-response-schema",
+          "field-meaning-and-policy-review",
+          "permissions-and-prerequisites",
+          "outcomes-and-result-judges",
+          "conditional-required-fields"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "authorizeRequest": {
+      "type": "object",
+      "properties": {
+        "client_id": {
+          "type": "string",
+          "x-description-status": "unreviewed"
+        },
+        "cli_version": {
+          "type": "string",
+          "description": "CLI package version automatically included in the browser authorization URL for frontend compatibility. Older clients may omit this field."
+        },
+        "response_type": {
+          "type": "string",
+          "x-description-status": "unreviewed"
+        },
+        "redirect_uri": {
+          "type": "string",
+          "x-description-status": "unreviewed"
+        },
+        "state": {
+          "type": "string",
+          "x-description-status": "unreviewed"
+        },
+        "code_challenge": {
+          "type": "string",
+          "x-description-status": "unreviewed"
+        },
+        "code_challenge_method": {
+          "type": "string",
+          "x-description-status": "unreviewed"
+        },
+        "scope": {
+          "type": "string",
+          "x-description-status": "unreviewed"
+        }
+      },
+      "required": [
+        "client_id",
+        "response_type",
+        "redirect_uri",
+        "state",
+        "code_challenge",
+        "code_challenge_method"
+      ],
+      "additionalProperties": true,
+      "x-source": "contract-source-2",
+      "x-contract-status": "client-observed"
+    },
+    "authorizeResponse": {
+      "type": "object",
+      "additionalProperties": true,
+      "x-source": "contract-source-2",
+      "x-contract-status": "unverified-server-schema"
+    },
+    "tokenRequest": {
+      "type": "object",
+      "properties": {
+        "grant_type": {
+          "type": "string",
+          "x-description-status": "source-comment",
+          "enum": [
+            "authorization_code",
+            "refresh_token"
+          ],
+          "x-business-mapping-status": "documented",
+          "x-protocol-enum": [
+            {
+              "symbol": "authorization_code",
+              "value": "authorization_code",
+              "description": "Exchange an authorization code, redirect_uri and PKCE code_verifier for Token."
+            },
+            {
+              "symbol": "refresh_token",
+              "value": "refresh_token",
+              "description": "Refresh Token using refresh_token; do not repeat the authorization code callback."
+            }
+          ],
+          "x-business-mapping-sources": [
+            "contract-source-2",
+            "contract-source-4"
+          ],
+          "description": "Token request type: authorization code exchange or Token refresh. The backend handles these separately.",
+          "x-description-sources": [
+            "contract-source-2",
+            "contract-source-4"
+          ]
+        },
+        "client_id": {
+          "type": "string",
+          "x-description-status": "unreviewed"
+        },
+        "code": {
+          "type": "string",
+          "x-description-status": "unreviewed"
+        },
+        "redirect_uri": {
+          "type": "string",
+          "x-description-status": "unreviewed"
+        },
+        "code_verifier": {
+          "type": "string",
+          "x-description-status": "unreviewed"
+        },
+        "refresh_token": {
+          "type": "string",
+          "x-description-status": "unreviewed"
+        },
+        "scope": {
+          "type": "string",
+          "x-description-status": "unreviewed"
+        }
+      },
+      "required": [
+        "grant_type",
+        "client_id"
+      ],
+      "additionalProperties": false,
+      "x-source": "contract-source-2",
+      "x-contract-status": "client-observed"
+    },
+    "tokenResponse": {
+      "type": "object",
+      "additionalProperties": true,
+      "x-source": "contract-source-2",
+      "x-contract-status": "unverified-server-schema"
+    }
+  },
+  "sources": [
+    {
+      "id": "contract-source-1",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-2",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-3",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-4",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    }
+  ]
+}

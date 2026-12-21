@@ -1,0 +1,76 @@
+openapi: 3.1.1
+info:
+  title: TikTok Shop Webhooks
+  description: OpenAPI specification for TikTok Shop webhook notifications.
+  version: 1.0.0
+components:
+  securitySchemes:
+    TikTokShopWebhookSignature:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Lowercase hex HMAC-SHA256 of `{app_key}{raw_webhook_payload}`, keyed by the app secret. Not a bearer token; no `Bearer` prefix.
+webhooks:
+  Inbound FBT order status change:
+    post:
+      summary: (21) Inbound FBT order status change
+      description: 'This webhook is triggered when the status of an FBT inbound order changes. > Prerequisite: The **Fulfilled by TikTok(FBT) Info** API scope is enabled in Partner Center. For more information, refer to [Access Scope](access-scope).'
+      operationId: receiveInboundFBTOrderStatusChange21
+      security:
+        - TikTokShopWebhookSignature: []
+      parameters:
+        - name: Authorization
+          in: header
+          description: Lowercase hex HMAC-SHA256 signature of `{app_key}{raw_webhook_payload}` keyed by the app secret. Not a bearer token.
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - type: object
+                  required: []
+                  properties:
+                    type:
+                      type: integer
+                      description: The ID of this webhook topic, which is 21.
+                      example: 21
+                    seller_open_id:
+                      type: string
+                      description: The open_id of the seller. For more information, refer to [Authorization overview](authorization-overview-202407).
+                      example: VIyStQAAAADCBQ40s4TzOSSOEIW-bM5O9cod3vK8OytW8m-bnBYlXw
+                    tts_notification_id:
+                      type: string
+                      description: The ID of this webhook notification.
+                      example: "7327112393057371910"
+                    timestamp:
+                      type: integer
+                      description: The time when this webhook is triggered. Unix timestamp.
+                      example: 1644412885
+                    data:
+                      type: object
+                      description: ""
+                      properties:
+                        inbound_order_id:
+                          type: string
+                          description: FBT inbound order ID.
+                          example: IBR577087614418520388
+                        order_status:
+                          type: string
+                          description: 'Inbound order status. Possible enumerations: - TO_BE_RECEIVED - ARRIVE_HUB, - RECEIVING, - PARTIALLY_RECEIVED, - RECEIVED, - CANCELLED'
+                          example: CANCELLED
+                        update_time:
+                          type: integer
+                          description: The time when the change occurred. Unix timestamp.
+                          example: 1644412845
+      responses:
+        "200":
+          description: Notification accepted. Return HTTP 200 with an empty body within 3 seconds; TikTok Shop treats the notification as delivered.
+        "401":
+          description: Signature or authentication failed. Return an empty body. This is a valid semantic response but not a success acknowledgement; TikTok Shop treats it as a failed delivery and may retry per the retry schedule.
+        default:
+          description: Timeout, network failure, or any non-200 response. Delivery failed or was not acknowledged in time; TikTok Shop retries per the retry schedule.

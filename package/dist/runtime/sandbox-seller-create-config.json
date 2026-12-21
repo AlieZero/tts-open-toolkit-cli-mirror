@@ -1,0 +1,51 @@
+{
+  "newSellerSentinel": "9991999",
+  "directions": [
+    {
+      "baseRegions": [
+        "GB"
+      ],
+      "targetMarkets": [
+        "AT",
+        "BE",
+        "CZ",
+        "DE",
+        "ES",
+        "FR",
+        "GR",
+        "HU",
+        "IT",
+        "NL",
+        "PL",
+        "PT"
+      ],
+      "creation": "batch"
+    },
+    {
+      "baseRegions": [
+        "BE",
+        "DE",
+        "ES",
+        "FR",
+        "IE",
+        "IT",
+        "NL",
+        "PL"
+      ],
+      "targetMarkets": [
+        "GB"
+      ],
+      "creation": "single"
+    },
+    {
+      "baseRegions": [
+        "US"
+      ],
+      "targetMarkets": [
+        "MX"
+      ],
+      "creation": "single",
+      "shopTag": "US_SHIPPING"
+    }
+  ]
+}

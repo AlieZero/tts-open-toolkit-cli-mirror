@@ -1,0 +1,170 @@
+{
+  "module": "onboarding-market",
+  "commandNamespace": "onboarding",
+  "schemaVersion": 2,
+  "defaults": {
+    "responseOmitFields": [],
+    "enumMappings": {},
+    "sources": [],
+    "routing": {
+      "strategy": "account-site"
+    }
+  },
+  "interfaces": [
+    {
+      "id": "onboarding:UpdateSelfDevelopedMarketScope",
+      "command": [
+        "onboarding",
+        "category",
+        "market",
+        "refresh"
+      ],
+      "description": "Refresh all eligible missing markets for an approved self-developed category",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/partner/profile/self_developed/update_market",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string",
+              "x-binding": {
+                "api.path": "version"
+              }
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "integer"
+            },
+            "message": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "message"
+          ],
+          "additionalProperties": false
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": "onboardingMarketRefresh",
+        "risk": {
+          "level": "L2",
+          "effect": "write",
+          "requiresConfirmation": false,
+          "consequence": "Automatically add all missing Seller Developer market qualifications allowed for the current Partner by merchant and open-service rules, and create associated shops. A single market cannot be selected. App markets are not modified.",
+          "source": "contract-source-5"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "The current Partner must have an associated Seller and an approved Seller Developer category qualification. The server queries the open-service scope using the entity country in that record.",
+            "For ordinary merchants, use the associated merchant's available markets; for GKA, use markets allowed by open-service rules; for AM, use markets available for supply. Add only open markets without an existing approved record.",
+            "Valid Toolkit OAuth authorization and access to this API are required; live OAuth access and actual execution remain unverified."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "The request body is {}. The Partner and operator come from the authenticated context; market, category and Partner selectors are not accepted.",
+            "Reuse the original approved Seller Developer qualification to add missing market records and create associated shops; this flow does not resubmit for review.",
+            "The response returns only code/message and does not prove that a specific market was added; read back personal qualifications to confirm the actual scope.",
+            "A failed execution may already have partial side effects; automatic resending is prohibited. App market configuration is handled by a separate module."
+          ]
+        },
+        "runtimeNote": "Command discovery, help and completion use the same registration tree. On 2026-11-27, the user confirmed that Seller Developer market refresh is a regular L2 write requiring neither --yes nor additional high-risk confirmation; --dry-run makes zero network requests. Inherit account-site routing rather than fixing SG. Do not automatically log in again or retry writes. Report the response and qualification-scope verification separately."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2",
+          "contract-source-3",
+          "contract-source-4",
+          "contract-source-5",
+          "contract-source-6"
+        ],
+        "ownership": {
+          "source": "contract-source-4",
+          "fallback": null
+        },
+        "route": {
+          "handler": "UpdateSelfDevelopedMarketScope",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-verification",
+          "real-market-refresh-and-qualification-readback"
+        ]
+      }
+    }
+  ],
+  "$defs": {},
+  "sources": [
+    {
+      "id": "contract-source-1",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-2",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-3",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-4",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-5",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-6",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    }
+  ]
+}

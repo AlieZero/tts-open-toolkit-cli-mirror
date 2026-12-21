@@ -1,0 +1,104 @@
+openapi: 3.1.1
+info:
+  title: TikTok Shop Webhooks
+  description: OpenAPI specification for TikTok Shop webhook notifications.
+  version: 1.0.0
+components:
+  securitySchemes:
+    TikTokShopWebhookSignature:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Lowercase hex HMAC-SHA256 of `{app_key}{raw_webhook_payload}`, keyed by the app secret. Not a bearer token; no `Bearer` prefix.
+webhooks:
+  New message:
+    post:
+      summary: (14) New message
+      description: The **new message** webhook is triggered when a new message is sent in a customer service conversation.
+      operationId: receiveNewMessage14
+      security:
+        - TikTokShopWebhookSignature: []
+      parameters:
+        - name: Authorization
+          in: header
+          description: Lowercase hex HMAC-SHA256 signature of `{app_key}{raw_webhook_payload}` keyed by the app secret. Not a bearer token.
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - type: object
+                  required: []
+                  properties:
+                    type:
+                      type: integer
+                      description: 'Message type, with possible values: * TEXT * IMAGE * ALLOCATED_SERVICE * NOTIFICATION * BUYER_ENTER_FROM_TRANSFER * BUYER_ENTER_FROM_PRODUCT * BUYER_ENTER_FROM_ORDER * PRODUCT_CARD * ORDER_CARD * EMOTICONS * VIDEO * COUPON_CARD *LOGISTICS_CARD * OTHER'
+                      example: 14
+                    tts_notification_id:
+                      type: string
+                      description: ""
+                      example: "7327112393057371910"
+                    shop_id:
+                      type: string
+                      description: ""
+                      example: "7494049642642441621"
+                    timestamp:
+                      type: integer
+                      description: ""
+                      example: 1644412885
+                    data:
+                      type: object
+                      description: ""
+                      properties:
+                        content:
+                          type: string
+                          description: 'Message content, in JSON serialized string. Examples: * TEXT: {"content": "simple text"} * IMAGE: { "height": "290", "url": "https://example.com/webhook-media/image.jpg", "width": "304" } * PRODUCT_CARD, BUYER_ENTER_FROM_PRODUCT: {"product_id": "12345"} * ORDER_CARD, BUYER_ENTER_FROM_ORDER : {"order_id": "12345"} * VIDEO: { "url": "https://example.com/webhook-media/video.mp4", "cover": "https://example.com/webhook-media/cover.jpg", "width": 640, "height": 360, "duration": "20.504", "vid": "v0e30cg700f7cgcmu8jc77u9e2bdp95g", "expire_time": "1681980481", "format": "mp4", "size": 400000, "bit_rate": 156067, "quality": "original", "codec_type": "h264" } * LOGISTICS_CARD: { "order_id": "580874485811283206", "package_id": "123456" // Optional (recommended for one order with multiple packages; not required for one order with one package) } * COUPON_CARD: {"coupon_id": "7262992004278206762"} Note: Use Get Coupon for the details of the coupon. * ALLOCATED_SERVICE, NOTIFICATION, BUYER_ENTER_FROM_TRANSFER, OTHER: {"content": "simple text"}'
+                          example: '{"content":"444"}'
+                        conversation_id:
+                          type: string
+                          description: The identification of the conversation
+                          example: "710688832392260838"
+                        create_time:
+                          type: integer
+                          description: Message creation time, represented as a Unix timestamp (seconds).
+                          example: 1681790246
+                        is_visible:
+                          type: boolean
+                          description: Whether this message should be displayed to customer service.
+                          example: true
+                        message_id:
+                          type: string
+                          description: The identification of the message
+                          example: "722323407926368819"
+                        index:
+                          type: string
+                          description: The message index that can be used to sort messages. Newer messages have a larger index.
+                          example: "7494560109732334274"
+                        type:
+                          type: string
+                          description: 'Message type, with possible values: * TEXT * IMAGE * ALLOCATED_SERVICE * NOTIFICATION * BUYER_ENTER_FROM_TRANSFER * BUYER_ENTER_FROM_PRODUCT * BUYER_ENTER_FROM_ORDER * PRODUCT_CARD * ORDER_CARD * EMOTICONS * VIDEO * COUPON_CARD *LOGISTICS_CARD * OTHER'
+                          example: TEXT
+                        sender:
+                          type: object
+                          description: The message sender. For system and robot roles, the shop is the sender.
+                          properties:
+                            im_user_id:
+                              type: string
+                              description: ""
+                              example: "707885565181165594"
+                            role:
+                              type: string
+                              description: ""
+                              example: BUYER
+      responses:
+        "200":
+          description: Notification accepted. Return HTTP 200 with an empty body within 3 seconds; TikTok Shop treats the notification as delivered.
+        "401":
+          description: Signature or authentication failed. Return an empty body. This is a valid semantic response but not a success acknowledgement; TikTok Shop treats it as a failed delivery and may retry per the retry schedule.
+        default:
+          description: Timeout, network failure, or any non-200 response. Delivery failed or was not acknowledged in time; TikTok Shop retries per the retry schedule.

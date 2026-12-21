@@ -1,0 +1,69 @@
+openapi: 3.1.1
+info:
+  title: TikTok Shop Webhooks
+  description: OpenAPI specification for TikTok Shop webhook notifications.
+  version: 1.0.0
+components:
+  securitySchemes:
+    TikTokShopWebhookSignature:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Lowercase hex HMAC-SHA256 of `{app_key}{raw_webhook_payload}`, keyed by the app secret. Not a bearer token; no `Bearer` prefix.
+webhooks:
+  Seller deauthorization:
+    post:
+      summary: (6) Seller deauthorization
+      description: The **seller deauthorization** webhook is triggered after a seller is deauthorized. This is important to prevent developers from assuming there is an issue with the platform authorization function.
+      operationId: receiveSellerDeauthorization6
+      security:
+        - TikTokShopWebhookSignature: []
+      parameters:
+        - name: Authorization
+          in: header
+          description: Lowercase hex HMAC-SHA256 signature of `{app_key}{raw_webhook_payload}` keyed by the app secret. Not a bearer token.
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - type: object
+                  required: []
+                  properties:
+                    type:
+                      type: integer
+                      description: The identification of each type of notification
+                      example: 6
+                    tts_notification_id:
+                      type: string
+                      description: ""
+                      example: "7327112393057371910"
+                    shop_id:
+                      type: string
+                      description: The identification of the shop
+                      example: "7494049642642441621"
+                    timestamp:
+                      type: integer
+                      description: The time when the notification is pushed, represented as a Unix timestamp (seconds).
+                      example: 1644412885
+                    data:
+                      type: object
+                      description: The object contains business parameters related to the specific notification type
+                      example: '"data": {"message": "Shop_id {xxx} is deauthorized from your APP by merchant."}'
+                      properties:
+                        message:
+                          type: string
+                          description: ""
+                          example: Shop_id {xxx} is deauthorized from your APP by merchant.
+      responses:
+        "200":
+          description: Notification accepted. Return HTTP 200 with an empty body within 3 seconds; TikTok Shop treats the notification as delivered.
+        "401":
+          description: Signature or authentication failed. Return an empty body. This is a valid semantic response but not a success acknowledgement; TikTok Shop treats it as a failed delivery and may retry per the retry schedule.
+        default:
+          description: Timeout, network failure, or any non-200 response. Delivery failed or was not acknowledged in time; TikTok Shop retries per the retry schedule.

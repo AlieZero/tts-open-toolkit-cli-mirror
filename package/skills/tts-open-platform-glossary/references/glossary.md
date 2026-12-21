@@ -8,5 +8,5 @@ Use these terms for external-facing TikTok Shop Open Platform and TTSPC explanat
 | 4PL | Shipped by platform. | Platform-managed logistics context. |
 | Developer shop | Sandbox or test shop used for development. | Sandbox, development shop, test shop. |
 | CB | Cross-border shop. | Cross-border merchant/shop. |
-| Local shop | Local seller shop. | Internal shorthand may call this "本本"; avoid that wording for external users. |
+| Local shop | Local seller shop. | Internally, this may be called "benben" (a Chinese shorthand); avoid that shorthand for external users. |
 | bundle | Combined product set. | `combined_skus`; group or bundle product. |

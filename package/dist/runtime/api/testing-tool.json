@@ -1,0 +1,5970 @@
+{
+  "module": "testing-tool",
+  "schemaVersion": 2,
+  "defaults": {
+    "enumMappings": {},
+    "responseOmitFields": [
+      "secret",
+      "app_secret",
+      "access_token",
+      "refresh_token",
+      "shop_cipher",
+      "pc_sign",
+      "test_password"
+    ],
+    "sources": [
+      "contract-source-209",
+      "contract-source-212"
+    ],
+    "routing": {
+      "strategy": "fixed",
+      "base": "frontend-default",
+      "discoveryApi": "common:region-domain",
+      "source": "contract-source-212"
+    }
+  },
+  "interfaces": [
+    {
+      "id": "testing-tool:apis",
+      "command": [
+        "testing-tool",
+        "api",
+        "list"
+      ],
+      "description": "GetDeveloperAPIs for API Testing Tool",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/open/api_test/apis",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "x-source": "contract-source-209",
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/testing_tool_ListPackageAPIsResponse"
+        },
+        "omitFields": [
+          "access_token",
+          "refresh_token",
+          "shop_cipher",
+          "pc_sign",
+          "secret",
+          "app_secret"
+        ]
+      },
+      "execution": {
+        "handler": "testingToolApiList",
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Consumed by the internal workflow; business calls are subject to a separate gate based on the target API's risk.",
+          "source": "docs/testing-tool-top-down-design.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires access eligibility for the current OAuth account and source site; seller paths are consumed only by merchant pages."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "GetDeveloperAPIs"
+          ]
+        },
+        "runtimeNote": "Fixed v1 ordinary HTTP. Online access eligibility has not been verified; sensitive responses are consumed internally only and are not displayed in chat or telemetry."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-209"
+        ],
+        "ownership": {
+          "source": "contract-source-209",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetDeveloperAPIs",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-environment-verification"
+        ]
+      }
+    },
+    {
+      "id": "testing-tool:versions",
+      "command": null,
+      "description": "ListAPIVersions for API Testing Tool",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/open/bso/api_test/api_versions",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ],
+          "x-source": "contract-source-209",
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [
+            "id"
+          ],
+          "required": [
+            "id"
+          ]
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/testing_tool_ListAPIVersionsResponse"
+        },
+        "omitFields": [
+          "access_token",
+          "refresh_token",
+          "shop_cipher",
+          "pc_sign",
+          "secret",
+          "app_secret"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Consumed by the internal workflow; business calls are subject to a separate gate based on the target API's risk.",
+          "source": "docs/testing-tool-top-down-design.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires access eligibility for the current OAuth account and source site; seller paths are consumed only by merchant pages."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "ListAPIVersions"
+          ]
+        },
+        "runtimeNote": "Fixed v1 ordinary HTTP. Online access eligibility has not been verified; sensitive responses are consumed internally only and are not displayed in chat or telemetry."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-209"
+        ],
+        "ownership": {
+          "source": "contract-source-209",
+          "fallback": null
+        },
+        "route": {
+          "handler": "ListAPIVersions",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-environment-verification"
+        ]
+      }
+    },
+    {
+      "id": "testing-tool:detail",
+      "command": [
+        "testing-tool",
+        "api",
+        "get"
+      ],
+      "description": "GetAPIDetails for API Testing Tool",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/open/api_test/api/detail",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "api_version": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "api_version"
+          ],
+          "x-source": "contract-source-209",
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [
+            "id",
+            "api_version"
+          ],
+          "required": [
+            "id",
+            "api_version"
+          ]
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/testing_tool_GetAPIRequestDetailsResponse"
+        },
+        "omitFields": [
+          "access_token",
+          "refresh_token",
+          "shop_cipher",
+          "pc_sign",
+          "secret",
+          "app_secret"
+        ]
+      },
+      "execution": {
+        "handler": "testingToolApiGet",
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Consumed by the internal workflow; business calls are subject to a separate gate based on the target API's risk.",
+          "source": "docs/testing-tool-top-down-design.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires access eligibility for the current OAuth account and source site; seller paths are consumed only by merchant pages."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "GetAPIDetails"
+          ]
+        },
+        "runtimeNote": "Fixed v1 ordinary HTTP. Online access eligibility has not been verified; sensitive responses are consumed internally only and are not displayed in chat or telemetry."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-209"
+        ],
+        "ownership": {
+          "source": "contract-source-209",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetAPIDetails",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-environment-verification"
+        ]
+      }
+    },
+    {
+      "id": "testing-tool:mock-token",
+      "command": null,
+      "description": "GetPCMockAccessToken for API Testing Tool",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/open/api_test/pc_mock_token",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {},
+          "required": [],
+          "x-source": "contract-source-209",
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/testing_tool_GetMockPCAccessTokenResponse"
+        },
+        "omitFields": [
+          "access_token",
+          "refresh_token",
+          "shop_cipher",
+          "pc_sign",
+          "secret",
+          "app_secret"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L3",
+          "effect": "write",
+          "requiresConfirmation": true,
+          "consequence": "Consumed by the internal workflow; business calls are subject to a separate gate based on the target API's risk.",
+          "source": "docs/testing-tool-top-down-design.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires access eligibility for the current OAuth account and source site; seller paths are consumed only by merchant pages."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "GetPCMockAccessToken"
+          ]
+        },
+        "runtimeNote": "Fixed v1 ordinary HTTP. Online access eligibility has not been verified; sensitive responses are consumed internally only and are not displayed in chat or telemetry."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-209"
+        ],
+        "ownership": {
+          "source": "contract-source-209",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetPCMockAccessToken",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-environment-verification"
+        ]
+      }
+    },
+    {
+      "id": "testing-tool:pc-sign",
+      "command": null,
+      "description": "GetPCSign for API Testing Tool",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/open/api_test/pc_sign",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "app_key": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "app_key"
+          ],
+          "x-source": "contract-source-209",
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [
+            "app_key"
+          ],
+          "required": [
+            "app_key"
+          ]
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/testing_tool_GetPCSignResponse"
+        },
+        "omitFields": [
+          "access_token",
+          "refresh_token",
+          "shop_cipher",
+          "pc_sign",
+          "secret",
+          "app_secret"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Consumed by the internal workflow; business calls are subject to a separate gate based on the target API's risk.",
+          "source": "docs/testing-tool-top-down-design.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires access eligibility for the current OAuth account and source site; seller paths are consumed only by merchant pages."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "GetPCSign"
+          ]
+        },
+        "runtimeNote": "Fixed v1 ordinary HTTP. Online access eligibility has not been verified; sensitive responses are consumed internally only and are not displayed in chat or telemetry."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-209"
+        ],
+        "ownership": {
+          "source": "contract-source-209",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetPCSign",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-environment-verification"
+        ]
+      }
+    },
+    {
+      "id": "testing-tool:seller-shops",
+      "command": null,
+      "description": "ListSellerAuthShops for API Testing Tool",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/open/api_test/seller/shops",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "pc_sign": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "pc_sign"
+          ],
+          "x-source": "contract-source-209",
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [
+            "pc_sign"
+          ],
+          "required": [
+            "pc_sign"
+          ]
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/testing_tool_ListSellerAuthShopResponse"
+        },
+        "omitFields": [
+          "access_token",
+          "refresh_token",
+          "shop_cipher",
+          "pc_sign",
+          "secret",
+          "app_secret"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Consumed by the internal workflow; business calls are subject to a separate gate based on the target API's risk.",
+          "source": "docs/testing-tool-top-down-design.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires access eligibility for the current OAuth account and source site; seller paths are consumed only by merchant pages."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "ListSellerAuthShops"
+          ]
+        },
+        "runtimeNote": "Consumed only by merchant pages; requires Seller Center login/authorization context, which the current Partner CLI cannot replace. Fixed v1; online access eligibility has not been verified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-209"
+        ],
+        "ownership": {
+          "source": "contract-source-209",
+          "fallback": null
+        },
+        "route": {
+          "handler": "ListSellerAuthShops",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-environment-verification"
+        ]
+      }
+    },
+    {
+      "id": "testing-tool:pc-code",
+      "command": null,
+      "description": "GetPCAuthCode for API Testing Tool",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/open/api_test/seller/pc_code",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "pc_sign": {
+              "type": "string"
+            },
+            "shop_id": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "pc_sign"
+          ],
+          "x-source": "contract-source-209",
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "pc_sign",
+            "shop_id"
+          ],
+          "required": [
+            "pc_sign"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [
+            "pc_sign",
+            "code",
+            "queries",
+            "headers"
+          ],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/testing_tool_GetPCAuthCodeResponse"
+        },
+        "omitFields": [
+          "access_token",
+          "refresh_token",
+          "shop_cipher",
+          "pc_sign",
+          "secret",
+          "app_secret"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L3",
+          "effect": "write",
+          "requiresConfirmation": true,
+          "consequence": "Consumed by the internal workflow; business calls are subject to a separate gate based on the target API's risk.",
+          "source": "docs/testing-tool-top-down-design.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires access eligibility for the current OAuth account and source site; seller paths are consumed only by merchant pages."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "GetPCAuthCode"
+          ]
+        },
+        "runtimeNote": "Consumed only by merchant pages; requires Seller Center login/authorization context, which the current Partner CLI cannot replace. Fixed v1; online access eligibility has not been verified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-209"
+        ],
+        "ownership": {
+          "source": "contract-source-209",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetPCAuthCode",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-environment-verification"
+        ]
+      }
+    },
+    {
+      "id": "testing-tool:pc-token",
+      "command": null,
+      "description": "GetPCAccessToken for API Testing Tool",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/open/api_test/pc_token",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string"
+            },
+            "app_key": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "code",
+            "app_key"
+          ],
+          "x-source": "contract-source-209",
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [
+            "code",
+            "app_key"
+          ],
+          "required": [
+            "code",
+            "app_key"
+          ]
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [
+            "pc_sign",
+            "code",
+            "queries",
+            "headers"
+          ],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/testing_tool_GetPCAccessTokenResponse"
+        },
+        "omitFields": [
+          "access_token",
+          "refresh_token",
+          "shop_cipher",
+          "pc_sign",
+          "secret",
+          "app_secret"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L3",
+          "effect": "write",
+          "requiresConfirmation": true,
+          "consequence": "Consumed by the internal workflow; business calls are subject to a separate gate based on the target API's risk.",
+          "source": "docs/testing-tool-top-down-design.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires access eligibility for the current OAuth account and source site; seller paths are consumed only by merchant pages."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "GetPCAccessToken"
+          ]
+        },
+        "runtimeNote": "Fixed v1 ordinary HTTP. Online access eligibility has not been verified; sensitive responses are consumed internally only and are not displayed in chat or telemetry."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-209"
+        ],
+        "ownership": {
+          "source": "contract-source-209",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetPCAccessToken",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-environment-verification"
+        ]
+      }
+    },
+    {
+      "id": "testing-tool:example",
+      "command": [
+        "testing-tool",
+        "example"
+      ],
+      "description": "GetRequestDemo for API Testing Tool",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/open/api_test/request_demo",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "$ref": "#/$defs/testing_tool_DemoMode"
+            },
+            "method": {
+              "$ref": "#/$defs/testing_tool_Method"
+            },
+            "path": {
+              "type": "string"
+            },
+            "queries": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "body_json_str": {
+              "type": "string"
+            },
+            "headers": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "path_variables": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "mode",
+            "method",
+            "path"
+          ],
+          "x-source": "contract-source-209",
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "mode",
+            "method",
+            "path",
+            "queries",
+            "body_json_str",
+            "headers",
+            "path_variables"
+          ],
+          "required": [
+            "mode",
+            "method",
+            "path"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {
+          "input.method": "Derive the Method from the target API's actual details: POST=1/GET=2/PUT=3/DELETE=4."
+        },
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [
+            "pc_sign",
+            "code",
+            "queries",
+            "headers"
+          ],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/testing_tool_GenRequestDemoResponse"
+        },
+        "omitFields": [
+          "access_token",
+          "refresh_token",
+          "shop_cipher",
+          "pc_sign",
+          "secret",
+          "app_secret"
+        ]
+      },
+      "execution": {
+        "handler": "testingToolExample",
+        "risk": {
+          "level": "L3",
+          "effect": "read",
+          "requiresConfirmation": true,
+          "consequence": "Consumed by the internal workflow; business calls are subject to a separate gate based on the target API's risk.",
+          "source": "docs/testing-tool-top-down-design.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires access eligibility for the current OAuth account and source site; seller paths are consumed only by merchant pages."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "GetRequestDemo"
+          ]
+        },
+        "runtimeNote": "Fixed v1 ordinary HTTP. Online access eligibility has not been verified; sensitive responses are consumed internally only and are not displayed in chat or telemetry."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-209"
+        ],
+        "ownership": {
+          "source": "contract-source-209",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetRequestDemo",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-environment-verification"
+        ]
+      }
+    },
+    {
+      "id": "testing-tool:invoke",
+      "command": [
+        "testing-tool",
+        "call"
+      ],
+      "description": "InvokeAPI for API Testing Tool",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/open/api_test/api/invoke",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "method": {
+              "$ref": "#/$defs/testing_tool_Method"
+            },
+            "path": {
+              "type": "string"
+            },
+            "queries": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "body_json_str": {
+              "type": "string"
+            },
+            "headers": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "path_variables": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "method",
+            "path",
+            "id"
+          ],
+          "x-source": "contract-source-209",
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "id",
+            "method",
+            "path",
+            "queries",
+            "body_json_str",
+            "headers",
+            "path_variables"
+          ],
+          "required": [
+            "method",
+            "path",
+            "id"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {
+          "input.method": "Derive the Method from the target API's actual details: POST=1/GET=2/PUT=3/DELETE=4."
+        },
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [
+            "pc_sign",
+            "code",
+            "queries",
+            "headers"
+          ],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/testing_tool_InvokeAPIResponse"
+        },
+        "omitFields": [
+          "access_token",
+          "refresh_token",
+          "shop_cipher",
+          "pc_sign",
+          "secret",
+          "app_secret"
+        ]
+      },
+      "execution": {
+        "handler": "testingToolCall",
+        "risk": {
+          "level": "L3",
+          "effect": "write",
+          "requiresConfirmation": true,
+          "consequence": "Consumed by the internal workflow; business calls are subject to a separate gate based on the target API's risk.",
+          "source": "docs/testing-tool-top-down-design.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires access eligibility for the current OAuth account and source site; seller paths are consumed only by merchant pages."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "InvokeAPI"
+          ]
+        },
+        "runtimeNote": "Fixed v1 ordinary HTTP. Online access eligibility has not been verified; sensitive responses are consumed internally only and are not displayed in chat or telemetry."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-209"
+        ],
+        "ownership": {
+          "source": "contract-source-209",
+          "fallback": null
+        },
+        "route": {
+          "handler": "InvokeAPI",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-environment-verification"
+        ]
+      }
+    },
+    {
+      "id": "GET:/api/v1/open/api_test/auth_scs",
+      "command": [
+        "testing-tool",
+        "authorized-shops",
+        "list"
+      ],
+      "description": "Query authorized shops associated with the API test signature",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/open/api_test/auth_scs",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "pc_sign": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "pc_sign"
+          ],
+          "x-source": "contract-source-209",
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [
+            "pc_sign"
+          ],
+          "required": [
+            "pc_sign"
+          ]
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {
+          "input.pc_sign": "API test signature; the server uses ParsePCSIgnInfo to parse App/authorization information. This is sensitive input."
+        },
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [
+            "pc_sign"
+          ],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/testing_tool_ListAPPAuthorizedSCsResponse"
+        },
+        "omitFields": [
+          "access_token",
+          "test_password",
+          "pc_sign",
+          "shop_cipher",
+          "app_secret",
+          "secret"
+        ]
+      },
+      "execution": {
+        "handler": "testingToolAuthorizedShopsList",
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Parse pc_sign and read the App's authorized shops.",
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "The OAuth account identity must be resolvable, and the target METHOD+PATH must be allowed by the server-side TCC OAuth allowlist.",
+            "pc_sign must be parseable by the server; this command neither generates nor guesses a signature."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Parse pc_sign and read the App's authorized shops."
+          ]
+        },
+        "runtimeNote": "Parameters are obtained internally by the testing-tool workflow. Fixed v1; the Seller Center authentication boundary is preserved, and online access eligibility has not been verified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-25",
+          "contract-source-26",
+          "contract-source-27",
+          "contract-source-28",
+          "contract-source-29",
+          "contract-source-55",
+          "contract-source-209"
+        ],
+        "ownership": {
+          "source": "contract-source-27",
+          "fallback": null
+        },
+        "route": {
+          "handler": "ListAPPAuthorizedSCs",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-environment-verification"
+        ]
+      }
+    },
+    {
+      "id": "POST:/api/v1/open/api_test/api/apps",
+      "command": [
+        "testing-tool",
+        "app",
+        "list"
+      ],
+      "description": "Query Apps that can test the specified API",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/open/api_test/api/apps",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "$ref": "#/$defs/testing_tool_Method"
+            },
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "method",
+            "path"
+          ],
+          "x-source": "contract-source-209",
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "method",
+            "path"
+          ],
+          "required": [
+            "method",
+            "path"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {
+          "input.method": "Derive the Method from the target API's actual details: POST=1/GET=2/PUT=3/DELETE=4.",
+          "input.path": "The path of the target API to be tested."
+        },
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/testing_tool_GetAPIAPPsResponse"
+        },
+        "omitFields": [
+          "access_token",
+          "test_password",
+          "pc_sign",
+          "shop_cipher",
+          "app_secret",
+          "secret"
+        ]
+      },
+      "execution": {
+        "handler": "testingToolAppList",
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Query the current Partner's Apps and filter them by API scope.",
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "The OAuth account identity must be resolvable, and the target METHOD+PATH must be allowed by the server-side TCC OAuth allowlist."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Query the current Partner's Apps and filter them by API scope."
+          ]
+        },
+        "runtimeNote": "Parameters are obtained internally by the testing-tool workflow. Fixed v1; the Seller Center authentication boundary is preserved, and online access eligibility has not been verified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-25",
+          "contract-source-26",
+          "contract-source-27",
+          "contract-source-28",
+          "contract-source-29",
+          "contract-source-56",
+          "contract-source-209"
+        ],
+        "ownership": {
+          "source": "contract-source-27",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetAPIAPPs",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-environment-verification"
+        ]
+      }
+    },
+    {
+      "id": "GET:/api/v1/open/api_test/seller/app/scopes",
+      "command": [
+        "testing-tool",
+        "scopes",
+        "list"
+      ],
+      "description": "Query App permissions associated with the API test signature",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/open/api_test/seller/app/scopes",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "pc_sign": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "pc_sign"
+          ],
+          "x-source": "contract-source-209",
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [
+            "pc_sign"
+          ],
+          "required": [
+            "pc_sign"
+          ]
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {
+          "input.pc_sign": "API test signature; the server uses ParsePCSIgnInfo to parse App/authorization information. This is sensitive input."
+        },
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [
+            "pc_sign"
+          ],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/testing_tool_ListAppScopesResponse"
+        },
+        "omitFields": [
+          "access_token",
+          "test_password",
+          "pc_sign",
+          "shop_cipher",
+          "app_secret",
+          "secret"
+        ]
+      },
+      "execution": {
+        "handler": "testingToolScopesList",
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Read the scopes of the App associated with the signature; this route additionally requires Seller Center authentication context.",
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "The OAuth account identity must be resolvable, and the target METHOD+PATH must be allowed by the server-side TCC OAuth allowlist.",
+            "Seller Center login and permission middleware requirements must also be satisfied; a Partner OAuth Token alone does not guarantee access.",
+            "pc_sign must be parseable by the server; this command neither generates nor guesses a signature."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Read the scopes of the App associated with the signature; this route additionally requires Seller Center authentication context."
+          ]
+        },
+        "runtimeNote": "Consumed only by merchant pages; requires Seller Center login/authorization context, which the current Partner CLI cannot replace. Fixed v1; online access eligibility has not been verified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-25",
+          "contract-source-26",
+          "contract-source-27",
+          "contract-source-28",
+          "contract-source-29",
+          "contract-source-57",
+          "contract-source-209"
+        ],
+        "ownership": {
+          "source": "contract-source-27",
+          "fallback": null
+        },
+        "route": {
+          "handler": "ListAPPScopes",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-environment-verification"
+        ]
+      }
+    },
+    {
+      "id": "sandbox:quick:shops",
+      "command": null,
+      "description": "List App-specific sandbox authorization candidates for the unified quick workflow",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/open/api_test/sandbox/shops",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "app_key": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "app_key"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [
+            "app_key"
+          ],
+          "required": [
+            "app_key"
+          ]
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {
+          "input.app_key": "Target App Key; the backend verifies that the App belongs to the current Partner and is not deactivated."
+        },
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "integer"
+            },
+            "message": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "shops": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/quick_APITestSandboxShop"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Read the App's sandbox candidates; candidates from other sites must have their eligibility reverified at their own site.",
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "The selected OAuth source site must allow this route.",
+            "The Partner must have Sandbox membership permission and the target App."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "Return the actual Shop ID, market, account type and source site; candidates are not evidence of completed authorization."
+          ]
+        },
+        "runtimeNote": "testing-tool market list and shop list reuse this definition to aggregate existing-shop markets by actual site+region_code; this does not establish creation eligibility. See docs/testing-tool-authorization-upgrade.md for the latest frontend behavior. session and the old sandbox quick entry point share the issuance workflow and save attempt state before issuance; the OAuth source remains fixed. Online access eligibility has not been verified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-131",
+          "contract-source-134",
+          "contract-source-136"
+        ],
+        "ownership": {
+          "source": "contract-source-136",
+          "fallback": null
+        },
+        "route": {
+          "handler": "ListAPITestSandboxShops",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-deployment"
+        ]
+      }
+    },
+    {
+      "id": "sandbox:quick:authorize",
+      "command": null,
+      "description": "Issue a temporary sandbox test token for the unified quick workflow",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/open/api_test/sandbox/authorize",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "app_key": {
+              "type": "string",
+              "minLength": 1
+            },
+            "shop_id": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            }
+          },
+          "required": [
+            "app_key",
+            "shop_id"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "app_key",
+            "shop_id"
+          ],
+          "required": [
+            "app_key",
+            "shop_id"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {
+          "input.app_key": "A valid App Key belonging to the current Partner.",
+          "input.shop_id": "The actual sandbox Shop ID, which is distinct from Seller ID."
+        },
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "integer"
+            },
+            "message": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "token": {
+                  "type": "object",
+                  "properties": {
+                    "access_token": {
+                      "type": "string"
+                    },
+                    "access_token_expire_in": {
+                      "type": "integer",
+                      "description": "The Token's absolute expiry time, expressed as a Unix timestamp in seconds since 1970-01-01 00:00:00 UTC. It is neither remaining validity in seconds nor a millisecond timestamp. Multiply by 1000 to convert to milliseconds, then compare with Date.now(); do not add the current time. Upstream Expires is generated by adding the validity period to the current time and calling Unix(); the HTTP layer passes it through unchanged.",
+                      "x-description-sources": [
+                        "contract-source-210",
+                        "contract-source-211"
+                      ]
+                    },
+                    "app_key": {
+                      "type": "string"
+                    },
+                    "shop_id": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "user_region": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "shop": {
+                  "$ref": "#/$defs/quick_APITestSandboxShop"
+                }
+              }
+            }
+          }
+        },
+        "omitFields": [
+          "access_token"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L3",
+          "effect": "write",
+          "requiresConfirmation": true,
+          "consequence": "Issue temporary test credentials for the specified App and sandbox shop; do not retry automatically.",
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires Sandbox membership permission, a valid App belonging to the current Partner and a valid shop at the current site.",
+            "The backend validates the merchant's current operating market and the App authorization policy."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "Return a temporary Token, an absolute expiry timestamp in seconds and actual shop information for the merchant's current operating market."
+          ]
+        },
+        "runtimeNote": "testing-tool session and the old sandbox quick entry point share one issuance workflow; the OAuth source remains fixed. Online access eligibility has not been verified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-131",
+          "contract-source-135",
+          "contract-source-136"
+        ],
+        "ownership": {
+          "source": "contract-source-136",
+          "fallback": null
+        },
+        "route": {
+          "handler": "AuthorizeAPITestSandboxShop",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-deployment"
+        ]
+      }
+    },
+    {
+      "id": "sandbox:quick:cipher",
+      "command": null,
+      "description": "Read the shop cipher for the unified quick authorization workflow",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/open/bso/api_test/api/shop_cipher",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "shop_id": {
+              "type": "string",
+              "pattern": "^[1-9][0-9]*$"
+            },
+            "shop_region": {
+              "type": "string",
+              "minLength": 2
+            }
+          },
+          "required": [
+            "shop_id",
+            "shop_region"
+          ],
+          "additionalProperties": false
+        },
+        "query": {
+          "fields": [
+            "shop_id",
+            "shop_region"
+          ],
+          "required": [
+            "shop_id",
+            "shop_region"
+          ]
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {
+          "input.shop_id": "The actual Shop ID from the Token issuance response.",
+          "input.shop_region": "The alpha country code corresponding to shop.region_code returned by issuance; do not use the merchant's BaseRegion."
+        },
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "integer"
+            },
+            "message": {
+              "type": "string"
+            },
+            "data": {
+              "type": "object",
+              "properties": {
+                "shop_cipher": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "omitFields": [
+          "shop_cipher"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Read shop cipher for the specified shop; this does not issue Token again.",
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires the same site and App/Shop context, with a valid test Token."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "Declare test credentials ready only after obtaining a nonempty shop_cipher."
+          ]
+        },
+        "runtimeNote": "testing-tool session and the old sandbox quick entry point share one issuance workflow; the OAuth source remains fixed. Online access eligibility has not been verified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-131",
+          "contract-source-136"
+        ],
+        "ownership": {
+          "source": "contract-source-136",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetShopCipher",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "live-oauth-admission-and-deployment",
+          "dynamic-backend-execution"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "developer_latest__open_serv_ListAPPAuthorizedSCsRequest": {
+      "x-source": "contract-source-25",
+      "type": "object",
+      "properties": {
+        "pc_sign": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {
+            "query": "pc_sign"
+          },
+          "x-description-status": "unreviewed"
+        },
+        "version": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {
+            "path": "version"
+          },
+          "x-description-status": "unreviewed"
+        }
+      },
+      "required": [
+        "pc_sign"
+      ]
+    },
+    "developer_latest__open_serv_ListAPPAuthorizedSCsResponse": {
+      "x-source": "contract-source-25",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-proto-type": "int32",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "message": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/developer_latest__open_serv_LandSCInfoPKG"
+          },
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "developer_latest__open_serv_LandSCInfoPKG": {
+      "x-source": "contract-source-25",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "name": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "description": "Source comment: land name",
+          "x-description-sources": [
+            "contract-source-25",
+            "contract-source-95"
+          ]
+        },
+        "logo": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/developer_latest__open_serv_RegionSCInfo"
+          },
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "logo"
+      ]
+    },
+    "developer_latest__open_serv_RegionSCInfo": {
+      "x-source": "contract-source-25",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "name": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "description": "Source comment: country region name",
+          "x-description-sources": [
+            "contract-source-25",
+            "contract-source-95"
+          ]
+        },
+        "desc": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "link": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "logo": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "land": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "land_logo": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "region": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "desc",
+        "link",
+        "logo",
+        "land",
+        "land_logo"
+      ]
+    },
+    "developer_latest__open_serv_GetAPIAPPsRequest": {
+      "x-source": "contract-source-25",
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "integer",
+          "x-proto-type": "int32",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "path": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "version": {
+          "type": "integer",
+          "x-proto-type": "int32",
+          "x-binding": {
+            "path": "version"
+          },
+          "x-description-status": "unreviewed"
+        }
+      },
+      "required": [
+        "method",
+        "path"
+      ]
+    },
+    "developer_latest__open_serv_GetAPIAPPsResponse": {
+      "x-source": "contract-source-25",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-proto-type": "int32",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "message": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "data": {
+          "$ref": "#/$defs/developer_latest__open_serv_GetAPIAPPsData",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "developer_latest__open_serv_GetAPIAPPsData": {
+      "x-source": "contract-source-25",
+      "type": "object",
+      "properties": {
+        "apps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/developer_latest__open_serv_APP"
+          },
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "platform_app_available": {
+          "type": "boolean",
+          "x-proto-type": "bool",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        }
+      },
+      "required": []
+    },
+    "developer_latest__open_serv_APP": {
+      "x-source": "contract-source-25",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "icon_url": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "name": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "is_available": {
+          "type": "boolean",
+          "x-proto-type": "bool",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "secret": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "status": {
+          "type": "integer",
+          "x-proto-type": "int32",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        }
+      },
+      "required": []
+    },
+    "developer_latest__open_serv_ListAppScopesRequest": {
+      "x-source": "contract-source-25",
+      "type": "object",
+      "properties": {
+        "pc_sign": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {
+            "query": "pc_sign"
+          },
+          "x-description-status": "unreviewed"
+        },
+        "version": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {
+            "path": "version"
+          },
+          "x-description-status": "unreviewed"
+        }
+      },
+      "required": [
+        "pc_sign"
+      ]
+    },
+    "developer_latest__open_serv_ListAppScopesResponse": {
+      "x-source": "contract-source-25",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-proto-type": "int32",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "message": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "data": {
+          "$ref": "#/$defs/developer_latest__open_serv_ListAppScopesData",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "developer_latest__open_serv_ListAppScopesData": {
+      "x-source": "contract-source-25",
+      "type": "object",
+      "properties": {
+        "scopes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/developer_latest__open_serv_Scope"
+          },
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "app": {
+          "$ref": "#/$defs/developer_latest__open_serv_APP",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        }
+      },
+      "required": []
+    },
+    "developer_latest__open_serv_Scope": {
+      "x-source": "contract-source-25",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "description": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        },
+        "logo": {
+          "type": "string",
+          "x-proto-type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ]
+    },
+    "quick_APITestSandboxShop": {
+      "type": "object",
+      "properties": {
+        "shop_id": {
+          "type": "string"
+        },
+        "shop_name": {
+          "type": "string"
+        },
+        "region_code": {
+          "$ref": "#/$defs/developer__common_CountryCode"
+        },
+        "seller_type": {
+          "$ref": "#/$defs/developer__seller_data_SellerType"
+        },
+        "account_type": {
+          "$ref": "#/$defs/developer__open_serv_SandboxSellerAccountType"
+        },
+        "site": {
+          "$ref": "#/$defs/quick_APITestSandboxSite"
+        },
+        "expiration_time_ms": {
+          "type": "integer"
+        }
+      }
+    },
+    "developer__common_CountryCode": {
+      "enum": [
+        0,
+        4,
+        8,
+        10,
+        12,
+        16,
+        20,
+        24,
+        28,
+        31,
+        32,
+        36,
+        40,
+        44,
+        48,
+        50,
+        51,
+        52,
+        56,
+        60,
+        64,
+        68,
+        70,
+        72,
+        74,
+        76,
+        84,
+        86,
+        90,
+        92,
+        96,
+        100,
+        104,
+        108,
+        112,
+        116,
+        120,
+        124,
+        132,
+        136,
+        140,
+        144,
+        148,
+        152,
+        156,
+        158,
+        162,
+        166,
+        170,
+        174,
+        175,
+        178,
+        180,
+        184,
+        188,
+        191,
+        192,
+        196,
+        203,
+        204,
+        208,
+        212,
+        214,
+        218,
+        222,
+        226,
+        231,
+        232,
+        233,
+        234,
+        238,
+        239,
+        242,
+        246,
+        248,
+        250,
+        254,
+        258,
+        260,
+        262,
+        266,
+        268,
+        270,
+        275,
+        276,
+        288,
+        292,
+        296,
+        300,
+        304,
+        308,
+        312,
+        316,
+        320,
+        324,
+        328,
+        332,
+        334,
+        336,
+        340,
+        344,
+        348,
+        352,
+        356,
+        360,
+        364,
+        368,
+        372,
+        376,
+        380,
+        384,
+        388,
+        392,
+        398,
+        400,
+        404,
+        408,
+        410,
+        414,
+        417,
+        418,
+        422,
+        426,
+        428,
+        430,
+        434,
+        438,
+        440,
+        442,
+        446,
+        450,
+        454,
+        458,
+        462,
+        466,
+        470,
+        474,
+        478,
+        480,
+        484,
+        492,
+        496,
+        498,
+        499,
+        500,
+        504,
+        508,
+        512,
+        516,
+        520,
+        524,
+        528,
+        531,
+        533,
+        534,
+        535,
+        540,
+        548,
+        554,
+        558,
+        562,
+        566,
+        570,
+        574,
+        578,
+        580,
+        581,
+        583,
+        584,
+        585,
+        586,
+        591,
+        598,
+        600,
+        604,
+        608,
+        612,
+        616,
+        620,
+        624,
+        626,
+        630,
+        634,
+        638,
+        642,
+        643,
+        646,
+        652,
+        654,
+        659,
+        660,
+        662,
+        663,
+        666,
+        670,
+        674,
+        678,
+        682,
+        686,
+        688,
+        690,
+        694,
+        702,
+        703,
+        704,
+        705,
+        706,
+        710,
+        716,
+        724,
+        728,
+        729,
+        732,
+        740,
+        744,
+        748,
+        752,
+        756,
+        760,
+        762,
+        764,
+        768,
+        772,
+        776,
+        780,
+        784,
+        788,
+        792,
+        795,
+        796,
+        798,
+        800,
+        804,
+        807,
+        818,
+        826,
+        831,
+        832,
+        833,
+        834,
+        840,
+        850,
+        854,
+        858,
+        860,
+        862,
+        876,
+        882,
+        887,
+        894
+      ],
+      "type": "integer",
+      "x-source": "contract-source-143",
+      "x-protocol-enum": [
+        {
+          "symbol": "UNKNOWN",
+          "value": 0,
+          "description": "Unknown country/region code"
+        },
+        {
+          "symbol": "AF",
+          "value": 4,
+          "description": "Afghanistan (AF, ISO 3166-1 numeric code 4)"
+        },
+        {
+          "symbol": "AL",
+          "value": 8,
+          "description": "Albania (AL, ISO 3166-1 numeric code 8)"
+        },
+        {
+          "symbol": "AQ",
+          "value": 10,
+          "description": "Antarctica (AQ, ISO 3166-1 numeric code 10)"
+        },
+        {
+          "symbol": "DZ",
+          "value": 12,
+          "description": "Algeria (DZ, ISO 3166-1 numeric code 12)"
+        },
+        {
+          "symbol": "AS",
+          "value": 16,
+          "description": "American Samoa (AS, ISO 3166-1 numeric code 16)"
+        },
+        {
+          "symbol": "AD",
+          "value": 20,
+          "description": "Andorra (AD, ISO 3166-1 numeric code 20)"
+        },
+        {
+          "symbol": "AO",
+          "value": 24,
+          "description": "Angola (AO, ISO 3166-1 numeric code 24)"
+        },
+        {
+          "symbol": "AG",
+          "value": 28,
+          "description": "Antigua & Barbuda (AG, ISO 3166-1 numeric code 28)"
+        },
+        {
+          "symbol": "AZ",
+          "value": 31,
+          "description": "Azerbaijan (AZ, ISO 3166-1 numeric code 31)"
+        },
+        {
+          "symbol": "AR",
+          "value": 32,
+          "description": "Argentina (AR, ISO 3166-1 numeric code 32)"
+        },
+        {
+          "symbol": "AU",
+          "value": 36,
+          "description": "Australia (AU, ISO 3166-1 numeric code 36)"
+        },
+        {
+          "symbol": "AT",
+          "value": 40,
+          "description": "Austria (AT, ISO 3166-1 numeric code 40)"
+        },
+        {
+          "symbol": "BS",
+          "value": 44,
+          "description": "Bahamas (BS, ISO 3166-1 numeric code 44)"
+        },
+        {
+          "symbol": "BH",
+          "value": 48,
+          "description": "Bahrain (BH, ISO 3166-1 numeric code 48)"
+        },
+        {
+          "symbol": "BD",
+          "value": 50,
+          "description": "Bangladesh (BD, ISO 3166-1 numeric code 50)"
+        },
+        {
+          "symbol": "AM",
+          "value": 51,
+          "description": "Armenia (AM, ISO 3166-1 numeric code 51)"
+        },
+        {
+          "symbol": "BB",
+          "value": 52,
+          "description": "Barbados (BB, ISO 3166-1 numeric code 52)"
+        },
+        {
+          "symbol": "BE",
+          "value": 56,
+          "description": "Belgium (BE, ISO 3166-1 numeric code 56)"
+        },
+        {
+          "symbol": "BM",
+          "value": 60,
+          "description": "Bermuda (BM, ISO 3166-1 numeric code 60)"
+        },
+        {
+          "symbol": "BT",
+          "value": 64,
+          "description": "Bhutan (BT, ISO 3166-1 numeric code 64)"
+        },
+        {
+          "symbol": "BO",
+          "value": 68,
+          "description": "Bolivia (BO, ISO 3166-1 numeric code 68)"
+        },
+        {
+          "symbol": "BA",
+          "value": 70,
+          "description": "Bosnia & Herzegovina (BA, ISO 3166-1 numeric code 70)"
+        },
+        {
+          "symbol": "BW",
+          "value": 72,
+          "description": "Botswana (BW, ISO 3166-1 numeric code 72)"
+        },
+        {
+          "symbol": "BV",
+          "value": 74,
+          "description": "Bouvet Island (BV, ISO 3166-1 numeric code 74)"
+        },
+        {
+          "symbol": "BR",
+          "value": 76,
+          "description": "Brazil (BR, ISO 3166-1 numeric code 76)"
+        },
+        {
+          "symbol": "BZ",
+          "value": 84,
+          "description": "Belize (BZ, ISO 3166-1 numeric code 84)"
+        },
+        {
+          "symbol": "IO",
+          "value": 86,
+          "description": "British Indian Ocean Territory (IO, ISO 3166-1 numeric code 86)"
+        },
+        {
+          "symbol": "SB",
+          "value": 90,
+          "description": "Solomon Islands (SB, ISO 3166-1 numeric code 90)"
+        },
+        {
+          "symbol": "VG",
+          "value": 92,
+          "description": "British Virgin Islands (VG, ISO 3166-1 numeric code 92)"
+        },
+        {
+          "symbol": "BN",
+          "value": 96,
+          "description": "Brunei (BN, ISO 3166-1 numeric code 96)"
+        },
+        {
+          "symbol": "BG",
+          "value": 100,
+          "description": "Bulgaria (BG, ISO 3166-1 numeric code 100)"
+        },
+        {
+          "symbol": "MM",
+          "value": 104,
+          "description": "Myanmar (Burma) (MM, ISO 3166-1 numeric code 104)"
+        },
+        {
+          "symbol": "BI",
+          "value": 108,
+          "description": "Burundi (BI, ISO 3166-1 numeric code 108)"
+        },
+        {
+          "symbol": "BY",
+          "value": 112,
+          "description": "Belarus (BY, ISO 3166-1 numeric code 112)"
+        },
+        {
+          "symbol": "KH",
+          "value": 116,
+          "description": "Cambodia (KH, ISO 3166-1 numeric code 116)"
+        },
+        {
+          "symbol": "CM",
+          "value": 120,
+          "description": "Cameroon (CM, ISO 3166-1 numeric code 120)"
+        },
+        {
+          "symbol": "CA",
+          "value": 124,
+          "description": "Canada (CA, ISO 3166-1 numeric code 124)"
+        },
+        {
+          "symbol": "CV",
+          "value": 132,
+          "description": "Cape Verde (CV, ISO 3166-1 numeric code 132)"
+        },
+        {
+          "symbol": "KY",
+          "value": 136,
+          "description": "Cayman Islands (KY, ISO 3166-1 numeric code 136)"
+        },
+        {
+          "symbol": "CF",
+          "value": 140,
+          "description": "Central African Republic (CF, ISO 3166-1 numeric code 140)"
+        },
+        {
+          "symbol": "LK",
+          "value": 144,
+          "description": "Sri Lanka (LK, ISO 3166-1 numeric code 144)"
+        },
+        {
+          "symbol": "TD",
+          "value": 148,
+          "description": "Chad (TD, ISO 3166-1 numeric code 148)"
+        },
+        {
+          "symbol": "CL",
+          "value": 152,
+          "description": "Chile (CL, ISO 3166-1 numeric code 152)"
+        },
+        {
+          "symbol": "CN",
+          "value": 156,
+          "description": "China (CN, ISO 3166-1 numeric code 156)"
+        },
+        {
+          "symbol": "TW",
+          "value": 158,
+          "description": "Taiwan (TW, ISO 3166-1 numeric code 158)"
+        },
+        {
+          "symbol": "CX",
+          "value": 162,
+          "description": "Christmas Island (CX, ISO 3166-1 numeric code 162)"
+        },
+        {
+          "symbol": "CC",
+          "value": 166,
+          "description": "Cocos (Keeling) Islands (CC, ISO 3166-1 numeric code 166)"
+        },
+        {
+          "symbol": "CO",
+          "value": 170,
+          "description": "Colombia (CO, ISO 3166-1 numeric code 170)"
+        },
+        {
+          "symbol": "KM",
+          "value": 174,
+          "description": "Comoros (KM, ISO 3166-1 numeric code 174)"
+        },
+        {
+          "symbol": "YT",
+          "value": 175,
+          "description": "Mayotte (YT, ISO 3166-1 numeric code 175)"
+        },
+        {
+          "symbol": "CG",
+          "value": 178,
+          "description": "Congo - Brazzaville (CG, ISO 3166-1 numeric code 178)"
+        },
+        {
+          "symbol": "CD",
+          "value": 180,
+          "description": "Congo - Kinshasa (CD, ISO 3166-1 numeric code 180)"
+        },
+        {
+          "symbol": "CK",
+          "value": 184,
+          "description": "Cook Islands (CK, ISO 3166-1 numeric code 184)"
+        },
+        {
+          "symbol": "CR",
+          "value": 188,
+          "description": "Costa Rica (CR, ISO 3166-1 numeric code 188)"
+        },
+        {
+          "symbol": "HR",
+          "value": 191,
+          "description": "Croatia (HR, ISO 3166-1 numeric code 191)"
+        },
+        {
+          "symbol": "CU",
+          "value": 192,
+          "description": "Cuba (CU, ISO 3166-1 numeric code 192)"
+        },
+        {
+          "symbol": "CY",
+          "value": 196,
+          "description": "Cyprus (CY, ISO 3166-1 numeric code 196)"
+        },
+        {
+          "symbol": "CZ",
+          "value": 203,
+          "description": "Czechia (CZ, ISO 3166-1 numeric code 203)"
+        },
+        {
+          "symbol": "BJ",
+          "value": 204,
+          "description": "Benin (BJ, ISO 3166-1 numeric code 204)"
+        },
+        {
+          "symbol": "DK",
+          "value": 208,
+          "description": "Denmark (DK, ISO 3166-1 numeric code 208)"
+        },
+        {
+          "symbol": "DM",
+          "value": 212,
+          "description": "Dominica (DM, ISO 3166-1 numeric code 212)"
+        },
+        {
+          "symbol": "DO",
+          "value": 214,
+          "description": "Dominican Republic (DO, ISO 3166-1 numeric code 214)"
+        },
+        {
+          "symbol": "EC",
+          "value": 218,
+          "description": "Ecuador (EC, ISO 3166-1 numeric code 218)"
+        },
+        {
+          "symbol": "SV",
+          "value": 222,
+          "description": "El Salvador (SV, ISO 3166-1 numeric code 222)"
+        },
+        {
+          "symbol": "GQ",
+          "value": 226,
+          "description": "Equatorial Guinea (GQ, ISO 3166-1 numeric code 226)"
+        },
+        {
+          "symbol": "ET",
+          "value": 231,
+          "description": "Ethiopia (ET, ISO 3166-1 numeric code 231)"
+        },
+        {
+          "symbol": "ER",
+          "value": 232,
+          "description": "Eritrea (ER, ISO 3166-1 numeric code 232)"
+        },
+        {
+          "symbol": "EE",
+          "value": 233,
+          "description": "Estonia (EE, ISO 3166-1 numeric code 233)"
+        },
+        {
+          "symbol": "FO",
+          "value": 234,
+          "description": "Faroe Islands (FO, ISO 3166-1 numeric code 234)"
+        },
+        {
+          "symbol": "FK",
+          "value": 238,
+          "description": "Falkland Islands (FK, ISO 3166-1 numeric code 238)"
+        },
+        {
+          "symbol": "GS",
+          "value": 239,
+          "description": "South Georgia & South Sandwich Islands (GS, ISO 3166-1 numeric code 239)"
+        },
+        {
+          "symbol": "FJ",
+          "value": 242,
+          "description": "Fiji (FJ, ISO 3166-1 numeric code 242)"
+        },
+        {
+          "symbol": "FI",
+          "value": 246,
+          "description": "Finland (FI, ISO 3166-1 numeric code 246)"
+        },
+        {
+          "symbol": "AX",
+          "value": 248,
+          "description": "Åland Islands (AX, ISO 3166-1 numeric code 248)"
+        },
+        {
+          "symbol": "FR",
+          "value": 250,
+          "description": "France (FR, ISO 3166-1 numeric code 250)"
+        },
+        {
+          "symbol": "GF",
+          "value": 254,
+          "description": "French Guiana (GF, ISO 3166-1 numeric code 254)"
+        },
+        {
+          "symbol": "PF",
+          "value": 258,
+          "description": "French Polynesia (PF, ISO 3166-1 numeric code 258)"
+        },
+        {
+          "symbol": "TF",
+          "value": 260,
+          "description": "French Southern Territories (TF, ISO 3166-1 numeric code 260)"
+        },
+        {
+          "symbol": "DJ",
+          "value": 262,
+          "description": "Djibouti (DJ, ISO 3166-1 numeric code 262)"
+        },
+        {
+          "symbol": "GA",
+          "value": 266,
+          "description": "Gabon (GA, ISO 3166-1 numeric code 266)"
+        },
+        {
+          "symbol": "GE",
+          "value": 268,
+          "description": "Georgia (GE, ISO 3166-1 numeric code 268)"
+        },
+        {
+          "symbol": "GM",
+          "value": 270,
+          "description": "Gambia (GM, ISO 3166-1 numeric code 270)"
+        },
+        {
+          "symbol": "PS",
+          "value": 275,
+          "description": "Palestinian Territories (PS, ISO 3166-1 numeric code 275)"
+        },
+        {
+          "symbol": "DE",
+          "value": 276,
+          "description": "Germany (DE, ISO 3166-1 numeric code 276)"
+        },
+        {
+          "symbol": "GH",
+          "value": 288,
+          "description": "Ghana (GH, ISO 3166-1 numeric code 288)"
+        },
+        {
+          "symbol": "GI",
+          "value": 292,
+          "description": "Gibraltar (GI, ISO 3166-1 numeric code 292)"
+        },
+        {
+          "symbol": "KI",
+          "value": 296,
+          "description": "Kiribati (KI, ISO 3166-1 numeric code 296)"
+        },
+        {
+          "symbol": "GR",
+          "value": 300,
+          "description": "Greece (GR, ISO 3166-1 numeric code 300)"
+        },
+        {
+          "symbol": "GL",
+          "value": 304,
+          "description": "Greenland (GL, ISO 3166-1 numeric code 304)"
+        },
+        {
+          "symbol": "GD",
+          "value": 308,
+          "description": "Grenada (GD, ISO 3166-1 numeric code 308)"
+        },
+        {
+          "symbol": "GP",
+          "value": 312,
+          "description": "Guadeloupe (GP, ISO 3166-1 numeric code 312)"
+        },
+        {
+          "symbol": "GU",
+          "value": 316,
+          "description": "Guam (GU, ISO 3166-1 numeric code 316)"
+        },
+        {
+          "symbol": "GT",
+          "value": 320,
+          "description": "Guatemala (GT, ISO 3166-1 numeric code 320)"
+        },
+        {
+          "symbol": "GN",
+          "value": 324,
+          "description": "Guinea (GN, ISO 3166-1 numeric code 324)"
+        },
+        {
+          "symbol": "GY",
+          "value": 328,
+          "description": "Guyana (GY, ISO 3166-1 numeric code 328)"
+        },
+        {
+          "symbol": "HT",
+          "value": 332,
+          "description": "Haiti (HT, ISO 3166-1 numeric code 332)"
+        },
+        {
+          "symbol": "HM",
+          "value": 334,
+          "description": "Heard Island and McDonald Islands (HM, ISO 3166-1 numeric code 334)"
+        },
+        {
+          "symbol": "VA",
+          "value": 336,
+          "description": "Vatican City (VA, ISO 3166-1 numeric code 336)"
+        },
+        {
+          "symbol": "HN",
+          "value": 340,
+          "description": "Honduras (HN, ISO 3166-1 numeric code 340)"
+        },
+        {
+          "symbol": "HK",
+          "value": 344,
+          "description": "Hong Kong SAR China (HK, ISO 3166-1 numeric code 344)"
+        },
+        {
+          "symbol": "HU",
+          "value": 348,
+          "description": "Hungary (HU, ISO 3166-1 numeric code 348)"
+        },
+        {
+          "symbol": "IS",
+          "value": 352,
+          "description": "Iceland (IS, ISO 3166-1 numeric code 352)"
+        },
+        {
+          "symbol": "IN",
+          "value": 356,
+          "description": "India (IN, ISO 3166-1 numeric code 356)"
+        },
+        {
+          "symbol": "ID",
+          "value": 360,
+          "description": "Indonesia (ID, ISO 3166-1 numeric code 360)"
+        },
+        {
+          "symbol": "IR",
+          "value": 364,
+          "description": "Iran (IR, ISO 3166-1 numeric code 364)"
+        },
+        {
+          "symbol": "IQ",
+          "value": 368,
+          "description": "Iraq (IQ, ISO 3166-1 numeric code 368)"
+        },
+        {
+          "symbol": "IE",
+          "value": 372,
+          "description": "Ireland (IE, ISO 3166-1 numeric code 372)"
+        },
+        {
+          "symbol": "IL",
+          "value": 376,
+          "description": "Israel (IL, ISO 3166-1 numeric code 376)"
+        },
+        {
+          "symbol": "IT",
+          "value": 380,
+          "description": "Italy (IT, ISO 3166-1 numeric code 380)"
+        },
+        {
+          "symbol": "CI",
+          "value": 384,
+          "description": "Côte d’Ivoire (CI, ISO 3166-1 numeric code 384)"
+        },
+        {
+          "symbol": "JM",
+          "value": 388,
+          "description": "Jamaica (JM, ISO 3166-1 numeric code 388)"
+        },
+        {
+          "symbol": "JP",
+          "value": 392,
+          "description": "Japan (JP, ISO 3166-1 numeric code 392)"
+        },
+        {
+          "symbol": "KZ",
+          "value": 398,
+          "description": "Kazakhstan (KZ, ISO 3166-1 numeric code 398)"
+        },
+        {
+          "symbol": "JO",
+          "value": 400,
+          "description": "Jordan (JO, ISO 3166-1 numeric code 400)"
+        },
+        {
+          "symbol": "KE",
+          "value": 404,
+          "description": "Kenya (KE, ISO 3166-1 numeric code 404)"
+        },
+        {
+          "symbol": "KP",
+          "value": 408,
+          "description": "North Korea (KP, ISO 3166-1 numeric code 408)"
+        },
+        {
+          "symbol": "KR",
+          "value": 410,
+          "description": "South Korea (KR, ISO 3166-1 numeric code 410)"
+        },
+        {
+          "symbol": "KW",
+          "value": 414,
+          "description": "Kuwait (KW, ISO 3166-1 numeric code 414)"
+        },
+        {
+          "symbol": "KG",
+          "value": 417,
+          "description": "Kyrgyzstan (KG, ISO 3166-1 numeric code 417)"
+        },
+        {
+          "symbol": "LA",
+          "value": 418,
+          "description": "Laos (LA, ISO 3166-1 numeric code 418)"
+        },
+        {
+          "symbol": "LB",
+          "value": 422,
+          "description": "Lebanon (LB, ISO 3166-1 numeric code 422)"
+        },
+        {
+          "symbol": "LS",
+          "value": 426,
+          "description": "Lesotho (LS, ISO 3166-1 numeric code 426)"
+        },
+        {
+          "symbol": "LV",
+          "value": 428,
+          "description": "Latvia (LV, ISO 3166-1 numeric code 428)"
+        },
+        {
+          "symbol": "LR",
+          "value": 430,
+          "description": "Liberia (LR, ISO 3166-1 numeric code 430)"
+        },
+        {
+          "symbol": "LY",
+          "value": 434,
+          "description": "Libya (LY, ISO 3166-1 numeric code 434)"
+        },
+        {
+          "symbol": "LI",
+          "value": 438,
+          "description": "Liechtenstein (LI, ISO 3166-1 numeric code 438)"
+        },
+        {
+          "symbol": "LT",
+          "value": 440,
+          "description": "Lithuania (LT, ISO 3166-1 numeric code 440)"
+        },
+        {
+          "symbol": "LU",
+          "value": 442,
+          "description": "Luxembourg (LU, ISO 3166-1 numeric code 442)"
+        },
+        {
+          "symbol": "MO",
+          "value": 446,
+          "description": "Macao SAR China (MO, ISO 3166-1 numeric code 446)"
+        },
+        {
+          "symbol": "MG",
+          "value": 450,
+          "description": "Madagascar (MG, ISO 3166-1 numeric code 450)"
+        },
+        {
+          "symbol": "MW",
+          "value": 454,
+          "description": "Malawi (MW, ISO 3166-1 numeric code 454)"
+        },
+        {
+          "symbol": "MY",
+          "value": 458,
+          "description": "Malaysia (MY, ISO 3166-1 numeric code 458)"
+        },
+        {
+          "symbol": "MV",
+          "value": 462,
+          "description": "Maldives (MV, ISO 3166-1 numeric code 462)"
+        },
+        {
+          "symbol": "ML",
+          "value": 466,
+          "description": "Mali (ML, ISO 3166-1 numeric code 466)"
+        },
+        {
+          "symbol": "MT",
+          "value": 470,
+          "description": "Malta (MT, ISO 3166-1 numeric code 470)"
+        },
+        {
+          "symbol": "MQ",
+          "value": 474,
+          "description": "Martinique (MQ, ISO 3166-1 numeric code 474)"
+        },
+        {
+          "symbol": "MR",
+          "value": 478,
+          "description": "Mauritania (MR, ISO 3166-1 numeric code 478)"
+        },
+        {
+          "symbol": "MU",
+          "value": 480,
+          "description": "Mauritius (MU, ISO 3166-1 numeric code 480)"
+        },
+        {
+          "symbol": "MX",
+          "value": 484,
+          "description": "Mexico (MX, ISO 3166-1 numeric code 484)"
+        },
+        {
+          "symbol": "MC",
+          "value": 492,
+          "description": "Monaco (MC, ISO 3166-1 numeric code 492)"
+        },
+        {
+          "symbol": "MN",
+          "value": 496,
+          "description": "Mongolia (MN, ISO 3166-1 numeric code 496)"
+        },
+        {
+          "symbol": "MD",
+          "value": 498,
+          "description": "Moldova (MD, ISO 3166-1 numeric code 498)"
+        },
+        {
+          "symbol": "ME",
+          "value": 499,
+          "description": "Montenegro (ME, ISO 3166-1 numeric code 499)"
+        },
+        {
+          "symbol": "MS",
+          "value": 500,
+          "description": "Montserrat (MS, ISO 3166-1 numeric code 500)"
+        },
+        {
+          "symbol": "MA",
+          "value": 504,
+          "description": "Morocco (MA, ISO 3166-1 numeric code 504)"
+        },
+        {
+          "symbol": "MZ",
+          "value": 508,
+          "description": "Mozambique (MZ, ISO 3166-1 numeric code 508)"
+        },
+        {
+          "symbol": "OM",
+          "value": 512,
+          "description": "Oman (OM, ISO 3166-1 numeric code 512)"
+        },
+        {
+          "symbol": "NA",
+          "value": 516,
+          "description": "Namibia (NA, ISO 3166-1 numeric code 516)"
+        },
+        {
+          "symbol": "NR",
+          "value": 520,
+          "description": "Nauru (NR, ISO 3166-1 numeric code 520)"
+        },
+        {
+          "symbol": "NP",
+          "value": 524,
+          "description": "Nepal (NP, ISO 3166-1 numeric code 524)"
+        },
+        {
+          "symbol": "NL",
+          "value": 528,
+          "description": "Netherlands (NL, ISO 3166-1 numeric code 528)"
+        },
+        {
+          "symbol": "CW",
+          "value": 531,
+          "description": "Curaçao (CW, ISO 3166-1 numeric code 531)"
+        },
+        {
+          "symbol": "AW",
+          "value": 533,
+          "description": "Aruba (AW, ISO 3166-1 numeric code 533)"
+        },
+        {
+          "symbol": "SX",
+          "value": 534,
+          "description": "Sint Maarten (SX, ISO 3166-1 numeric code 534)"
+        },
+        {
+          "symbol": "BQ",
+          "value": 535,
+          "description": "Caribbean Netherlands (BQ, ISO 3166-1 numeric code 535)"
+        },
+        {
+          "symbol": "NC",
+          "value": 540,
+          "description": "New Caledonia (NC, ISO 3166-1 numeric code 540)"
+        },
+        {
+          "symbol": "VU",
+          "value": 548,
+          "description": "Vanuatu (VU, ISO 3166-1 numeric code 548)"
+        },
+        {
+          "symbol": "NZ",
+          "value": 554,
+          "description": "New Zealand (NZ, ISO 3166-1 numeric code 554)"
+        },
+        {
+          "symbol": "NI",
+          "value": 558,
+          "description": "Nicaragua (NI, ISO 3166-1 numeric code 558)"
+        },
+        {
+          "symbol": "NE",
+          "value": 562,
+          "description": "Niger (NE, ISO 3166-1 numeric code 562)"
+        },
+        {
+          "symbol": "NG",
+          "value": 566,
+          "description": "Nigeria (NG, ISO 3166-1 numeric code 566)"
+        },
+        {
+          "symbol": "NU",
+          "value": 570,
+          "description": "Niue (NU, ISO 3166-1 numeric code 570)"
+        },
+        {
+          "symbol": "NF",
+          "value": 574,
+          "description": "Norfolk Island (NF, ISO 3166-1 numeric code 574)"
+        },
+        {
+          "symbol": "NO",
+          "value": 578,
+          "description": "Norway (NO, ISO 3166-1 numeric code 578)"
+        },
+        {
+          "symbol": "MP",
+          "value": 580,
+          "description": "Northern Mariana Islands (MP, ISO 3166-1 numeric code 580)"
+        },
+        {
+          "symbol": "UM",
+          "value": 581,
+          "description": "U.S. Minor Outlying Islands (UM, ISO 3166-1 numeric code 581)"
+        },
+        {
+          "symbol": "FM",
+          "value": 583,
+          "description": "Micronesia (FM, ISO 3166-1 numeric code 583)"
+        },
+        {
+          "symbol": "MH",
+          "value": 584,
+          "description": "Marshall Islands (MH, ISO 3166-1 numeric code 584)"
+        },
+        {
+          "symbol": "PW",
+          "value": 585,
+          "description": "Palau (PW, ISO 3166-1 numeric code 585)"
+        },
+        {
+          "symbol": "PK",
+          "value": 586,
+          "description": "Pakistan (PK, ISO 3166-1 numeric code 586)"
+        },
+        {
+          "symbol": "PA",
+          "value": 591,
+          "description": "Panama (PA, ISO 3166-1 numeric code 591)"
+        },
+        {
+          "symbol": "PG",
+          "value": 598,
+          "description": "Papua New Guinea (PG, ISO 3166-1 numeric code 598)"
+        },
+        {
+          "symbol": "PY",
+          "value": 600,
+          "description": "Paraguay (PY, ISO 3166-1 numeric code 600)"
+        },
+        {
+          "symbol": "PE",
+          "value": 604,
+          "description": "Peru (PE, ISO 3166-1 numeric code 604)"
+        },
+        {
+          "symbol": "PH",
+          "value": 608,
+          "description": "Philippines (PH, ISO 3166-1 numeric code 608)"
+        },
+        {
+          "symbol": "PN",
+          "value": 612,
+          "description": "Pitcairn Islands (PN, ISO 3166-1 numeric code 612)"
+        },
+        {
+          "symbol": "PL",
+          "value": 616,
+          "description": "Poland (PL, ISO 3166-1 numeric code 616)"
+        },
+        {
+          "symbol": "PT",
+          "value": 620,
+          "description": "Portugal (PT, ISO 3166-1 numeric code 620)"
+        },
+        {
+          "symbol": "GW",
+          "value": 624,
+          "description": "Guinea-Bissau (GW, ISO 3166-1 numeric code 624)"
+        },
+        {
+          "symbol": "TL",
+          "value": 626,
+          "description": "Timor-Leste (TL, ISO 3166-1 numeric code 626)"
+        },
+        {
+          "symbol": "PR",
+          "value": 630,
+          "description": "Puerto Rico (PR, ISO 3166-1 numeric code 630)"
+        },
+        {
+          "symbol": "QA",
+          "value": 634,
+          "description": "Qatar (QA, ISO 3166-1 numeric code 634)"
+        },
+        {
+          "symbol": "RE",
+          "value": 638,
+          "description": "Réunion (RE, ISO 3166-1 numeric code 638)"
+        },
+        {
+          "symbol": "RO",
+          "value": 642,
+          "description": "Romania (RO, ISO 3166-1 numeric code 642)"
+        },
+        {
+          "symbol": "RU",
+          "value": 643,
+          "description": "Russia (RU, ISO 3166-1 numeric code 643)"
+        },
+        {
+          "symbol": "RW",
+          "value": 646,
+          "description": "Rwanda (RW, ISO 3166-1 numeric code 646)"
+        },
+        {
+          "symbol": "BL",
+          "value": 652,
+          "description": "St. Barthélemy (BL, ISO 3166-1 numeric code 652)"
+        },
+        {
+          "symbol": "SH",
+          "value": 654,
+          "description": "St. Helena (SH, ISO 3166-1 numeric code 654)"
+        },
+        {
+          "symbol": "KN",
+          "value": 659,
+          "description": "St. Kitts & Nevis (KN, ISO 3166-1 numeric code 659)"
+        },
+        {
+          "symbol": "AI",
+          "value": 660,
+          "description": "Anguilla (AI, ISO 3166-1 numeric code 660)"
+        },
+        {
+          "symbol": "LC",
+          "value": 662,
+          "description": "St. Lucia (LC, ISO 3166-1 numeric code 662)"
+        },
+        {
+          "symbol": "MF",
+          "value": 663,
+          "description": "Saint Martin (French part) (MF, ISO 3166-1 numeric code 663)"
+        },
+        {
+          "symbol": "PM",
+          "value": 666,
+          "description": "St. Pierre & Miquelon (PM, ISO 3166-1 numeric code 666)"
+        },
+        {
+          "symbol": "VC",
+          "value": 670,
+          "description": "St. Vincent & Grenadines (VC, ISO 3166-1 numeric code 670)"
+        },
+        {
+          "symbol": "SM",
+          "value": 674,
+          "description": "San Marino (SM, ISO 3166-1 numeric code 674)"
+        },
+        {
+          "symbol": "ST",
+          "value": 678,
+          "description": "São Tomé & Príncipe (ST, ISO 3166-1 numeric code 678)"
+        },
+        {
+          "symbol": "SA",
+          "value": 682,
+          "description": "Saudi Arabia (SA, ISO 3166-1 numeric code 682)"
+        },
+        {
+          "symbol": "SN",
+          "value": 686,
+          "description": "Senegal (SN, ISO 3166-1 numeric code 686)"
+        },
+        {
+          "symbol": "RS",
+          "value": 688,
+          "description": "Serbia (RS, ISO 3166-1 numeric code 688)"
+        },
+        {
+          "symbol": "SC",
+          "value": 690,
+          "description": "Seychelles (SC, ISO 3166-1 numeric code 690)"
+        },
+        {
+          "symbol": "SL",
+          "value": 694,
+          "description": "Sierra Leone (SL, ISO 3166-1 numeric code 694)"
+        },
+        {
+          "symbol": "SG",
+          "value": 702,
+          "description": "Singapore (SG, ISO 3166-1 numeric code 702)"
+        },
+        {
+          "symbol": "SK",
+          "value": 703,
+          "description": "Slovakia (SK, ISO 3166-1 numeric code 703)"
+        },
+        {
+          "symbol": "VN",
+          "value": 704,
+          "description": "Vietnam (VN, ISO 3166-1 numeric code 704)"
+        },
+        {
+          "symbol": "SI",
+          "value": 705,
+          "description": "Slovenia (SI, ISO 3166-1 numeric code 705)"
+        },
+        {
+          "symbol": "SO",
+          "value": 706,
+          "description": "Somalia (SO, ISO 3166-1 numeric code 706)"
+        },
+        {
+          "symbol": "ZA",
+          "value": 710,
+          "description": "South Africa (ZA, ISO 3166-1 numeric code 710)"
+        },
+        {
+          "symbol": "ZW",
+          "value": 716,
+          "description": "Zimbabwe (ZW, ISO 3166-1 numeric code 716)"
+        },
+        {
+          "symbol": "ES",
+          "value": 724,
+          "description": "Spain (ES, ISO 3166-1 numeric code 724)"
+        },
+        {
+          "symbol": "SS",
+          "value": 728,
+          "description": "South Sudan (SS, ISO 3166-1 numeric code 728)"
+        },
+        {
+          "symbol": "SD",
+          "value": 729,
+          "description": "Sudan (SD, ISO 3166-1 numeric code 729)"
+        },
+        {
+          "symbol": "EH",
+          "value": 732,
+          "description": "Western Sahara (EH, ISO 3166-1 numeric code 732)"
+        },
+        {
+          "symbol": "SR",
+          "value": 740,
+          "description": "Suriname (SR, ISO 3166-1 numeric code 740)"
+        },
+        {
+          "symbol": "SJ",
+          "value": 744,
+          "description": "Svalbard & Jan Mayen (SJ, ISO 3166-1 numeric code 744)"
+        },
+        {
+          "symbol": "SZ",
+          "value": 748,
+          "description": "Eswatini (SZ, ISO 3166-1 numeric code 748)"
+        },
+        {
+          "symbol": "SE",
+          "value": 752,
+          "description": "Sweden (SE, ISO 3166-1 numeric code 752)"
+        },
+        {
+          "symbol": "CH",
+          "value": 756,
+          "description": "Switzerland (CH, ISO 3166-1 numeric code 756)"
+        },
+        {
+          "symbol": "SY",
+          "value": 760,
+          "description": "Syria (SY, ISO 3166-1 numeric code 760)"
+        },
+        {
+          "symbol": "TJ",
+          "value": 762,
+          "description": "Tajikistan (TJ, ISO 3166-1 numeric code 762)"
+        },
+        {
+          "symbol": "TH",
+          "value": 764,
+          "description": "Thailand (TH, ISO 3166-1 numeric code 764)"
+        },
+        {
+          "symbol": "TG",
+          "value": 768,
+          "description": "Togo (TG, ISO 3166-1 numeric code 768)"
+        },
+        {
+          "symbol": "TK",
+          "value": 772,
+          "description": "Tokelau (TK, ISO 3166-1 numeric code 772)"
+        },
+        {
+          "symbol": "TO",
+          "value": 776,
+          "description": "Tonga (TO, ISO 3166-1 numeric code 776)"
+        },
+        {
+          "symbol": "TT",
+          "value": 780,
+          "description": "Trinidad & Tobago (TT, ISO 3166-1 numeric code 780)"
+        },
+        {
+          "symbol": "AE",
+          "value": 784,
+          "description": "United Arab Emirates (AE, ISO 3166-1 numeric code 784)"
+        },
+        {
+          "symbol": "TN",
+          "value": 788,
+          "description": "Tunisia (TN, ISO 3166-1 numeric code 788)"
+        },
+        {
+          "symbol": "TR",
+          "value": 792,
+          "description": "Türkiye (TR, ISO 3166-1 numeric code 792)"
+        },
+        {
+          "symbol": "TM",
+          "value": 795,
+          "description": "Turkmenistan (TM, ISO 3166-1 numeric code 795)"
+        },
+        {
+          "symbol": "TC",
+          "value": 796,
+          "description": "Turks & Caicos Islands (TC, ISO 3166-1 numeric code 796)"
+        },
+        {
+          "symbol": "TV",
+          "value": 798,
+          "description": "Tuvalu (TV, ISO 3166-1 numeric code 798)"
+        },
+        {
+          "symbol": "UG",
+          "value": 800,
+          "description": "Uganda (UG, ISO 3166-1 numeric code 800)"
+        },
+        {
+          "symbol": "UA",
+          "value": 804,
+          "description": "Ukraine (UA, ISO 3166-1 numeric code 804)"
+        },
+        {
+          "symbol": "MK",
+          "value": 807,
+          "description": "North Macedonia (MK, ISO 3166-1 numeric code 807)"
+        },
+        {
+          "symbol": "EG",
+          "value": 818,
+          "description": "Egypt (EG, ISO 3166-1 numeric code 818)"
+        },
+        {
+          "symbol": "GB",
+          "value": 826,
+          "description": "United Kingdom (GB, ISO 3166-1 numeric code 826)"
+        },
+        {
+          "symbol": "GG",
+          "value": 831,
+          "description": "Guernsey (GG, ISO 3166-1 numeric code 831)"
+        },
+        {
+          "symbol": "JE",
+          "value": 832,
+          "description": "Jersey (JE, ISO 3166-1 numeric code 832)"
+        },
+        {
+          "symbol": "IM",
+          "value": 833,
+          "description": "Isle of Man (IM, ISO 3166-1 numeric code 833)"
+        },
+        {
+          "symbol": "TZ",
+          "value": 834,
+          "description": "Tanzania (TZ, ISO 3166-1 numeric code 834)"
+        },
+        {
+          "symbol": "US",
+          "value": 840,
+          "description": "United States (US, ISO 3166-1 numeric code 840)"
+        },
+        {
+          "symbol": "VI",
+          "value": 850,
+          "description": "U.S. Virgin Islands (VI, ISO 3166-1 numeric code 850)"
+        },
+        {
+          "symbol": "BF",
+          "value": 854,
+          "description": "Burkina Faso (BF, ISO 3166-1 numeric code 854)"
+        },
+        {
+          "symbol": "UY",
+          "value": 858,
+          "description": "Uruguay (UY, ISO 3166-1 numeric code 858)"
+        },
+        {
+          "symbol": "UZ",
+          "value": 860,
+          "description": "Uzbekistan (UZ, ISO 3166-1 numeric code 860)"
+        },
+        {
+          "symbol": "VE",
+          "value": 862,
+          "description": "Venezuela (VE, ISO 3166-1 numeric code 862)"
+        },
+        {
+          "symbol": "WF",
+          "value": 876,
+          "description": "Wallis & Futuna (WF, ISO 3166-1 numeric code 876)"
+        },
+        {
+          "symbol": "WS",
+          "value": 882,
+          "description": "Samoa (WS, ISO 3166-1 numeric code 882)"
+        },
+        {
+          "symbol": "YE",
+          "value": 887,
+          "description": "Yemen (YE, ISO 3166-1 numeric code 887)"
+        },
+        {
+          "symbol": "ZM",
+          "value": 894,
+          "description": "Zambia (ZM, ISO 3166-1 numeric code 894)"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-143",
+        "contract-source-186"
+      ],
+      "description": "Protocol values for CountryCode; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__seller_data_SellerType": {
+      "enum": [
+        1,
+        2
+      ],
+      "type": "integer",
+      "x-source": "contract-source-151",
+      "x-protocol-enum": [
+        {
+          "symbol": "CROSS_BORDER",
+          "value": 1,
+          "description": "Cross-border seller"
+        },
+        {
+          "symbol": "LOCAL",
+          "value": 2,
+          "description": "Local seller"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-151"
+      ],
+      "description": "Protocol values for SellerType; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__open_serv_SandboxSellerAccountType": {
+      "enum": [
+        1,
+        2
+      ],
+      "type": "integer",
+      "x-source": "contract-source-16",
+      "x-protocol-enum": [
+        {
+          "symbol": "AccountType_Full",
+          "value": 1,
+          "description": "Full test account"
+        },
+        {
+          "symbol": "AccountType_Core",
+          "value": 2,
+          "description": "Core test account"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-16",
+        "contract-source-95"
+      ],
+      "description": "Protocol values for SandboxSellerAccountType; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "quick_APITestSandboxSite": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-132",
+        "contract-source-133"
+      ],
+      "x-protocol-enum": [
+        {
+          "value": 0,
+          "symbol": "UNKNOWN",
+          "description": "Unknown or unspecified site. An issuance response may retain verified same-source shop context; this is not a selectable authorization site."
+        },
+        {
+          "value": 1,
+          "symbol": "ROW",
+          "description": "ROW source site",
+          "origin": "https://partner.tiktokshop.com"
+        },
+        {
+          "value": 2,
+          "symbol": "US_TTP",
+          "description": "US TTP source site",
+          "origin": "https://partner.us.tiktokshop.com"
+        },
+        {
+          "value": 3,
+          "symbol": "EU_TTP",
+          "description": "EU TTP source site",
+          "origin": "https://partner.eu.tiktokshop.com"
+        }
+      ]
+    },
+    "testing_tool_ListPackageAPIsRequest": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_ListPackageAPIsResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/testing_tool_ListPackageAPIsData"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_ListPackageAPIsData": {
+      "type": "object",
+      "properties": {
+        "pkgs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/testing_tool_PackageInfo"
+          }
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_PackageInfo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "apis": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/testing_tool_APIBaseInfo"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_APIBaseInfo": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "path": {
+          "type": "string"
+        },
+        "method": {
+          "$ref": "#/$defs/testing_tool_Method"
+        },
+        "name": {
+          "type": "string"
+        },
+        "is_available": {
+          "type": "boolean"
+        },
+        "api_config_version": {
+          "x-source": "contract-source-209",
+          "x-source-type": "open.APIConfigVersion"
+        },
+        "displayed_path": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_Method": {
+      "type": "integer",
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-209"
+      ],
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "x-source": "contract-source-209",
+      "x-protocol-enum": [
+        {
+          "symbol": "POST",
+          "value": 1
+        },
+        {
+          "symbol": "GET",
+          "value": 2
+        },
+        {
+          "symbol": "PUT",
+          "value": 3
+        },
+        {
+          "symbol": "DELETE",
+          "value": 4
+        }
+      ]
+    },
+    "testing_tool_ListAPIVersionsRequest": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_ListAPIVersionsResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/testing_tool_ListAPIVersionsData"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_ListAPIVersionsData": {
+      "type": "object",
+      "properties": {
+        "api_versions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": [],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_GetAPIRequestDetailsRequest": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "api_version": {
+          "type": "string"
+        },
+        "version": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_GetAPIRequestDetailsResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/testing_tool_APIDetail"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_APIDetail": {
+      "type": "object",
+      "properties": {
+        "base_info": {
+          "$ref": "#/$defs/testing_tool_APIBaseInfo"
+        },
+        "auth_type": {
+          "$ref": "#/$defs/testing_tool_AuthType"
+        },
+        "quries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/testing_tool_HTTPRequestParam"
+          }
+        },
+        "bodies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/testing_tool_HTTPRequestParam"
+          }
+        },
+        "latest_doc_id": {
+          "type": "string"
+        },
+        "doc_id": {
+          "type": "string"
+        },
+        "tag": {
+          "$ref": "#/$defs/testing_tool_APITag"
+        },
+        "version": {
+          "type": "string"
+        },
+        "path_variables": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/testing_tool_HTTPRequestParam"
+          }
+        }
+      },
+      "required": [
+        "base_info"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_AuthType": {
+      "type": "integer",
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-209"
+      ],
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "x-source": "contract-source-209",
+      "x-protocol-enum": [
+        {
+          "symbol": "Seller",
+          "value": 1
+        },
+        {
+          "symbol": "Creator",
+          "value": 2
+        },
+        {
+          "symbol": "Unset",
+          "value": 3
+        }
+      ]
+    },
+    "testing_tool_HTTPRequestParam": {
+      "type": "object",
+      "properties": {
+        "request_name": {
+          "type": "string"
+        },
+        "is_required": {
+          "type": "boolean"
+        },
+        "type": {
+          "$ref": "#/$defs/testing_tool_Type"
+        },
+        "sub_type": {
+          "$ref": "#/$defs/testing_tool_Type"
+        },
+        "map_key_type": {
+          "$ref": "#/$defs/testing_tool_Type"
+        },
+        "map_value_type": {
+          "$ref": "#/$defs/testing_tool_Type"
+        },
+        "description": {
+          "type": "string"
+        },
+        "request_param_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/testing_tool_HTTPRequestParam"
+          }
+        }
+      },
+      "required": [],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_Type": {
+      "type": "integer",
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-209"
+      ],
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "x-source": "contract-source-209",
+      "x-protocol-enum": [
+        {
+          "symbol": "STRING",
+          "value": 1
+        },
+        {
+          "symbol": "INT64",
+          "value": 2
+        },
+        {
+          "symbol": "INT32",
+          "value": 3
+        },
+        {
+          "symbol": "INT16",
+          "value": 4
+        },
+        {
+          "symbol": "DOUBLE",
+          "value": 5
+        },
+        {
+          "symbol": "BOOL",
+          "value": 6
+        },
+        {
+          "symbol": "STRUCT",
+          "value": 7
+        },
+        {
+          "symbol": "LIST",
+          "value": 8
+        },
+        {
+          "symbol": "MAP",
+          "value": 9
+        },
+        {
+          "symbol": "SWITCH",
+          "value": 10
+        },
+        {
+          "symbol": "CONDITION",
+          "value": 11
+        },
+        {
+          "symbol": "INT8",
+          "value": 12
+        },
+        {
+          "symbol": "BINARY",
+          "value": 13
+        }
+      ]
+    },
+    "testing_tool_APITag": {
+      "type": "integer",
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-209"
+      ],
+      "enum": [
+        0,
+        1
+      ],
+      "x-source": "contract-source-209",
+      "x-protocol-enum": [
+        {
+          "symbol": "Default",
+          "value": 0
+        },
+        {
+          "symbol": "Shop",
+          "value": 1
+        }
+      ]
+    },
+    "testing_tool_GetMockPCAccessTokenRequest": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_GetMockPCAccessTokenResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/testing_tool_AccessToken"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_AccessToken": {
+      "type": "object",
+      "properties": {
+        "access_token": {
+          "type": "string"
+        },
+        "access_token_expire_in": {
+          "type": "number",
+          "description": "The Token's absolute expiry time, expressed as a Unix timestamp in seconds since 1970-01-01 00:00:00 UTC. It is neither remaining validity in seconds nor a millisecond timestamp. Multiply by 1000 to convert to milliseconds, then compare with Date.now(); do not add the current time. Upstream Expires is generated by adding the validity period to the current time and calling Unix(); the HTTP layer passes it through unchanged.",
+          "x-description-sources": [
+            "contract-source-210",
+            "contract-source-211"
+          ]
+        },
+        "shop_id": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "app_key": {
+          "type": "string"
+        },
+        "user_region": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "access_token",
+        "access_token_expire_in"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_GetPCSignRequest": {
+      "type": "object",
+      "properties": {
+        "app_key": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "app_key"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_GetPCSignResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/testing_tool_GetPCSignData"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_GetPCSignData": {
+      "type": "object",
+      "properties": {
+        "pc_sign": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "pc_sign"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_ListSellerAuthShopRequest": {
+      "type": "object",
+      "properties": {
+        "pc_sign": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "pc_sign"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_ListSellerAuthShopResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/testing_tool_ListSellerAuthShopData"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_ListSellerAuthShopData": {
+      "type": "object",
+      "properties": {
+        "shops": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/testing_tool_SellerShop"
+          }
+        }
+      },
+      "required": [],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_SellerShop": {
+      "type": "object",
+      "properties": {
+        "shop_id": {
+          "type": "string"
+        },
+        "shop_name": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "shop_id",
+        "shop_name",
+        "region"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_GetPCAuthCodeRequest": {
+      "type": "object",
+      "properties": {
+        "pc_sign": {
+          "type": "string"
+        },
+        "shop_id": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "pc_sign"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_GetPCAuthCodeResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/testing_tool_GetPCAuthCodeData"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_GetPCAuthCodeData": {
+      "type": "object",
+      "properties": {
+        "app_key": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_GetPCAccessTokenRequest": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "app_key": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "app_key"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_GetPCAccessTokenResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/testing_tool_AccessToken"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_GenRequestDemoRequest": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "$ref": "#/$defs/testing_tool_DemoMode"
+        },
+        "method": {
+          "$ref": "#/$defs/testing_tool_Method"
+        },
+        "path": {
+          "type": "string"
+        },
+        "queries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "body_json_str": {
+          "type": "string"
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "path_variables": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode",
+        "method",
+        "path"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_DemoMode": {
+      "type": "integer",
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-209"
+      ],
+      "enum": [
+        1
+      ],
+      "x-source": "contract-source-209",
+      "x-protocol-enum": [
+        {
+          "symbol": "CURL",
+          "value": 1
+        }
+      ]
+    },
+    "testing_tool_GenRequestDemoResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_InvokeAPIRequest": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "method": {
+          "$ref": "#/$defs/testing_tool_Method"
+        },
+        "path": {
+          "type": "string"
+        },
+        "queries": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "body_json_str": {
+          "type": "string"
+        },
+        "headers": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "path_variables": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "method",
+        "path"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_InvokeAPIResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/testing_tool_InvokeAPIData"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_InvokeAPIData": {
+      "type": "object",
+      "properties": {
+        "dataJson": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "dataJson"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_ListAPPAuthorizedSCsRequest": {
+      "type": "object",
+      "properties": {
+        "pc_sign": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "pc_sign"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_ListAPPAuthorizedSCsResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/testing_tool_LandSCInfoPKG"
+          }
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_LandSCInfoPKG": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "logo": {
+          "type": "string"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/testing_tool_RegionSCInfo"
+          }
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "logo"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_RegionSCInfo": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "string"
+        },
+        "link": {
+          "type": "string"
+        },
+        "logo": {
+          "type": "string"
+        },
+        "land": {
+          "type": "string"
+        },
+        "land_logo": {
+          "type": "string"
+        },
+        "region": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "desc",
+        "link",
+        "logo",
+        "land",
+        "land_logo"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_GetAPIAPPsRequest": {
+      "type": "object",
+      "properties": {
+        "method": {
+          "type": "number"
+        },
+        "path": {
+          "type": "string"
+        },
+        "version": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "method",
+        "path"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_GetAPIAPPsResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/testing_tool_GetAPIAPPsData"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_GetAPIAPPsData": {
+      "type": "object",
+      "properties": {
+        "apps": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/testing_tool_APP"
+          }
+        },
+        "platform_app_available": {
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_APP": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "icon_url": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "is_available": {
+          "type": "boolean"
+        },
+        "secret": {
+          "type": "string"
+        },
+        "status": {
+          "type": "number"
+        }
+      },
+      "required": [],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_ListAppScopesRequest": {
+      "type": "object",
+      "properties": {
+        "pc_sign": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "pc_sign"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_ListAppScopesResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/testing_tool_ListAppScopesData"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_ListAppScopesData": {
+      "type": "object",
+      "properties": {
+        "scopes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/testing_tool_Scope"
+          }
+        },
+        "app": {
+          "$ref": "#/$defs/testing_tool_APP"
+        }
+      },
+      "required": [],
+      "x-source": "contract-source-209"
+    },
+    "testing_tool_Scope": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "logo": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ],
+      "x-source": "contract-source-209"
+    }
+  },
+  "sources": [
+    {
+      "id": "contract-source-1",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-2",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-3",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-4",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-5",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-6",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-7",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-8",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-9",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-10",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-11",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-12",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-13",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-14",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-15",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-16",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-17",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-18",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-19",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-20",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-21",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-22",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-23",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-24",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-25",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-26",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-27",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-28",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-29",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-30",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-31",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-32",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-33",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-34",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-35",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-36",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-37",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-38",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-39",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-40",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-41",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-42",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-43",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-44",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-45",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-46",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-47",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-48",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-49",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-50",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-51",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-52",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-53",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-54",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-55",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-56",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-57",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-58",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-59",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-60",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-61",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-62",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-63",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-64",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-65",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-66",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-67",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-68",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-69",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-70",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-71",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-72",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-73",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-74",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-75",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-76",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-77",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-78",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-79",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-80",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-81",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-82",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-83",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-84",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-85",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-86",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-87",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-88",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-89",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-90",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-91",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-92",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-93",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-94",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-95",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-96",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-97",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-98",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-99",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-100",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-101",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-102",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-103",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-104",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-105",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-106",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-107",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-108",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-109",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-110",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-111",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-112",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-113",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-114",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-115",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-116",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-117",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-118",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-119",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-120",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-121",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-122",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-123",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-124",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-125",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-126",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-127",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-128",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-129",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-130",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-131",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-132",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-133",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-134",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-135",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-136",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-137",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-138",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-139",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-140",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-141",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-142",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-143",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-144",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-145",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-146",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-147",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-148",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-149",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-150",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-151",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-152",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-153",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-154",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-155",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-156",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-157",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-158",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-159",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-160",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-161",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-162",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-163",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-164",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-165",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-166",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-167",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-168",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-169",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-170",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-171",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-172",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-173",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-174",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-175",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-176",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-177",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-178",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-179",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-180",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-181",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-182",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-183",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-184",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-185",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-186",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-187",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-188",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-189",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-190",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-191",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-192",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-193",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-194",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-195",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-196",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-197",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-198",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-199",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-200",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-201",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-202",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-203",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-204",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-205",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-206",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-207",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-208",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-209",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-210",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-211",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-212",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    }
+  ]
+}

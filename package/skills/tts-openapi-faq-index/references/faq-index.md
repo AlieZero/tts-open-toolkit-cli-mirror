@@ -118,7 +118,7 @@ Use this reference to route common TikTok Shop OpenAPI questions. It is intentio
 - How to get real-time notification of order changes?
 - How to set up webhook?
 - How to troubleshoot webhook issues?
-- 为什么我 1 QPS 也触发了429限流错误？
+- Why am I getting a 429 rate-limit error even at 1 QPS?
 
 ### Sandbox and testing
 
@@ -143,8 +143,8 @@ Use this reference to route common TikTok Shop OpenAPI questions. It is intentio
 - How do I test the finance APIs?
 - How does MCN bind 0 fan TT accounts?
 - After MCN send the Creator binding invitation, where does the Creator confirm the message?
-- 可以创建跨境Full Function Account沙箱店铺吗？
-- 错误码36009003是什么含义？怎么解决？
+- Can I create a cross-border Full Function Account sandbox shop?
+- What does error code 36009003 mean, and how can I resolve it?
 
 ### Other OpenAPI FAQs
 
@@ -156,7 +156,7 @@ Use this reference to route common TikTok Shop OpenAPI questions. It is intentio
 - I am a Seller Developer partner type. I'm seeing the notification 'Your account requires additional information. Please submit information in Seller Center'. When I am in Seller Center, it asks me to provide my company information again.
 - When I try to purchase a product I get the error 'Transaction couldn't be processed. Please contact customer support for details'. What should I do?
 - How long does it take for tracking information reflect on an order?
-- 可以给已经建好在用的应用增加市场吗?
+- Can I add markets to an App that has already been created and is in use?
 
 ## Use Rules
 

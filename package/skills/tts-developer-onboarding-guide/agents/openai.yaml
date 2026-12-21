@@ -1,4 +1,4 @@
 interface:
   display_name: "TTS Developer Onboarding"
-  short_description: "Compare ISV and seller custom-app onboarding paths."
-  default_prompt: "Use $tts-developer-onboarding-guide to choose the right TikTok Shop developer onboarding path."
+  short_description: "Guide developer onboarding and new category qualifications."
+  default_prompt: "Use $tts-developer-onboarding-guide to complete TikTok Shop developer identity onboarding or apply for an additional category from the current state."

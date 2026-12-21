@@ -1,99 +1,55 @@
 # TTS Open Toolkit CLI
 
-`tts_open_toolkit` installs TTS OpenAPI skills and provides Partner Center OAuth commands.
-
-## Install
+`tts_open_toolkit` provides TTS OpenAPI skills, MCP registration, Partner Center OAuth and business commands. Requires Node >=18.17.
 
 ```bash
 npm install -g @tts-open-toolkit/cli
-```
-
-## Quick Start
-
-Install bundled TTS skills into the current project:
-
-```bash
 tts_open_toolkit skill add --scope project
-```
-
-Install into an agent's user directory:
-
-```bash
-tts_open_toolkit skill add --agent codex
-```
-
-Check skill state:
-
-```bash
-tts_open_toolkit skill list --scope project
-tts_open_toolkit skill state --scope project
-```
-
-Use Partner Center OAuth-backed commands:
-
-```bash
+tts_open_toolkit commands --json
+tts_open_toolkit help app detail --json
+tts_open_toolkit auth status --json
 tts_open_toolkit auth login
-tts_open_toolkit auth login --add --profile work
-tts_open_toolkit auth use work
-tts_open_toolkit auth basic-info --json
-tts_open_toolkit app list --json
-tts_open_toolkit sandbox shop list --json
-tts_open_toolkit sandbox product list --shop-id <shop-id> --json
-tts_open_toolkit devapi list --json
-tts_open_toolkit devapi call partner-profile --json
 ```
 
-## Skill Targets
+Discover support first; help does not verify access or eligibility. Reuse known choices; confirm L3/L4 with `--yes`. Use `devapi list/call` if no wrapped command fits. API connect: 10s; L1 reads retry once after 200–500ms.
 
-- `--scope project` installs under the current project's `.codex/skills`.
-- `--scope user` installs under `~/.codex/skills`.
-- `--agent codex|cc|trae|trae-cn` selects an agent user directory.
-- `--target DIR` installs into an explicit custom directory.
+## Skills and privacy
 
-`--scope`, `--agent`, and `--target` are mutually exclusive.
+Use app skills for Apps, `tts-sandbox` for shops, `sandbox-order-lifecycle` for products/orders, `tts-log-diagnose` for logs and `tts-knowledge-search` for problems. Page handoff follows `tts-page-cli-guide`.
 
-## Shell Completion
+Choose one: `--scope project|user`, `--agent codex|cc|trae|trae-cn`, or `--target DIR`. `--auto-update` defaults off. Inspect `skill list/state`.
 
-Load command, subcommand, option, and enum-value completion in the current
-shell:
+Codex, Claude Code, TraeCode CLI, and Trae CN targets install the managed usage hook. It sends a redacted summary (up to 300 characters) on PreToolUse for a Toolkit command or verified bundled Skill: intended use, not success. Requires managed `TTS_OPEN_TOOLKIT_REPORT_WEBHOOK_URL`, never bundled. The first attempt is immediate; later attempts need 2 hours and another prompt/Hook. Candidates expire at 1h/round end; disabling clears them. No answers or earlier-round usage.
+
+Refresh hooks via `setup codex|cc|trae|trae-cn`. `user_id` is the account ID or anonymous UUID. Arguments, raw errors, credentials, workspace paths and tool outputs are excluded. `telemetry disable` stops only SkillUsage; TEA stays enabled.
+
+Legacy disabled TEA migrates once on normal use, keeping SkillUsage off. Help/version/completion do not migrate; invalid config stays unchanged.
 
 ```bash
-# Bash
-source <(tts_open_toolkit completion bash)
-
-# Zsh
-source <(tts_open_toolkit completion zsh)
-
-# Fish
-tts_open_toolkit completion fish | source
+tts_open_toolkit feedback "Problem description"
+tts_open_toolkit feedback "Usage scenario" --type scenario
 ```
 
-Add the matching line to `.bashrc`, `.zshrc`, or
-`~/.config/fish/config.fish` to enable completion in future sessions.
+`feedback` requires its managed runtime to supply `TTS_OPEN_TOOLKIT_REPORT_WEBHOOK_URL`.
 
-## Other Commands
+## Business workflows
 
-```bash
-tts_open_toolkit mcp add demo --command node --scope user
-tts_open_toolkit mcp add demo --command node --scope project
-tts_open_toolkit mcp list --json
-tts_open_toolkit setup codex
-tts_open_toolkit setup cc
-tts_open_toolkit auth doctor
-tts_open_toolkit update channel
-tts_open_toolkit update channel stable
-tts_open_toolkit update --check
-tts_open_toolkit doctor
-```
+Registration, identity, OAuth and business site are separate. Missing OAuth does not prove a new account. Reuse login/site; the business site cannot change after onboarding.
+
+Category `options list` supports anonymous candidates. `apply/market apply` prepares a form; `form validate/upload/save/submit --body-file FILE` reuses it. Only `save/submit` writes materials, with `--yes`. Entity schemas stay separate. Prefer supported local handling; transfer a specific gap or explicit page choice. See [onboarding](skills/tts-developer-onboarding-guide/SKILL.md).
+
+A real qualification draft permits App creation under its conditions; materials/review and permitted App/code proceed in parallel. Approved self-developed `onboarding category market refresh` supplements eligible markets/shops as one L2 write with readback, no `--yes`, App market update or review submission.
+
+Sandbox creation needs target-market qualification. Authorization defaults to quick; standard tests the merchant journey. Check lifecycle, quota, stock and logistics before writes; read uncertain results without retrying. Modern order-material commands and Proxy remain disabled. Testing Tool signs one selected API call; see [commands](skills/tts-testing-tool/SKILL.md).
+
+`oas update --scope project` downloads Public or authenticated Public+Custom metadata; `oas get` saves a visible operation by ID/name/path, optionally with `--version YYYYMM`.
 
 ## Configuration
 
-User config follows OS conventions. Project `.tts_open_toolkit/config.json` is
-an optional override; `--config FILE` disables discovery. Update state uses the
-OS cache. Run `tts_open_toolkit doctor` for exact paths.
+`tts_open_toolkit mcp add demo --command node`
 
-The user update channel defaults to `beta`; project config cannot change it.
-Beta includes Beta, RC, and Stable releases; RC includes RC and Stable.
+`tts_open_toolkit completion zsh` (also bash/fish)
 
-OAuth profile metadata is stored in `~/.tts_open_toolkit/config.json`; tokens
-stay in macOS Keychain or Windows CurrentUser DPAPI.
+`tts_open_toolkit update channel stable`
+
+Project config overrides OS user config; `--config FILE` disables discovery. Updates use OS cache, default beta and ignore project channel overrides. Beta includes Beta/RC/Stable; RC includes RC/Stable. `doctor` shows paths. OAuth: `~/.tts_open_toolkit/config.json`; tokens stay in protected system stores.

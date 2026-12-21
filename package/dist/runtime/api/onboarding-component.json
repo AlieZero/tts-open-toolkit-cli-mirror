@@ -1,0 +1,1863 @@
+{
+  "module": "onboarding-component",
+  "schemaVersion": 2,
+  "defaults": {
+    "responseOmitFields": [
+      "form_values",
+      "schema",
+      "form_info",
+      "form_info_list",
+      "submitted_value",
+      "recognized_value",
+      "continuation_token"
+    ],
+    "enumMappings": {},
+    "sources": [],
+    "routing": {
+      "strategy": "account-site"
+    }
+  },
+  "interfaces": [
+    {
+      "id": "onboarding-component:GetDistrict",
+      "command": null,
+      "description": "Read the administrative-division data for the original Partner Center cascading address selector.",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/partner/location/get_district",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetDistrictRequest"
+        },
+        "query": {
+          "fields": [
+            "geoname_id",
+            "code",
+            "sub_district",
+            "locale",
+            "access_key"
+          ],
+          "required": []
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [
+            "code",
+            "access_key"
+          ],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetDistrictResponse"
+        },
+        "omitFields": [
+          "form_values",
+          "schema",
+          "AccessKeyId",
+          "SecretAccessKey",
+          "SessionToken",
+          "code_ticket",
+          "submit_ticket"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Read the administrative-division data for the original Partner Center cascading address selector.",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "Valid OAuth authorization and server-side permissions are required; production access was not verified in this round."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Read the administrative-division data for the original Partner Center cascading address selector."
+          ]
+        },
+        "runtimeNote": "Executable only through the local page bridge for the current application. Each write request requires explicit confirmation. Temporary credentials and verification-code tickets are passed only to internal consumers; public responses are redacted. The original regional component consumes the full HTTP response rather than data; the bridge preserves that protocol. Production access remains unverified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2"
+        ],
+        "ownership": {
+          "source": "contract-source-1",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetDistrict",
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-verification",
+          "server-field-policy-review"
+        ]
+      }
+    },
+    {
+      "id": "onboarding-component:GetCountryInfoMap",
+      "command": null,
+      "description": "Read the original Partner Center country-information mapping.",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/partner/location/get_country_info_map",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetCountryInfoMapRequest"
+        },
+        "query": {
+          "fields": [
+            "locale",
+            "access_key"
+          ],
+          "required": []
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [
+            "access_key"
+          ],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetCountryInfoMapResponse"
+        },
+        "omitFields": [
+          "form_values",
+          "schema",
+          "AccessKeyId",
+          "SecretAccessKey",
+          "SessionToken",
+          "code_ticket",
+          "submit_ticket"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Read the original Partner Center country-information mapping.",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "Valid OAuth authorization and server-side permissions are required; production access was not verified in this round."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Read the original Partner Center country-information mapping."
+          ]
+        },
+        "runtimeNote": "Executable only through the local page bridge for the current application. Each write request requires explicit confirmation. Temporary credentials and verification-code tickets are passed only to internal consumers; public responses are redacted. The original regional component consumes the full HTTP response rather than data; the bridge preserves that protocol. Production access remains unverified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2"
+        ],
+        "ownership": {
+          "source": "contract-source-1",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetCountryInfoMap",
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-verification",
+          "server-field-policy-review"
+        ]
+      }
+    },
+    {
+      "id": "onboarding-component:MGetImagexUrl",
+      "command": null,
+      "description": "Read the original Partner Center preview URLs for images and video covers.",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/partner/service/mget_imagex_url",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__MGetImagexUrlRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "imagex_uri_list"
+          ],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__MGetImagexUrlResponse"
+        },
+        "omitFields": [
+          "form_values",
+          "schema",
+          "AccessKeyId",
+          "SecretAccessKey",
+          "SessionToken",
+          "code_ticket",
+          "submit_ticket"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Read the original Partner Center preview URLs for images and video covers.",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "Valid OAuth authorization and server-side permissions are required; production access was not verified in this round."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Read the original Partner Center preview URLs for images and video covers."
+          ]
+        },
+        "runtimeNote": "Executable only through the local page bridge for the current application. Each write request requires explicit confirmation. Temporary credentials and verification-code tickets are passed only to internal consumers; public responses are redacted. The original regional component consumes the full HTTP response rather than data; the bridge preserves that protocol. Production access remains unverified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2"
+        ],
+        "ownership": {
+          "source": "contract-source-1",
+          "fallback": null
+        },
+        "route": {
+          "handler": "MGetImagexUrl",
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-verification",
+          "server-field-policy-review"
+        ]
+      }
+    },
+    {
+      "id": "onboarding-component:GetResourceUploadToken",
+      "command": null,
+      "description": "Obtain temporary ImageX or VideoX upload credentials for the current account.",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/bso/partner/get_upload_token",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetResourceUploadTokenRequest"
+        },
+        "query": {
+          "fields": [
+            "resource_type"
+          ],
+          "required": [
+            "resource_type"
+          ]
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetResourceUploadTokenResponse"
+        },
+        "omitFields": [
+          "form_values",
+          "schema",
+          "AccessKeyId",
+          "SecretAccessKey",
+          "SessionToken",
+          "code_ticket",
+          "submit_ticket"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L3",
+          "effect": "write",
+          "requiresConfirmation": true,
+          "consequence": "Obtain temporary ImageX or VideoX upload credentials for the current account.",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "Valid OAuth authorization and server-side permissions are required; production access was not verified in this round."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Obtain temporary ImageX or VideoX upload credentials for the current account."
+          ]
+        },
+        "runtimeNote": "Executable only through the local page bridge for the current application. Each write request requires explicit confirmation. Temporary credentials and verification-code tickets are passed only to internal consumers; public responses are redacted. The original regional component consumes the full HTTP response rather than data; the bridge preserves that protocol. Production access remains unverified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2"
+        ],
+        "ownership": {
+          "source": "contract-source-1",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetResourceUploadToken",
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-verification",
+          "server-field-policy-review"
+        ]
+      }
+    },
+    {
+      "id": "onboarding-component:SendEmailCode",
+      "command": null,
+      "description": "Send a verification code to the email address specified in the form.",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/partner/profile/email/code",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SendEmailCodeRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "email"
+          ],
+          "required": [
+            "email"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [
+            "email"
+          ],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SendEmailCodeResponse"
+        },
+        "omitFields": [
+          "form_values",
+          "schema",
+          "AccessKeyId",
+          "SecretAccessKey",
+          "SessionToken",
+          "code_ticket",
+          "submit_ticket"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L3",
+          "effect": "write",
+          "requiresConfirmation": true,
+          "consequence": "Send a verification code to the email address specified in the form.",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "Valid OAuth authorization and server-side permissions are required; production access was not verified in this round."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Send a verification code to the email address specified in the form."
+          ]
+        },
+        "runtimeNote": "Used by onboarding email code send/verify for an editable category form and by the visual bridge. Main account and explicit confirmation required. Keep tickets private; no application save or submission. Production access remains unverified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2"
+        ],
+        "ownership": {
+          "source": "contract-source-1",
+          "fallback": null
+        },
+        "route": {
+          "handler": "SendEmailCode",
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-verification",
+          "server-field-policy-review"
+        ]
+      }
+    },
+    {
+      "id": "onboarding-component:VerifyEmailCode",
+      "command": null,
+      "description": "Verify the email verification code in the form and obtain a ticket for this submission.",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/partner/profile/email/verification",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifyEmailCodeRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "email",
+            "code",
+            "code_ticket"
+          ],
+          "required": [
+            "email",
+            "code",
+            "code_ticket"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [
+            "email",
+            "code",
+            "code_ticket"
+          ],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifyEmailCodeResponse"
+        },
+        "omitFields": [
+          "form_values",
+          "schema",
+          "AccessKeyId",
+          "SecretAccessKey",
+          "SessionToken",
+          "code_ticket",
+          "submit_ticket"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L3",
+          "effect": "write",
+          "requiresConfirmation": true,
+          "consequence": "Verify the email verification code in the form and obtain a ticket for this submission.",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "Valid OAuth authorization and server-side permissions are required; production access was not verified in this round."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Verify the email verification code in the form and obtain a ticket for this submission."
+          ]
+        },
+        "runtimeNote": "Used by onboarding email code send/verify for an editable category form and by the visual bridge. Main account and explicit confirmation required. Keep tickets private; no application save or submission. Production access remains unverified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2"
+        ],
+        "ownership": {
+          "source": "contract-source-1",
+          "fallback": null
+        },
+        "route": {
+          "handler": "VerifyEmailCode",
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-verification",
+          "server-field-policy-review"
+        ]
+      }
+    },
+    {
+      "id": "onboarding-component:VerifySellerSendEmail",
+      "command": null,
+      "description": "Send a verification code to the email address used to verify the seller.",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/partner/profile/verify_seller/send_email",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerSendEmailRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "email"
+          ],
+          "required": [
+            "email"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [
+            "email"
+          ],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerSendEmailResponse"
+        },
+        "omitFields": [
+          "form_values",
+          "schema",
+          "AccessKeyId",
+          "SecretAccessKey",
+          "SessionToken",
+          "code_ticket",
+          "submit_ticket",
+          "mobile",
+          "email"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L3",
+          "effect": "write",
+          "requiresConfirmation": true,
+          "consequence": "Send a verification code to the email address used to verify the seller.",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "Valid OAuth authorization and server-side permissions are required; production access was not verified in this round."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Send a verification code to the email address used to verify the seller."
+          ]
+        },
+        "runtimeNote": "Used by the dedicated seller onboarding workflow and existing page bridge. Each write requires --yes and never retries automatically. Contact details and codes are private. Production OAuth admission remains unverified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2"
+        ],
+        "ownership": {
+          "source": "contract-source-1",
+          "fallback": null
+        },
+        "route": {
+          "handler": "VerifySellerSendEmail",
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-verification",
+          "server-field-policy-review"
+        ]
+      }
+    },
+    {
+      "id": "onboarding-component:VerifySellerByEmail",
+      "command": null,
+      "description": "Verify seller identity by email for the current application.",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/partner/profile/verify_seller/email",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerByEmailRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "code",
+            "email",
+            "business_identity"
+          ],
+          "required": [
+            "code",
+            "email",
+            "business_identity"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [
+            "email",
+            "code",
+            "business_identity"
+          ],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerByEmailResponse"
+        },
+        "omitFields": [
+          "form_values",
+          "schema",
+          "AccessKeyId",
+          "SecretAccessKey",
+          "SessionToken",
+          "code_ticket",
+          "submit_ticket",
+          "mobile",
+          "email"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L3",
+          "effect": "write",
+          "requiresConfirmation": true,
+          "consequence": "Verify seller identity by email for the current application.",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "Valid OAuth authorization and server-side permissions are required; production access was not verified in this round."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Verify seller identity by email for the current application."
+          ]
+        },
+        "runtimeNote": "Used by the dedicated seller onboarding workflow and existing page bridge. Each write requires --yes and never retries automatically. Contact details and codes are private. Production OAuth admission remains unverified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2"
+        ],
+        "ownership": {
+          "source": "contract-source-1",
+          "fallback": null
+        },
+        "route": {
+          "handler": "VerifySellerByEmail",
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-verification",
+          "server-field-policy-review"
+        ]
+      }
+    },
+    {
+      "id": "onboarding-component:VerifySellerAutoSettle",
+      "command": null,
+      "description": "Verify the current seller account and automatically onboard its confirmed self-developed identity.",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/partner/profile/verify_seller/auto_settle",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerAutoSettleRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "business_identity"
+          ],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerAutoSettleResponse"
+        },
+        "omitFields": [
+          "form_values",
+          "schema",
+          "AccessKeyId",
+          "SecretAccessKey",
+          "SessionToken",
+          "code_ticket",
+          "submit_ticket",
+          "mobile",
+          "email"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L3",
+          "effect": "write",
+          "requiresConfirmation": true,
+          "consequence": "Verify the current seller account and automatically onboard its confirmed self-developed identity.",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "Valid OAuth authorization and server-side permissions are required; production access was not verified in this round."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Verify the current seller account and automatically onboard its confirmed self-developed identity."
+          ]
+        },
+        "runtimeNote": "Executed by the dedicated seller onboarding workflow with current-account facts, confirmed site and live self-developed candidates. Requires --yes. Zero-request dry-run and no automatic write retry. Verification data is private; acceptance and qualification/binding readback are reported separately. Production OAuth admission remains unverified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-3",
+          "contract-source-4"
+        ],
+        "ownership": {
+          "source": "contract-source-3",
+          "fallback": null
+        },
+        "route": {
+          "handler": "VerifySellerAutoSettle",
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-verification",
+          "server-field-policy-review"
+        ]
+      }
+    },
+    {
+      "id": "onboarding-component:VerifySellerSendSMS",
+      "command": null,
+      "description": "Send one seller identity verification code by SMS.",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/partner/profile/verify_seller/send_sms",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerSendSMSRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "mobile"
+          ],
+          "required": [
+            "mobile"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [
+            "mobile"
+          ],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerSendSMSResponse"
+        },
+        "omitFields": [
+          "form_values",
+          "schema",
+          "AccessKeyId",
+          "SecretAccessKey",
+          "SessionToken",
+          "code_ticket",
+          "submit_ticket",
+          "mobile",
+          "email"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L3",
+          "effect": "write",
+          "requiresConfirmation": true,
+          "consequence": "Send one seller identity verification code by SMS.",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "Valid OAuth authorization and server-side permissions are required; production access was not verified in this round."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Send one seller identity verification code by SMS."
+          ]
+        },
+        "runtimeNote": "Executed by the dedicated seller onboarding workflow with current-account facts, confirmed site and live self-developed candidates. Requires --yes. Zero-request dry-run and no automatic write retry. Verification data is private; acceptance and qualification/binding readback are reported separately. Production OAuth admission remains unverified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-3",
+          "contract-source-4"
+        ],
+        "ownership": {
+          "source": "contract-source-3",
+          "fallback": null
+        },
+        "route": {
+          "handler": "VerifySellerSendSMS",
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-verification",
+          "server-field-policy-review"
+        ]
+      }
+    },
+    {
+      "id": "onboarding-component:VerifySellerBySMS",
+      "command": null,
+      "description": "Verify seller identity with the supplied SMS code and confirmed business identity.",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/partner/profile/verify_seller/sms",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerBySMSRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "code",
+            "mobile",
+            "business_identity"
+          ],
+          "required": [
+            "code",
+            "mobile",
+            "business_identity"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [
+            "code",
+            "mobile"
+          ],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerBySMSResponse"
+        },
+        "omitFields": [
+          "form_values",
+          "schema",
+          "AccessKeyId",
+          "SecretAccessKey",
+          "SessionToken",
+          "code_ticket",
+          "submit_ticket",
+          "mobile",
+          "email"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L3",
+          "effect": "write",
+          "requiresConfirmation": true,
+          "consequence": "Verify seller identity with the supplied SMS code and confirmed business identity.",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "Valid OAuth authorization and server-side permissions are required; production access was not verified in this round."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Verify seller identity with the supplied SMS code and confirmed business identity."
+          ]
+        },
+        "runtimeNote": "Executed by the dedicated seller onboarding workflow with current-account facts, confirmed site and live self-developed candidates. Requires --yes. Zero-request dry-run and no automatic write retry. Verification data is private; acceptance and qualification/binding readback are reported separately. Production OAuth admission remains unverified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-3",
+          "contract-source-4"
+        ],
+        "ownership": {
+          "source": "contract-source-3",
+          "fallback": null
+        },
+        "route": {
+          "handler": "VerifySellerBySMS",
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-verification",
+          "server-field-policy-review"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetDistrictRequest": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "geoname_id": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "sub_district": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "access_key": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetDistrictResponse": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__DistrictData"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__DistrictData": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetCountryInfoMapRequest": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "locale": {
+          "type": "string"
+        },
+        "access_key": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetCountryInfoMapResponse": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__CountryInfoData"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__CountryInfoData": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {},
+      "required": []
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__MGetImagexUrlRequest": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "imagex_uri_list": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__MGetImagexUrlResponse": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__MGetImagexUrlResponseData"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__MGetImagexUrlResponseData": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "url_map": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "required": []
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetResourceUploadTokenRequest": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "resource_type": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ResourceType"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource_type"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ResourceType": {
+      "x-source": "contract-source-2",
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "ImageX",
+          "value": 1
+        },
+        {
+          "symbol": "Vod",
+          "value": 2
+        }
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetResourceUploadTokenResponse": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ResourceUploadToken"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ResourceUploadToken": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "AccessKeyId": {
+          "type": "string"
+        },
+        "SecretAccessKey": {
+          "type": "string"
+        },
+        "SessionToken": {
+          "type": "string"
+        },
+        "ExpiredTime": {
+          "type": "string"
+        },
+        "CurrentTime": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "AccessKeyId",
+        "SecretAccessKey",
+        "SessionToken",
+        "ExpiredTime",
+        "CurrentTime"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SendEmailCodeRequest": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "email"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SendEmailCodeResponse": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "code_ticket": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifyEmailCodeRequest": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "code": {
+          "type": "string"
+        },
+        "code_ticket": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "email",
+        "code",
+        "code_ticket"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifyEmailCodeResponse": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "submit_ticket": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerSendEmailRequest": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "email"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerSendEmailResponse": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerByEmailRequest": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "business_identity": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentity"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "email",
+        "business_identity"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentity": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "identity_id": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentityType"
+        },
+        "country": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "category_id": {
+          "type": "string"
+        },
+        "category_name": {
+          "type": "string"
+        },
+        "category_type": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__CategoryType"
+        },
+        "biz_role": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessRole"
+        },
+        "category_parent_name": {
+          "type": "string"
+        },
+        "category_parent_id": {
+          "type": "string"
+        },
+        "category_name_starling_key": {
+          "type": "string"
+        },
+        "entity_role": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityRole"
+        },
+        "category_parent_name_starling_key": {
+          "type": "string"
+        },
+        "category_description": {
+          "type": "string"
+        },
+        "category_description_starling_key": {
+          "type": "string"
+        },
+        "category_icon": {
+          "type": "string"
+        },
+        "category_icon_starling_key": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentityType": {
+      "x-source": "contract-source-2",
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "PUBLIC",
+          "value": 1
+        },
+        {
+          "symbol": "CUSTOM",
+          "value": 2
+        }
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__CategoryType": {
+      "x-source": "contract-source-2",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        50
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "MCN",
+          "value": 1
+        },
+        {
+          "symbol": "SELF_DEVELOPED",
+          "value": 2
+        },
+        {
+          "symbol": "OTHERS",
+          "value": 50
+        }
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessRole": {
+      "x-source": "contract-source-2",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        6,
+        7,
+        8
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "TSP_ROLE",
+          "value": 1
+        },
+        {
+          "symbol": "MCN_ROLE",
+          "value": 2
+        },
+        {
+          "symbol": "TALENT_SCOUT_ROLE",
+          "value": 6
+        },
+        {
+          "symbol": "AFFILIATE_PARTNER_ROLE",
+          "value": 7
+        },
+        {
+          "symbol": "ISV_ROLE",
+          "value": 8
+        }
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityRole": {
+      "x-source": "contract-source-2",
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "ENTITY_AGENCY",
+          "value": 1
+        },
+        {
+          "symbol": "ENTITY_ISV",
+          "value": 2
+        }
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerByEmailResponse": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SellerCertification"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SellerCertification": {
+      "x-source": "contract-source-2",
+      "type": "object",
+      "properties": {
+        "mobile": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "markets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": []
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerAutoSettleRequest": {
+      "x-source": "contract-source-4",
+      "type": "object",
+      "properties": {
+        "business_identity": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentity"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerSendSMSRequest": {
+      "x-source": "contract-source-4",
+      "type": "object",
+      "properties": {
+        "mobile": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "mobile"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerBySMSRequest": {
+      "x-source": "contract-source-4",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "mobile": {
+          "type": "string"
+        },
+        "business_identity": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentity"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "mobile",
+        "business_identity"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerAutoSettleResponse": {
+      "x-source": "contract-source-4",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SellerCertification"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerSendSMSResponse": {
+      "x-source": "contract-source-4",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__VerifySellerBySMSResponse": {
+      "x-source": "contract-source-4",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SellerCertification"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    }
+  },
+  "sources": [
+    {
+      "id": "contract-source-1",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-2",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-3",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-4",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    }
+  ]
+}

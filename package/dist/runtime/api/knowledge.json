@@ -1,0 +1,283 @@
+{
+  "module": "knowledge",
+  "schemaVersion": 2,
+  "defaults": {
+    "responseOmitFields": [],
+    "enumMappings": {},
+    "sources": [],
+    "routing": {
+      "strategy": "fixed",
+      "base": "https://api-partner-sg.tiktokshop.com"
+    }
+  },
+  "interfaces": [
+    {
+      "id": "POST:/api/v1/open_toolkit/document/search",
+      "command": [
+        "knowledge",
+        "search"
+      ],
+      "description": "Search knowledge snippets and their source documents",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/open_toolkit/document/search",
+        "auth": "optional",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/SearchKnowledgeForToolkitRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "query",
+            "top_k",
+            "min_score"
+          ],
+          "required": [
+            "query"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {
+          "input.query": "Knowledge query; must contain non-whitespace text and is sent unchanged",
+          "input.top_k": "Maximum snippets, positive int32; omitted uses the knowledge service configuration",
+          "input.min_score": "Finite relevance threshold on the retrieval channel scale, not a probability; zero and negative values are supported"
+        },
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/SearchKnowledgeForToolkitResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "consequence": "Read knowledge snippets visible to the current identity and their source links.",
+          "effect": "read",
+          "level": "L1",
+          "requiresConfirmation": false,
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Anonymous reads are allowed; attach only a valid Toolkit OAuth token when available",
+            "Deployed Toolkit route and server-enforced document visibility"
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "code=0 indicates success; data.items contains snippets, not generated answers or full documents",
+            "An empty items list is a valid no-match result",
+            "doc_type uses PC=1 and FEISHU=2; optional score is relevance, not confidence"
+          ]
+        },
+        "runtimeNote": "Knowledge search uses the fixed SG API origin https://api-partner-sg.tiktokshop.com unless an explicit --api-base-url override is supplied. 2026-11-20 user-confirmed policy permits anonymous knowledge reads without valid login: omit Authorization, retain Toolkit/PPE headers, never refresh or log in for this read. Server visibility and anonymous results remain unverified in this session. HTTP IDL MR !57806 is pending deployment verification; the inspected backend requires knowledge visibility policy for non-empty results. TTSPC OAuth does not grant Feishu document access."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1"
+        ],
+        "ownership": {
+          "source": "contract-source-1",
+          "fallback": null
+        },
+        "route": {
+          "handler": "SearchKnowledgeForToolkit",
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-route-oauth-allowlist-and-knowledge-visibility-verification"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "SearchKnowledgeForToolkitRequest": {
+      "type": "object",
+      "required": [
+        "query"
+      ],
+      "properties": {
+        "query": {
+          "type": "string",
+          "pattern": "\\S",
+          "x-proto-type": "string",
+          "description": "Source comment: content to retrieve; must not be empty. Pass it unchanged to ByteRAG.",
+          "x-description-status": "source-comment",
+          "x-description-sources": [
+            "contract-source-2"
+          ]
+        },
+        "top_k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647,
+          "x-proto-type": "int32",
+          "description": "Source comment: number of snippets to return. When omitted, use the knowledge base configuration; when supplied, it must be greater than 0.",
+          "x-description-status": "source-comment",
+          "x-description-sources": [
+            "contract-source-2"
+          ]
+        },
+        "min_score": {
+          "type": "number",
+          "x-proto-type": "double",
+          "description": "Source comment: minimum ByteRAG relevance score. When omitted, apply no additional filtering. The score scale matches the retrieval channel.",
+          "x-description-status": "source-comment",
+          "x-description-sources": [
+            "contract-source-2"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "x-binding": {
+            "api.path": "version"
+          },
+          "x-proto-type": "string"
+        }
+      },
+      "x-source": "contract-source-1"
+    },
+    "KnowledgeDocumentType": {
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "x-protocol-enum": [
+        {
+          "symbol": "KNOWLEDGE_DOCUMENT_TYPE_PC",
+          "value": 1,
+          "description": "Protocol source comment: PC documentation site (Arcosite); OAS matches link to the corresponding official document."
+        },
+        {
+          "symbol": "KNOWLEDGE_DOCUMENT_TYPE_FEISHU",
+          "value": 2,
+          "description": "Protocol source comment: Feishu Wiki / Docx."
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-source": "contract-source-1",
+      "x-business-mapping-sources": [
+        "contract-source-1",
+        "contract-source-2"
+      ],
+      "description": "Protocol values for KnowledgeDocumentType; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "KnowledgeSearchItem": {
+      "type": "object",
+      "required": [
+        "content",
+        "doc_url",
+        "doc_type"
+      ],
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "Retrieved snippet, not a generated summary"
+        },
+        "doc_url": {
+          "type": "string",
+          "description": "Source document URL; OAS hits use the corresponding official document link"
+        },
+        "doc_type": {
+          "$ref": "#/$defs/KnowledgeDocumentType",
+          "description": "Protocol values for KnowledgeDocumentType; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-status": "protocol-documented",
+          "x-description-sources": [
+            "contract-source-1",
+            "contract-source-2"
+          ]
+        },
+        "score": {
+          "type": "number",
+          "description": "Optional channel relevance, not a probability"
+        },
+        "doc_id": {
+          "type": "string",
+          "description": "Optional PC SrcDocumentId or Feishu token; never an OAS ExternalID"
+        },
+        "title": {
+          "type": "string",
+          "description": "Source comment: document title.",
+          "x-description-status": "source-comment",
+          "x-description-sources": [
+            "contract-source-2"
+          ]
+        }
+      },
+      "x-source": "contract-source-1"
+    },
+    "SearchKnowledgeForToolkitResponseData": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/KnowledgeSearchItem"
+          },
+          "description": "Source comment: snippets sorted by relevance; returns an empty list when there are no matches.",
+          "x-description-status": "source-comment",
+          "x-description-sources": [
+            "contract-source-2"
+          ]
+        }
+      },
+      "x-source": "contract-source-1"
+    },
+    "SearchKnowledgeForToolkitResponse": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-proto-type": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/SearchKnowledgeForToolkitResponseData"
+        }
+      },
+      "x-source": "contract-source-1"
+    }
+  },
+  "sources": [
+    {
+      "id": "contract-source-1",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-2",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    }
+  ]
+}

@@ -1,10 +1,10 @@
-# 商家基础知识索引
+# Merchant Basic Knowledge Index
 
 Use this index to find public Seller University categories and URLs for merchant-support topics.
 
-## 分类总览
+## Category Overview
 
-| 分类 | 文档数 | 适用主题 |
+| Category | Document count | Applicable topics |
 | --- | ---: | --- |
 | Courses / Marketing | 1 | ads onboarding, advertising getting started |
 | Courses / Promotion Tools | 2 | TikTok Promote course materials |
@@ -15,7 +15,7 @@ Use this index to find public Seller University categories and URLs for merchant
 | Operations Guide / Fulfillment | 2 | Amazon MCF, order fulfillment best practices |
 | Policy / Customer Service / Account Health / Returns | 4 | 24-hour response rate, customer service policy, account health, cancellation return refund |
 
-## URL 索引
+## URL Index
 
 ### Courses / Marketing
 
@@ -113,7 +113,7 @@ Use this index to find public Seller University categories and URLs for merchant
 | Customer Order Cancellation, Return, and Refund Policy | [Seller University](https://seller-us.tiktok.com/university/essay?knowledge_id=3253210454181634) | 3253210454181634 |
 | Customer Service Policy | [Seller University](https://seller-us.tiktok.com/university/essay?knowledge_id=7454760317110062) | 7454760317110062 |
 
-## 使用规则
+## Usage Rules
 
 - Return category and URL first; add short notes only when needed.
 - Use the Seller University URL as the external-facing source link.

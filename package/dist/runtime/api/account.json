@@ -1,0 +1,5443 @@
+{
+  "module": "account",
+  "schemaVersion": 2,
+  "defaults": {
+    "responseOmitFields": [],
+    "enumMappings": {},
+    "sources": [],
+    "routing": {
+      "strategy": "account-site"
+    }
+  },
+  "interfaces": [
+    {
+      "id": "partner-identity:country-options",
+      "command": null,
+      "description": "Resolve account registration country and available country options",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/partner/profile/country_option",
+        "auth": "optional",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "version": {
+              "type": "string"
+            }
+          }
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/identity__GetCountryOptionResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "consequence": "Read the registration country and available country options. This is a read-only query: it uses POST but does not modify the account.",
+          "effect": "read",
+          "level": "L1",
+          "requiresConfirmation": false,
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Used as a read-only internal query by onboarding category options list; read anonymously when no valid OAuth token is available."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "A non-empty registered_country means the registration country is determined; otherwise, country_list provides the available country options."
+          ]
+        },
+        "runtimeNote": "Send an empty JSON object by default. Do not guess the country or expose a route version flag. The user explicitly confirmed the anonymous-access policy on 2026-11-20: when no valid token is available, omit the entire Authorization header, retain Toolkit/PPE headers, and do not refresh credentials or log in. Options returned anonymously do not establish the current account's registration country; the actual response scope was not exercised in this round."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2",
+          "contract-source-3"
+        ],
+        "ownership": {
+          "source": "contract-source-27",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetCountryOption",
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "backend-handler-and-oauth-allowlist-runtime-verification"
+        ]
+      }
+    },
+    {
+      "id": "GET:/api/v1/account/basic_info",
+      "command": null,
+      "description": "Get the current developer account basic information",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/account/basic_info",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/developer__open_serv_GetAccountBasicInfoRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/developer__open_serv_GetAccountBasicInfoResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "consequence": "Read the current developer account's basic information.",
+          "effect": "read",
+          "level": "L1",
+          "requiresConfirmation": false,
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "blocked",
+          "reason": "No traffic"
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": []
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": []
+        },
+        "runtimeNote": "OAuth and Session use the same response model, but their field semantics differ. For the current account, OAuth fills in developer account type, active account status and unknown identity type; profile fields are empty strings and the sandbox is not visible. Do not interpret these values as retrieved Session information.\nOn 2026-11-04, the user explicitly requested disabling interfaces with no traffic and deleting all their commands. The original seven-day measurements across three data centers were unknown; they did not establish zero traffic across the full scope."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-20",
+          "contract-source-5",
+          "contract-source-24",
+          "contract-source-22",
+          "contract-source-23"
+        ],
+        "ownership": {
+          "source": "contract-source-5",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetAccountBasicInfo",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "field-meaning-and-policy-review",
+          "normalized-input-schema",
+          "normalized-output-schema",
+          "oauth-runtime-field-semantics-review",
+          "outcomes-and-result-judges",
+          "permissions-and-prerequisites",
+          "No traffic"
+        ]
+      }
+    },
+    {
+      "id": "GET:/api/v1/account/certification_info",
+      "command": null,
+      "description": "Get the current developer account certification information",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/account/certification_info",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/developer__open_serv_GetIdentityCertificationRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/developer__open_serv_GetIdentityCertificationResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "consequence": "Read the current account's certification information.",
+          "effect": "read",
+          "level": "L1",
+          "requiresConfirmation": false,
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "blocked",
+          "reason": "No traffic"
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": []
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": []
+        },
+        "runtimeNote": "On 2026-11-04, the user explicitly requested disabling interfaces with no traffic and deleting all their commands. The original seven-day measurements across three data centers were unknown; they did not establish zero traffic across the full scope."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-20",
+          "contract-source-5",
+          "contract-source-25",
+          "contract-source-22",
+          "contract-source-23"
+        ],
+        "ownership": {
+          "source": "contract-source-5",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetIdentityCertification",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "field-meaning-and-policy-review",
+          "normalized-input-schema",
+          "normalized-output-schema",
+          "outcomes-and-result-judges",
+          "permissions-and-prerequisites",
+          "No traffic"
+        ]
+      }
+    },
+    {
+      "id": "GET:/api/v1/partner/profile/partner_info",
+      "command": [
+        "account",
+        "partner",
+        "get"
+      ],
+      "description": "Get the current Partner Center profile",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/partner/profile/partner_info",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/partner__open_serv_GetPartnerIdentityRequest"
+        },
+        "query": {
+          "fields": [
+            "include_full_sign"
+          ],
+          "required": []
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/partner__open_serv_GetPartnerIdentityResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "consequence": "Read the current Partner's information.",
+          "effect": "read",
+          "level": "L1",
+          "requiresConfirmation": false,
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": []
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": []
+        },
+        "runtimeNote": null
+      },
+      "compatibility": [
+        {
+          "catalog": "oauth",
+          "name": "partner-profile",
+          "order": 10,
+          "methodName": "partnerProfile"
+        }
+      ],
+      "provenance": {
+        "sources": [
+          "contract-source-20",
+          "contract-source-5",
+          "contract-source-7",
+          "contract-source-8",
+          "contract-source-9",
+          "contract-source-10",
+          "contract-source-11",
+          "contract-source-6",
+          "contract-source-12",
+          "contract-source-13",
+          "contract-source-14",
+          "contract-source-15",
+          "contract-source-16",
+          "contract-source-17",
+          "contract-source-18",
+          "contract-source-19",
+          "contract-source-28",
+          "contract-source-26",
+          "contract-source-27"
+        ],
+        "ownership": {
+          "source": "contract-source-5",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetPartnerIdentity",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "field-meaning-and-policy-review",
+          "normalized-input-schema",
+          "normalized-output-schema",
+          "outcomes-and-result-judges",
+          "permissions-and-prerequisites"
+        ]
+      }
+    },
+    {
+      "id": "POST:/api/v1/partner/profile/check_status_v2",
+      "command": [
+        "account",
+        "status",
+        "check"
+      ],
+      "description": "Read the current Partner's identity and entity status",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/partner/profile/check_status_v2",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__PartnerCheckStatusRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__PartnerCheckStatusResponse"
+        },
+        "omitFields": [
+          "app_secret",
+          "test_password",
+          "pc_sign",
+          "cookie",
+          "precheck_continue_token"
+        ]
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Read the current Partner's identity and entity status",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "Requires server-side permissions for the current account and target object, plus OAuth allowlist access. Read the relevant status before deciding whether to write."
+          ]
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": [
+            "Read the current Partner's identity and entity status"
+          ]
+        },
+        "runtimeNote": "The contract comes from the pinned frontend generated client and its callers; live OAuth access and all server-side conditions have not been verified."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-33",
+          "contract-source-32",
+          "contract-source-34"
+        ],
+        "ownership": {
+          "source": "contract-source-33",
+          "fallback": null
+        },
+        "route": {
+          "handler": "PartnerCheckStatus",
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "field-meaning-and-policy-review",
+          "enum-business-mapping-review",
+          "runtime-oauth-allowlist-and-environment-verification",
+          "server-handler-and-conditional-validation-review"
+        ]
+      }
+    },
+    {
+      "id": "common:region-domain",
+      "command": [
+        "account",
+        "region-domain",
+        "get"
+      ],
+      "description": "Discover Partner Center market API domains",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/common/region_domain",
+        "auth": "required",
+        "owner": null,
+        "runtimeAdapter": null,
+        "routing": {
+          "strategy": "fixed",
+          "base": "authorization-origin",
+          "source": "contract-source-36"
+        }
+      },
+      "input": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "space": {
+              "type": "integer",
+              "enum": [
+                1
+              ],
+              "description": "Partner Center domain discovery space",
+              "x-source": "contract-source-36",
+              "x-business-mapping-status": "unreviewed"
+            }
+          }
+        },
+        "query": {
+          "fields": [
+            "space"
+          ],
+          "required": []
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {
+          "space": 1
+        },
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "integer"
+            },
+            "region_domain_map": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object",
+                "properties": {
+                  "domain": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "global_seller_domain": {
+              "type": "object",
+              "properties": {
+                "domain": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "x-source": "contract-source-36"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Read the market-to-API-domain mapping without any business writes.",
+          "source": "package-contract"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "Toolkit OAuth access remains unverified."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "Expect code=0 with top-level region_domain_map and global_seller_domain; use domain[0] for the domain."
+          ]
+        },
+        "runtimeNote": "Perform initial discovery using the authorization source domain; do not depend on account or market routing."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-36"
+        ],
+        "ownership": {
+          "source": null,
+          "fallback": {
+            "reason": "The frontend call does not specify service ownership; the backend owner requires independent evidence.",
+            "source": "Runtime contract included with TTS Open Toolkit."
+          }
+        },
+        "route": {
+          "handler": null,
+          "idlAgreement": null
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "backend-service-ownership",
+          "full-response-idl",
+          "toolkit-oauth-admission"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "identity__GetIdentityRuleResponse": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "identity_list": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/partner__open_serv_IdentityInfo"
+              }
+            }
+          }
+        }
+      },
+      "x-source": "contract-source-2"
+    },
+    "identity__GetCountryOptionResponse": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "country_list": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "registered_country": {
+              "type": "string",
+              "description": "If this field is non-empty, the registration country is determined.",
+              "x-description-status": "source-comment",
+              "x-description-sources": [
+                "contract-source-2"
+              ]
+            }
+          }
+        }
+      },
+      "x-source": "contract-source-2"
+    },
+    "developer__common_CountryCode": {
+      "enum": [
+        0,
+        4,
+        8,
+        10,
+        12,
+        16,
+        20,
+        24,
+        28,
+        31,
+        32,
+        36,
+        40,
+        44,
+        48,
+        50,
+        51,
+        52,
+        56,
+        60,
+        64,
+        68,
+        70,
+        72,
+        74,
+        76,
+        84,
+        86,
+        90,
+        92,
+        96,
+        100,
+        104,
+        108,
+        112,
+        116,
+        120,
+        124,
+        132,
+        136,
+        140,
+        144,
+        148,
+        152,
+        156,
+        158,
+        162,
+        166,
+        170,
+        174,
+        175,
+        178,
+        180,
+        184,
+        188,
+        191,
+        192,
+        196,
+        203,
+        204,
+        208,
+        212,
+        214,
+        218,
+        222,
+        226,
+        231,
+        232,
+        233,
+        234,
+        238,
+        239,
+        242,
+        246,
+        248,
+        250,
+        254,
+        258,
+        260,
+        262,
+        266,
+        268,
+        270,
+        275,
+        276,
+        288,
+        292,
+        296,
+        300,
+        304,
+        308,
+        312,
+        316,
+        320,
+        324,
+        328,
+        332,
+        334,
+        336,
+        340,
+        344,
+        348,
+        352,
+        356,
+        360,
+        364,
+        368,
+        372,
+        376,
+        380,
+        384,
+        388,
+        392,
+        398,
+        400,
+        404,
+        408,
+        410,
+        414,
+        417,
+        418,
+        422,
+        426,
+        428,
+        430,
+        434,
+        438,
+        440,
+        442,
+        446,
+        450,
+        454,
+        458,
+        462,
+        466,
+        470,
+        474,
+        478,
+        480,
+        484,
+        492,
+        496,
+        498,
+        499,
+        500,
+        504,
+        508,
+        512,
+        516,
+        520,
+        524,
+        528,
+        531,
+        533,
+        534,
+        535,
+        540,
+        548,
+        554,
+        558,
+        562,
+        566,
+        570,
+        574,
+        578,
+        580,
+        581,
+        583,
+        584,
+        585,
+        586,
+        591,
+        598,
+        600,
+        604,
+        608,
+        612,
+        616,
+        620,
+        624,
+        626,
+        630,
+        634,
+        638,
+        642,
+        643,
+        646,
+        652,
+        654,
+        659,
+        660,
+        662,
+        663,
+        666,
+        670,
+        674,
+        678,
+        682,
+        686,
+        688,
+        690,
+        694,
+        702,
+        703,
+        704,
+        705,
+        706,
+        710,
+        716,
+        724,
+        728,
+        729,
+        732,
+        740,
+        744,
+        748,
+        752,
+        756,
+        760,
+        762,
+        764,
+        768,
+        772,
+        776,
+        780,
+        784,
+        788,
+        792,
+        795,
+        796,
+        798,
+        800,
+        804,
+        807,
+        818,
+        826,
+        831,
+        832,
+        833,
+        834,
+        840,
+        850,
+        854,
+        858,
+        860,
+        862,
+        876,
+        882,
+        887,
+        894
+      ],
+      "type": "integer",
+      "x-source": "contract-source-21",
+      "x-protocol-enum": [
+        {
+          "symbol": "UNKNOWN",
+          "value": 0,
+          "description": "Unknown country/region code"
+        },
+        {
+          "symbol": "AF",
+          "value": 4,
+          "description": "Afghanistan (AF, ISO 3166-1 numeric code 4)"
+        },
+        {
+          "symbol": "AL",
+          "value": 8,
+          "description": "Albania (AL, ISO 3166-1 numeric code 8)"
+        },
+        {
+          "symbol": "AQ",
+          "value": 10,
+          "description": "Antarctica (AQ, ISO 3166-1 numeric code 10)"
+        },
+        {
+          "symbol": "DZ",
+          "value": 12,
+          "description": "Algeria (DZ, ISO 3166-1 numeric code 12)"
+        },
+        {
+          "symbol": "AS",
+          "value": 16,
+          "description": "American Samoa (AS, ISO 3166-1 numeric code 16)"
+        },
+        {
+          "symbol": "AD",
+          "value": 20,
+          "description": "Andorra (AD, ISO 3166-1 numeric code 20)"
+        },
+        {
+          "symbol": "AO",
+          "value": 24,
+          "description": "Angola (AO, ISO 3166-1 numeric code 24)"
+        },
+        {
+          "symbol": "AG",
+          "value": 28,
+          "description": "Antigua & Barbuda (AG, ISO 3166-1 numeric code 28)"
+        },
+        {
+          "symbol": "AZ",
+          "value": 31,
+          "description": "Azerbaijan (AZ, ISO 3166-1 numeric code 31)"
+        },
+        {
+          "symbol": "AR",
+          "value": 32,
+          "description": "Argentina (AR, ISO 3166-1 numeric code 32)"
+        },
+        {
+          "symbol": "AU",
+          "value": 36,
+          "description": "Australia (AU, ISO 3166-1 numeric code 36)"
+        },
+        {
+          "symbol": "AT",
+          "value": 40,
+          "description": "Austria (AT, ISO 3166-1 numeric code 40)"
+        },
+        {
+          "symbol": "BS",
+          "value": 44,
+          "description": "Bahamas (BS, ISO 3166-1 numeric code 44)"
+        },
+        {
+          "symbol": "BH",
+          "value": 48,
+          "description": "Bahrain (BH, ISO 3166-1 numeric code 48)"
+        },
+        {
+          "symbol": "BD",
+          "value": 50,
+          "description": "Bangladesh (BD, ISO 3166-1 numeric code 50)"
+        },
+        {
+          "symbol": "AM",
+          "value": 51,
+          "description": "Armenia (AM, ISO 3166-1 numeric code 51)"
+        },
+        {
+          "symbol": "BB",
+          "value": 52,
+          "description": "Barbados (BB, ISO 3166-1 numeric code 52)"
+        },
+        {
+          "symbol": "BE",
+          "value": 56,
+          "description": "Belgium (BE, ISO 3166-1 numeric code 56)"
+        },
+        {
+          "symbol": "BM",
+          "value": 60,
+          "description": "Bermuda (BM, ISO 3166-1 numeric code 60)"
+        },
+        {
+          "symbol": "BT",
+          "value": 64,
+          "description": "Bhutan (BT, ISO 3166-1 numeric code 64)"
+        },
+        {
+          "symbol": "BO",
+          "value": 68,
+          "description": "Bolivia (BO, ISO 3166-1 numeric code 68)"
+        },
+        {
+          "symbol": "BA",
+          "value": 70,
+          "description": "Bosnia & Herzegovina (BA, ISO 3166-1 numeric code 70)"
+        },
+        {
+          "symbol": "BW",
+          "value": 72,
+          "description": "Botswana (BW, ISO 3166-1 numeric code 72)"
+        },
+        {
+          "symbol": "BV",
+          "value": 74,
+          "description": "Bouvet Island (BV, ISO 3166-1 numeric code 74)"
+        },
+        {
+          "symbol": "BR",
+          "value": 76,
+          "description": "Brazil (BR, ISO 3166-1 numeric code 76)"
+        },
+        {
+          "symbol": "BZ",
+          "value": 84,
+          "description": "Belize (BZ, ISO 3166-1 numeric code 84)"
+        },
+        {
+          "symbol": "IO",
+          "value": 86,
+          "description": "British Indian Ocean Territory (IO, ISO 3166-1 numeric code 86)"
+        },
+        {
+          "symbol": "SB",
+          "value": 90,
+          "description": "Solomon Islands (SB, ISO 3166-1 numeric code 90)"
+        },
+        {
+          "symbol": "VG",
+          "value": 92,
+          "description": "British Virgin Islands (VG, ISO 3166-1 numeric code 92)"
+        },
+        {
+          "symbol": "BN",
+          "value": 96,
+          "description": "Brunei (BN, ISO 3166-1 numeric code 96)"
+        },
+        {
+          "symbol": "BG",
+          "value": 100,
+          "description": "Bulgaria (BG, ISO 3166-1 numeric code 100)"
+        },
+        {
+          "symbol": "MM",
+          "value": 104,
+          "description": "Myanmar (Burma) (MM, ISO 3166-1 numeric code 104)"
+        },
+        {
+          "symbol": "BI",
+          "value": 108,
+          "description": "Burundi (BI, ISO 3166-1 numeric code 108)"
+        },
+        {
+          "symbol": "BY",
+          "value": 112,
+          "description": "Belarus (BY, ISO 3166-1 numeric code 112)"
+        },
+        {
+          "symbol": "KH",
+          "value": 116,
+          "description": "Cambodia (KH, ISO 3166-1 numeric code 116)"
+        },
+        {
+          "symbol": "CM",
+          "value": 120,
+          "description": "Cameroon (CM, ISO 3166-1 numeric code 120)"
+        },
+        {
+          "symbol": "CA",
+          "value": 124,
+          "description": "Canada (CA, ISO 3166-1 numeric code 124)"
+        },
+        {
+          "symbol": "CV",
+          "value": 132,
+          "description": "Cape Verde (CV, ISO 3166-1 numeric code 132)"
+        },
+        {
+          "symbol": "KY",
+          "value": 136,
+          "description": "Cayman Islands (KY, ISO 3166-1 numeric code 136)"
+        },
+        {
+          "symbol": "CF",
+          "value": 140,
+          "description": "Central African Republic (CF, ISO 3166-1 numeric code 140)"
+        },
+        {
+          "symbol": "LK",
+          "value": 144,
+          "description": "Sri Lanka (LK, ISO 3166-1 numeric code 144)"
+        },
+        {
+          "symbol": "TD",
+          "value": 148,
+          "description": "Chad (TD, ISO 3166-1 numeric code 148)"
+        },
+        {
+          "symbol": "CL",
+          "value": 152,
+          "description": "Chile (CL, ISO 3166-1 numeric code 152)"
+        },
+        {
+          "symbol": "CN",
+          "value": 156,
+          "description": "China (CN, ISO 3166-1 numeric code 156)"
+        },
+        {
+          "symbol": "TW",
+          "value": 158,
+          "description": "Taiwan (TW, ISO 3166-1 numeric code 158)"
+        },
+        {
+          "symbol": "CX",
+          "value": 162,
+          "description": "Christmas Island (CX, ISO 3166-1 numeric code 162)"
+        },
+        {
+          "symbol": "CC",
+          "value": 166,
+          "description": "Cocos (Keeling) Islands (CC, ISO 3166-1 numeric code 166)"
+        },
+        {
+          "symbol": "CO",
+          "value": 170,
+          "description": "Colombia (CO, ISO 3166-1 numeric code 170)"
+        },
+        {
+          "symbol": "KM",
+          "value": 174,
+          "description": "Comoros (KM, ISO 3166-1 numeric code 174)"
+        },
+        {
+          "symbol": "YT",
+          "value": 175,
+          "description": "Mayotte (YT, ISO 3166-1 numeric code 175)"
+        },
+        {
+          "symbol": "CG",
+          "value": 178,
+          "description": "Congo - Brazzaville (CG, ISO 3166-1 numeric code 178)"
+        },
+        {
+          "symbol": "CD",
+          "value": 180,
+          "description": "Congo - Kinshasa (CD, ISO 3166-1 numeric code 180)"
+        },
+        {
+          "symbol": "CK",
+          "value": 184,
+          "description": "Cook Islands (CK, ISO 3166-1 numeric code 184)"
+        },
+        {
+          "symbol": "CR",
+          "value": 188,
+          "description": "Costa Rica (CR, ISO 3166-1 numeric code 188)"
+        },
+        {
+          "symbol": "HR",
+          "value": 191,
+          "description": "Croatia (HR, ISO 3166-1 numeric code 191)"
+        },
+        {
+          "symbol": "CU",
+          "value": 192,
+          "description": "Cuba (CU, ISO 3166-1 numeric code 192)"
+        },
+        {
+          "symbol": "CY",
+          "value": 196,
+          "description": "Cyprus (CY, ISO 3166-1 numeric code 196)"
+        },
+        {
+          "symbol": "CZ",
+          "value": 203,
+          "description": "Czechia (CZ, ISO 3166-1 numeric code 203)"
+        },
+        {
+          "symbol": "BJ",
+          "value": 204,
+          "description": "Benin (BJ, ISO 3166-1 numeric code 204)"
+        },
+        {
+          "symbol": "DK",
+          "value": 208,
+          "description": "Denmark (DK, ISO 3166-1 numeric code 208)"
+        },
+        {
+          "symbol": "DM",
+          "value": 212,
+          "description": "Dominica (DM, ISO 3166-1 numeric code 212)"
+        },
+        {
+          "symbol": "DO",
+          "value": 214,
+          "description": "Dominican Republic (DO, ISO 3166-1 numeric code 214)"
+        },
+        {
+          "symbol": "EC",
+          "value": 218,
+          "description": "Ecuador (EC, ISO 3166-1 numeric code 218)"
+        },
+        {
+          "symbol": "SV",
+          "value": 222,
+          "description": "El Salvador (SV, ISO 3166-1 numeric code 222)"
+        },
+        {
+          "symbol": "GQ",
+          "value": 226,
+          "description": "Equatorial Guinea (GQ, ISO 3166-1 numeric code 226)"
+        },
+        {
+          "symbol": "ET",
+          "value": 231,
+          "description": "Ethiopia (ET, ISO 3166-1 numeric code 231)"
+        },
+        {
+          "symbol": "ER",
+          "value": 232,
+          "description": "Eritrea (ER, ISO 3166-1 numeric code 232)"
+        },
+        {
+          "symbol": "EE",
+          "value": 233,
+          "description": "Estonia (EE, ISO 3166-1 numeric code 233)"
+        },
+        {
+          "symbol": "FO",
+          "value": 234,
+          "description": "Faroe Islands (FO, ISO 3166-1 numeric code 234)"
+        },
+        {
+          "symbol": "FK",
+          "value": 238,
+          "description": "Falkland Islands (FK, ISO 3166-1 numeric code 238)"
+        },
+        {
+          "symbol": "GS",
+          "value": 239,
+          "description": "South Georgia & South Sandwich Islands (GS, ISO 3166-1 numeric code 239)"
+        },
+        {
+          "symbol": "FJ",
+          "value": 242,
+          "description": "Fiji (FJ, ISO 3166-1 numeric code 242)"
+        },
+        {
+          "symbol": "FI",
+          "value": 246,
+          "description": "Finland (FI, ISO 3166-1 numeric code 246)"
+        },
+        {
+          "symbol": "AX",
+          "value": 248,
+          "description": "Åland Islands (AX, ISO 3166-1 numeric code 248)"
+        },
+        {
+          "symbol": "FR",
+          "value": 250,
+          "description": "France (FR, ISO 3166-1 numeric code 250)"
+        },
+        {
+          "symbol": "GF",
+          "value": 254,
+          "description": "French Guiana (GF, ISO 3166-1 numeric code 254)"
+        },
+        {
+          "symbol": "PF",
+          "value": 258,
+          "description": "French Polynesia (PF, ISO 3166-1 numeric code 258)"
+        },
+        {
+          "symbol": "TF",
+          "value": 260,
+          "description": "French Southern Territories (TF, ISO 3166-1 numeric code 260)"
+        },
+        {
+          "symbol": "DJ",
+          "value": 262,
+          "description": "Djibouti (DJ, ISO 3166-1 numeric code 262)"
+        },
+        {
+          "symbol": "GA",
+          "value": 266,
+          "description": "Gabon (GA, ISO 3166-1 numeric code 266)"
+        },
+        {
+          "symbol": "GE",
+          "value": 268,
+          "description": "Georgia (GE, ISO 3166-1 numeric code 268)"
+        },
+        {
+          "symbol": "GM",
+          "value": 270,
+          "description": "Gambia (GM, ISO 3166-1 numeric code 270)"
+        },
+        {
+          "symbol": "PS",
+          "value": 275,
+          "description": "Palestinian Territories (PS, ISO 3166-1 numeric code 275)"
+        },
+        {
+          "symbol": "DE",
+          "value": 276,
+          "description": "Germany (DE, ISO 3166-1 numeric code 276)"
+        },
+        {
+          "symbol": "GH",
+          "value": 288,
+          "description": "Ghana (GH, ISO 3166-1 numeric code 288)"
+        },
+        {
+          "symbol": "GI",
+          "value": 292,
+          "description": "Gibraltar (GI, ISO 3166-1 numeric code 292)"
+        },
+        {
+          "symbol": "KI",
+          "value": 296,
+          "description": "Kiribati (KI, ISO 3166-1 numeric code 296)"
+        },
+        {
+          "symbol": "GR",
+          "value": 300,
+          "description": "Greece (GR, ISO 3166-1 numeric code 300)"
+        },
+        {
+          "symbol": "GL",
+          "value": 304,
+          "description": "Greenland (GL, ISO 3166-1 numeric code 304)"
+        },
+        {
+          "symbol": "GD",
+          "value": 308,
+          "description": "Grenada (GD, ISO 3166-1 numeric code 308)"
+        },
+        {
+          "symbol": "GP",
+          "value": 312,
+          "description": "Guadeloupe (GP, ISO 3166-1 numeric code 312)"
+        },
+        {
+          "symbol": "GU",
+          "value": 316,
+          "description": "Guam (GU, ISO 3166-1 numeric code 316)"
+        },
+        {
+          "symbol": "GT",
+          "value": 320,
+          "description": "Guatemala (GT, ISO 3166-1 numeric code 320)"
+        },
+        {
+          "symbol": "GN",
+          "value": 324,
+          "description": "Guinea (GN, ISO 3166-1 numeric code 324)"
+        },
+        {
+          "symbol": "GY",
+          "value": 328,
+          "description": "Guyana (GY, ISO 3166-1 numeric code 328)"
+        },
+        {
+          "symbol": "HT",
+          "value": 332,
+          "description": "Haiti (HT, ISO 3166-1 numeric code 332)"
+        },
+        {
+          "symbol": "HM",
+          "value": 334,
+          "description": "Heard & McDonald Islands (HM, ISO 3166-1 numeric code 334)"
+        },
+        {
+          "symbol": "VA",
+          "value": 336,
+          "description": "Vatican City (VA, ISO 3166-1 numeric code 336)"
+        },
+        {
+          "symbol": "HN",
+          "value": 340,
+          "description": "Honduras (HN, ISO 3166-1 numeric code 340)"
+        },
+        {
+          "symbol": "HK",
+          "value": 344,
+          "description": "Hong Kong SAR China (HK, ISO 3166-1 numeric code 344)"
+        },
+        {
+          "symbol": "HU",
+          "value": 348,
+          "description": "Hungary (HU, ISO 3166-1 numeric code 348)"
+        },
+        {
+          "symbol": "IS",
+          "value": 352,
+          "description": "Iceland (IS, ISO 3166-1 numeric code 352)"
+        },
+        {
+          "symbol": "IN",
+          "value": 356,
+          "description": "India (IN, ISO 3166-1 numeric code 356)"
+        },
+        {
+          "symbol": "ID",
+          "value": 360,
+          "description": "Indonesia (ID, ISO 3166-1 numeric code 360)"
+        },
+        {
+          "symbol": "IR",
+          "value": 364,
+          "description": "Iran (IR, ISO 3166-1 numeric code 364)"
+        },
+        {
+          "symbol": "IQ",
+          "value": 368,
+          "description": "Iraq (IQ, ISO 3166-1 numeric code 368)"
+        },
+        {
+          "symbol": "IE",
+          "value": 372,
+          "description": "Ireland (IE, ISO 3166-1 numeric code 372)"
+        },
+        {
+          "symbol": "IL",
+          "value": 376,
+          "description": "Israel (IL, ISO 3166-1 numeric code 376)"
+        },
+        {
+          "symbol": "IT",
+          "value": 380,
+          "description": "Italy (IT, ISO 3166-1 numeric code 380)"
+        },
+        {
+          "symbol": "CI",
+          "value": 384,
+          "description": "Côte d’Ivoire (CI, ISO 3166-1 numeric code 384)"
+        },
+        {
+          "symbol": "JM",
+          "value": 388,
+          "description": "Jamaica (JM, ISO 3166-1 numeric code 388)"
+        },
+        {
+          "symbol": "JP",
+          "value": 392,
+          "description": "Japan (JP, ISO 3166-1 numeric code 392)"
+        },
+        {
+          "symbol": "KZ",
+          "value": 398,
+          "description": "Kazakhstan (KZ, ISO 3166-1 numeric code 398)"
+        },
+        {
+          "symbol": "JO",
+          "value": 400,
+          "description": "Jordan (JO, ISO 3166-1 numeric code 400)"
+        },
+        {
+          "symbol": "KE",
+          "value": 404,
+          "description": "Kenya (KE, ISO 3166-1 numeric code 404)"
+        },
+        {
+          "symbol": "KP",
+          "value": 408,
+          "description": "North Korea (KP, ISO 3166-1 numeric code 408)"
+        },
+        {
+          "symbol": "KR",
+          "value": 410,
+          "description": "South Korea (KR, ISO 3166-1 numeric code 410)"
+        },
+        {
+          "symbol": "KW",
+          "value": 414,
+          "description": "Kuwait (KW, ISO 3166-1 numeric code 414)"
+        },
+        {
+          "symbol": "KG",
+          "value": 417,
+          "description": "Kyrgyzstan (KG, ISO 3166-1 numeric code 417)"
+        },
+        {
+          "symbol": "LA",
+          "value": 418,
+          "description": "Laos (LA, ISO 3166-1 numeric code 418)"
+        },
+        {
+          "symbol": "LB",
+          "value": 422,
+          "description": "Lebanon (LB, ISO 3166-1 numeric code 422)"
+        },
+        {
+          "symbol": "LS",
+          "value": 426,
+          "description": "Lesotho (LS, ISO 3166-1 numeric code 426)"
+        },
+        {
+          "symbol": "LV",
+          "value": 428,
+          "description": "Latvia (LV, ISO 3166-1 numeric code 428)"
+        },
+        {
+          "symbol": "LR",
+          "value": 430,
+          "description": "Liberia (LR, ISO 3166-1 numeric code 430)"
+        },
+        {
+          "symbol": "LY",
+          "value": 434,
+          "description": "Libya (LY, ISO 3166-1 numeric code 434)"
+        },
+        {
+          "symbol": "LI",
+          "value": 438,
+          "description": "Liechtenstein (LI, ISO 3166-1 numeric code 438)"
+        },
+        {
+          "symbol": "LT",
+          "value": 440,
+          "description": "Lithuania (LT, ISO 3166-1 numeric code 440)"
+        },
+        {
+          "symbol": "LU",
+          "value": 442,
+          "description": "Luxembourg (LU, ISO 3166-1 numeric code 442)"
+        },
+        {
+          "symbol": "MO",
+          "value": 446,
+          "description": "Macao SAR China (MO, ISO 3166-1 numeric code 446)"
+        },
+        {
+          "symbol": "MG",
+          "value": 450,
+          "description": "Madagascar (MG, ISO 3166-1 numeric code 450)"
+        },
+        {
+          "symbol": "MW",
+          "value": 454,
+          "description": "Malawi (MW, ISO 3166-1 numeric code 454)"
+        },
+        {
+          "symbol": "MY",
+          "value": 458,
+          "description": "Malaysia (MY, ISO 3166-1 numeric code 458)"
+        },
+        {
+          "symbol": "MV",
+          "value": 462,
+          "description": "Maldives (MV, ISO 3166-1 numeric code 462)"
+        },
+        {
+          "symbol": "ML",
+          "value": 466,
+          "description": "Mali (ML, ISO 3166-1 numeric code 466)"
+        },
+        {
+          "symbol": "MT",
+          "value": 470,
+          "description": "Malta (MT, ISO 3166-1 numeric code 470)"
+        },
+        {
+          "symbol": "MQ",
+          "value": 474,
+          "description": "Martinique (MQ, ISO 3166-1 numeric code 474)"
+        },
+        {
+          "symbol": "MR",
+          "value": 478,
+          "description": "Mauritania (MR, ISO 3166-1 numeric code 478)"
+        },
+        {
+          "symbol": "MU",
+          "value": 480,
+          "description": "Mauritius (MU, ISO 3166-1 numeric code 480)"
+        },
+        {
+          "symbol": "MX",
+          "value": 484,
+          "description": "Mexico (MX, ISO 3166-1 numeric code 484)"
+        },
+        {
+          "symbol": "MC",
+          "value": 492,
+          "description": "Monaco (MC, ISO 3166-1 numeric code 492)"
+        },
+        {
+          "symbol": "MN",
+          "value": 496,
+          "description": "Mongolia (MN, ISO 3166-1 numeric code 496)"
+        },
+        {
+          "symbol": "MD",
+          "value": 498,
+          "description": "Moldova (MD, ISO 3166-1 numeric code 498)"
+        },
+        {
+          "symbol": "ME",
+          "value": 499,
+          "description": "Montenegro (ME, ISO 3166-1 numeric code 499)"
+        },
+        {
+          "symbol": "MS",
+          "value": 500,
+          "description": "Montserrat (MS, ISO 3166-1 numeric code 500)"
+        },
+        {
+          "symbol": "MA",
+          "value": 504,
+          "description": "Morocco (MA, ISO 3166-1 numeric code 504)"
+        },
+        {
+          "symbol": "MZ",
+          "value": 508,
+          "description": "Mozambique (MZ, ISO 3166-1 numeric code 508)"
+        },
+        {
+          "symbol": "OM",
+          "value": 512,
+          "description": "Oman (OM, ISO 3166-1 numeric code 512)"
+        },
+        {
+          "symbol": "NA",
+          "value": 516,
+          "description": "Namibia (NA, ISO 3166-1 numeric code 516)"
+        },
+        {
+          "symbol": "NR",
+          "value": 520,
+          "description": "Nauru (NR, ISO 3166-1 numeric code 520)"
+        },
+        {
+          "symbol": "NP",
+          "value": 524,
+          "description": "Nepal (NP, ISO 3166-1 numeric code 524)"
+        },
+        {
+          "symbol": "NL",
+          "value": 528,
+          "description": "Netherlands (NL, ISO 3166-1 numeric code 528)"
+        },
+        {
+          "symbol": "CW",
+          "value": 531,
+          "description": "Curaçao (CW, ISO 3166-1 numeric code 531)"
+        },
+        {
+          "symbol": "AW",
+          "value": 533,
+          "description": "Aruba (AW, ISO 3166-1 numeric code 533)"
+        },
+        {
+          "symbol": "SX",
+          "value": 534,
+          "description": "Sint Maarten (SX, ISO 3166-1 numeric code 534)"
+        },
+        {
+          "symbol": "BQ",
+          "value": 535,
+          "description": "Caribbean Netherlands (BQ, ISO 3166-1 numeric code 535)"
+        },
+        {
+          "symbol": "NC",
+          "value": 540,
+          "description": "New Caledonia (NC, ISO 3166-1 numeric code 540)"
+        },
+        {
+          "symbol": "VU",
+          "value": 548,
+          "description": "Vanuatu (VU, ISO 3166-1 numeric code 548)"
+        },
+        {
+          "symbol": "NZ",
+          "value": 554,
+          "description": "New Zealand (NZ, ISO 3166-1 numeric code 554)"
+        },
+        {
+          "symbol": "NI",
+          "value": 558,
+          "description": "Nicaragua (NI, ISO 3166-1 numeric code 558)"
+        },
+        {
+          "symbol": "NE",
+          "value": 562,
+          "description": "Niger (NE, ISO 3166-1 numeric code 562)"
+        },
+        {
+          "symbol": "NG",
+          "value": 566,
+          "description": "Nigeria (NG, ISO 3166-1 numeric code 566)"
+        },
+        {
+          "symbol": "NU",
+          "value": 570,
+          "description": "Niue (NU, ISO 3166-1 numeric code 570)"
+        },
+        {
+          "symbol": "NF",
+          "value": 574,
+          "description": "Norfolk Island (NF, ISO 3166-1 numeric code 574)"
+        },
+        {
+          "symbol": "NO",
+          "value": 578,
+          "description": "Norway (NO, ISO 3166-1 numeric code 578)"
+        },
+        {
+          "symbol": "MP",
+          "value": 580,
+          "description": "Northern Mariana Islands (MP, ISO 3166-1 numeric code 580)"
+        },
+        {
+          "symbol": "UM",
+          "value": 581,
+          "description": "U.S. Outlying Islands (UM, ISO 3166-1 numeric code 581)"
+        },
+        {
+          "symbol": "FM",
+          "value": 583,
+          "description": "Micronesia (FM, ISO 3166-1 numeric code 583)"
+        },
+        {
+          "symbol": "MH",
+          "value": 584,
+          "description": "Marshall Islands (MH, ISO 3166-1 numeric code 584)"
+        },
+        {
+          "symbol": "PW",
+          "value": 585,
+          "description": "Palau (PW, ISO 3166-1 numeric code 585)"
+        },
+        {
+          "symbol": "PK",
+          "value": 586,
+          "description": "Pakistan (PK, ISO 3166-1 numeric code 586)"
+        },
+        {
+          "symbol": "PA",
+          "value": 591,
+          "description": "Panama (PA, ISO 3166-1 numeric code 591)"
+        },
+        {
+          "symbol": "PG",
+          "value": 598,
+          "description": "Papua New Guinea (PG, ISO 3166-1 numeric code 598)"
+        },
+        {
+          "symbol": "PY",
+          "value": 600,
+          "description": "Paraguay (PY, ISO 3166-1 numeric code 600)"
+        },
+        {
+          "symbol": "PE",
+          "value": 604,
+          "description": "Peru (PE, ISO 3166-1 numeric code 604)"
+        },
+        {
+          "symbol": "PH",
+          "value": 608,
+          "description": "Philippines (PH, ISO 3166-1 numeric code 608)"
+        },
+        {
+          "symbol": "PN",
+          "value": 612,
+          "description": "Pitcairn Islands (PN, ISO 3166-1 numeric code 612)"
+        },
+        {
+          "symbol": "PL",
+          "value": 616,
+          "description": "Poland (PL, ISO 3166-1 numeric code 616)"
+        },
+        {
+          "symbol": "PT",
+          "value": 620,
+          "description": "Portugal (PT, ISO 3166-1 numeric code 620)"
+        },
+        {
+          "symbol": "GW",
+          "value": 624,
+          "description": "Guinea-Bissau (GW, ISO 3166-1 numeric code 624)"
+        },
+        {
+          "symbol": "TL",
+          "value": 626,
+          "description": "Timor-Leste (TL, ISO 3166-1 numeric code 626)"
+        },
+        {
+          "symbol": "PR",
+          "value": 630,
+          "description": "Puerto Rico (PR, ISO 3166-1 numeric code 630)"
+        },
+        {
+          "symbol": "QA",
+          "value": 634,
+          "description": "Qatar (QA, ISO 3166-1 numeric code 634)"
+        },
+        {
+          "symbol": "RE",
+          "value": 638,
+          "description": "Réunion (RE, ISO 3166-1 numeric code 638)"
+        },
+        {
+          "symbol": "RO",
+          "value": 642,
+          "description": "Romania (RO, ISO 3166-1 numeric code 642)"
+        },
+        {
+          "symbol": "RU",
+          "value": 643,
+          "description": "Russia (RU, ISO 3166-1 numeric code 643)"
+        },
+        {
+          "symbol": "RW",
+          "value": 646,
+          "description": "Rwanda (RW, ISO 3166-1 numeric code 646)"
+        },
+        {
+          "symbol": "BL",
+          "value": 652,
+          "description": "St. Barthélemy (BL, ISO 3166-1 numeric code 652)"
+        },
+        {
+          "symbol": "SH",
+          "value": 654,
+          "description": "St. Helena (SH, ISO 3166-1 numeric code 654)"
+        },
+        {
+          "symbol": "KN",
+          "value": 659,
+          "description": "St. Kitts & Nevis (KN, ISO 3166-1 numeric code 659)"
+        },
+        {
+          "symbol": "AI",
+          "value": 660,
+          "description": "Anguilla (AI, ISO 3166-1 numeric code 660)"
+        },
+        {
+          "symbol": "LC",
+          "value": 662,
+          "description": "St. Lucia (LC, ISO 3166-1 numeric code 662)"
+        },
+        {
+          "symbol": "MF",
+          "value": 663,
+          "description": "St. Martin (MF, ISO 3166-1 numeric code 663)"
+        },
+        {
+          "symbol": "PM",
+          "value": 666,
+          "description": "St. Pierre & Miquelon (PM, ISO 3166-1 numeric code 666)"
+        },
+        {
+          "symbol": "VC",
+          "value": 670,
+          "description": "St. Vincent & Grenadines (VC, ISO 3166-1 numeric code 670)"
+        },
+        {
+          "symbol": "SM",
+          "value": 674,
+          "description": "San Marino (SM, ISO 3166-1 numeric code 674)"
+        },
+        {
+          "symbol": "ST",
+          "value": 678,
+          "description": "São Tomé & Príncipe (ST, ISO 3166-1 numeric code 678)"
+        },
+        {
+          "symbol": "SA",
+          "value": 682,
+          "description": "Saudi Arabia (SA, ISO 3166-1 numeric code 682)"
+        },
+        {
+          "symbol": "SN",
+          "value": 686,
+          "description": "Senegal (SN, ISO 3166-1 numeric code 686)"
+        },
+        {
+          "symbol": "RS",
+          "value": 688,
+          "description": "Serbia (RS, ISO 3166-1 numeric code 688)"
+        },
+        {
+          "symbol": "SC",
+          "value": 690,
+          "description": "Seychelles (SC, ISO 3166-1 numeric code 690)"
+        },
+        {
+          "symbol": "SL",
+          "value": 694,
+          "description": "Sierra Leone (SL, ISO 3166-1 numeric code 694)"
+        },
+        {
+          "symbol": "SG",
+          "value": 702,
+          "description": "Singapore (SG, ISO 3166-1 numeric code 702)"
+        },
+        {
+          "symbol": "SK",
+          "value": 703,
+          "description": "Slovakia (SK, ISO 3166-1 numeric code 703)"
+        },
+        {
+          "symbol": "VN",
+          "value": 704,
+          "description": "Vietnam (VN, ISO 3166-1 numeric code 704)"
+        },
+        {
+          "symbol": "SI",
+          "value": 705,
+          "description": "Slovenia (SI, ISO 3166-1 numeric code 705)"
+        },
+        {
+          "symbol": "SO",
+          "value": 706,
+          "description": "Somalia (SO, ISO 3166-1 numeric code 706)"
+        },
+        {
+          "symbol": "ZA",
+          "value": 710,
+          "description": "South Africa (ZA, ISO 3166-1 numeric code 710)"
+        },
+        {
+          "symbol": "ZW",
+          "value": 716,
+          "description": "Zimbabwe (ZW, ISO 3166-1 numeric code 716)"
+        },
+        {
+          "symbol": "ES",
+          "value": 724,
+          "description": "Spain (ES, ISO 3166-1 numeric code 724)"
+        },
+        {
+          "symbol": "SS",
+          "value": 728,
+          "description": "South Sudan (SS, ISO 3166-1 numeric code 728)"
+        },
+        {
+          "symbol": "SD",
+          "value": 729,
+          "description": "Sudan (SD, ISO 3166-1 numeric code 729)"
+        },
+        {
+          "symbol": "EH",
+          "value": 732,
+          "description": "Western Sahara (EH, ISO 3166-1 numeric code 732)"
+        },
+        {
+          "symbol": "SR",
+          "value": 740,
+          "description": "Suriname (SR, ISO 3166-1 numeric code 740)"
+        },
+        {
+          "symbol": "SJ",
+          "value": 744,
+          "description": "Svalbard & Jan Mayen (SJ, ISO 3166-1 numeric code 744)"
+        },
+        {
+          "symbol": "SZ",
+          "value": 748,
+          "description": "Eswatini (SZ, ISO 3166-1 numeric code 748)"
+        },
+        {
+          "symbol": "SE",
+          "value": 752,
+          "description": "Sweden (SE, ISO 3166-1 numeric code 752)"
+        },
+        {
+          "symbol": "CH",
+          "value": 756,
+          "description": "Switzerland (CH, ISO 3166-1 numeric code 756)"
+        },
+        {
+          "symbol": "SY",
+          "value": 760,
+          "description": "Syria (SY, ISO 3166-1 numeric code 760)"
+        },
+        {
+          "symbol": "TJ",
+          "value": 762,
+          "description": "Tajikistan (TJ, ISO 3166-1 numeric code 762)"
+        },
+        {
+          "symbol": "TH",
+          "value": 764,
+          "description": "Thailand (TH, ISO 3166-1 numeric code 764)"
+        },
+        {
+          "symbol": "TG",
+          "value": 768,
+          "description": "Togo (TG, ISO 3166-1 numeric code 768)"
+        },
+        {
+          "symbol": "TK",
+          "value": 772,
+          "description": "Tokelau (TK, ISO 3166-1 numeric code 772)"
+        },
+        {
+          "symbol": "TO",
+          "value": 776,
+          "description": "Tonga (TO, ISO 3166-1 numeric code 776)"
+        },
+        {
+          "symbol": "TT",
+          "value": 780,
+          "description": "Trinidad & Tobago (TT, ISO 3166-1 numeric code 780)"
+        },
+        {
+          "symbol": "AE",
+          "value": 784,
+          "description": "United Arab Emirates (AE, ISO 3166-1 numeric code 784)"
+        },
+        {
+          "symbol": "TN",
+          "value": 788,
+          "description": "Tunisia (TN, ISO 3166-1 numeric code 788)"
+        },
+        {
+          "symbol": "TR",
+          "value": 792,
+          "description": "Türkiye (TR, ISO 3166-1 numeric code 792)"
+        },
+        {
+          "symbol": "TM",
+          "value": 795,
+          "description": "Turkmenistan (TM, ISO 3166-1 numeric code 795)"
+        },
+        {
+          "symbol": "TC",
+          "value": 796,
+          "description": "Turks & Caicos Islands (TC, ISO 3166-1 numeric code 796)"
+        },
+        {
+          "symbol": "TV",
+          "value": 798,
+          "description": "Tuvalu (TV, ISO 3166-1 numeric code 798)"
+        },
+        {
+          "symbol": "UG",
+          "value": 800,
+          "description": "Uganda (UG, ISO 3166-1 numeric code 800)"
+        },
+        {
+          "symbol": "UA",
+          "value": 804,
+          "description": "Ukraine (UA, ISO 3166-1 numeric code 804)"
+        },
+        {
+          "symbol": "MK",
+          "value": 807,
+          "description": "North Macedonia (MK, ISO 3166-1 numeric code 807)"
+        },
+        {
+          "symbol": "EG",
+          "value": 818,
+          "description": "Egypt (EG, ISO 3166-1 numeric code 818)"
+        },
+        {
+          "symbol": "GB",
+          "value": 826,
+          "description": "United Kingdom (GB, ISO 3166-1 numeric code 826)"
+        },
+        {
+          "symbol": "GG",
+          "value": 831,
+          "description": "Guernsey (GG, ISO 3166-1 numeric code 831)"
+        },
+        {
+          "symbol": "JE",
+          "value": 832,
+          "description": "Jersey (JE, ISO 3166-1 numeric code 832)"
+        },
+        {
+          "symbol": "IM",
+          "value": 833,
+          "description": "Isle of Man (IM, ISO 3166-1 numeric code 833)"
+        },
+        {
+          "symbol": "TZ",
+          "value": 834,
+          "description": "Tanzania (TZ, ISO 3166-1 numeric code 834)"
+        },
+        {
+          "symbol": "US",
+          "value": 840,
+          "description": "United States (US, ISO 3166-1 numeric code 840)"
+        },
+        {
+          "symbol": "VI",
+          "value": 850,
+          "description": "U.S. Virgin Islands (VI, ISO 3166-1 numeric code 850)"
+        },
+        {
+          "symbol": "BF",
+          "value": 854,
+          "description": "Burkina Faso (BF, ISO 3166-1 numeric code 854)"
+        },
+        {
+          "symbol": "UY",
+          "value": 858,
+          "description": "Uruguay (UY, ISO 3166-1 numeric code 858)"
+        },
+        {
+          "symbol": "UZ",
+          "value": 860,
+          "description": "Uzbekistan (UZ, ISO 3166-1 numeric code 860)"
+        },
+        {
+          "symbol": "VE",
+          "value": 862,
+          "description": "Venezuela (VE, ISO 3166-1 numeric code 862)"
+        },
+        {
+          "symbol": "WF",
+          "value": 876,
+          "description": "Wallis & Futuna (WF, ISO 3166-1 numeric code 876)"
+        },
+        {
+          "symbol": "WS",
+          "value": 882,
+          "description": "Samoa (WS, ISO 3166-1 numeric code 882)"
+        },
+        {
+          "symbol": "YE",
+          "value": 887,
+          "description": "Yemen (YE, ISO 3166-1 numeric code 887)"
+        },
+        {
+          "symbol": "ZM",
+          "value": 894,
+          "description": "Zambia (ZM, ISO 3166-1 numeric code 894)"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-21",
+        "contract-source-31"
+      ],
+      "description": "Protocol values for CountryCode; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__open_serv_AccountBasicInfoData": {
+      "properties": {
+        "account_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "account_status": {
+          "$ref": "#/$defs/developer__open_serv_AccountStatus",
+          "x-binding": {},
+          "x-description-status": "protocol-documented",
+          "x-proto-type": "enum",
+          "description": "Protocol values for AccountStatus; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "account_type": {
+          "$ref": "#/$defs/developer__open_serv_AccountType",
+          "x-binding": {},
+          "x-description-status": "protocol-documented",
+          "x-proto-type": "enum",
+          "description": "Protocol values for AccountType; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "avatar_url": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "email": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "identity_type": {
+          "$ref": "#/$defs/developer__open_serv_IdentityType",
+          "x-binding": {},
+          "x-description-status": "protocol-documented",
+          "x-proto-type": "enum",
+          "description": "Protocol values for IdentityType; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "nickname": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "phone": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "sandbox_visibility": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "int32"
+        }
+      },
+      "required": [
+        "account_id",
+        "account_type",
+        "account_status",
+        "avatar_url",
+        "nickname",
+        "email",
+        "phone"
+      ],
+      "type": "object",
+      "x-source": "contract-source-22"
+    },
+    "developer__open_serv_AccountStatus": {
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "type": "integer",
+      "x-source": "contract-source-22",
+      "x-protocol-enum": [
+        {
+          "symbol": "ACCOUNT_STATUS_UNKNOWN",
+          "value": 0,
+          "description": "Unknown account status"
+        },
+        {
+          "symbol": "ACCOUNT_STATUS_DISABLED",
+          "value": 1,
+          "description": "Account disabled"
+        },
+        {
+          "symbol": "ACCOUNT_STATUS_ACTIVE",
+          "value": 2,
+          "description": "Account activated"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-22",
+        "contract-source-29"
+      ],
+      "description": "Protocol values for AccountStatus; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__open_serv_AccountType": {
+      "enum": [
+        0,
+        1
+      ],
+      "type": "integer",
+      "x-source": "contract-source-22",
+      "x-protocol-enum": [
+        {
+          "symbol": "ACCOUNT_TYPE_UNKNOWN",
+          "value": 0,
+          "description": "Unknown account type"
+        },
+        {
+          "symbol": "ACCOUNT_TYPE_DEVELOPER",
+          "value": 1,
+          "description": "Developer account"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-22",
+        "contract-source-29"
+      ],
+      "description": "Protocol values for AccountType; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__open_serv_BusinessCertification": {
+      "properties": {
+        "audit_time": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "int64",
+          "description": "Source comment: Review time",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "business_address": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "business_scale": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "business_type": {
+          "$ref": "#/$defs/developer__open_serv_BusinessType",
+          "x-binding": {},
+          "x-description-status": "protocol-documented",
+          "x-proto-type": "enum",
+          "description": "Protocol values for BusinessType; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "company_name": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "identity_type": {
+          "$ref": "#/$defs/developer__open_serv_IdentityType",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "enum",
+          "description": "Source comment: Developer type",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "is_long_term_valid": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "int32",
+          "description": "Source comment: Whether validity is indefinite: 0 = no, 1 = yes",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "legal_part_status": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "bool",
+          "description": "Source comment: Whether the legal terms checkbox is selected (currently only for Indonesia)",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "license_end_time": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "int64"
+        },
+        "license_photo_data": {
+          "$ref": "#/$defs/developer__open_serv_FileInfo",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "license_start_time": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "int64"
+        },
+        "region_code": {
+          "$ref": "#/$defs/developer__common_CountryCode",
+          "x-binding": {},
+          "x-description-status": "protocol-documented",
+          "x-proto-type": "enum",
+          "description": "Protocol values for CountryCode; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-sources": [
+            "contract-source-21"
+          ]
+        },
+        "registration_files": {
+          "items": {
+            "$ref": "#/$defs/developer__open_serv_FileInfo"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "message",
+          "description": "Source comment: Qualification documents",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "registration_number": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "serving_us": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "bool",
+          "description": "Source comment: Whether to serve US users",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "submit_time": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "int64",
+          "description": "Source comment: Submission time",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        }
+      },
+      "required": [
+        "region_code",
+        "company_name",
+        "registration_number"
+      ],
+      "type": "object",
+      "x-source": "contract-source-22"
+    },
+    "developer__open_serv_BusinessScene": {
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "type": "integer",
+      "x-source": "contract-source-22",
+      "x-protocol-enum": [
+        {
+          "symbol": "SCENE_UNKNOWN",
+          "value": 0,
+          "description": "Unknown business scenario"
+        },
+        {
+          "symbol": "SCENE_ACCOUNT",
+          "value": 1,
+          "description": "Account certification scenario"
+        },
+        {
+          "symbol": "SCENE_APPLICATION",
+          "value": 2,
+          "description": "App scenario"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-22",
+        "contract-source-29"
+      ],
+      "description": "Protocol values for BusinessScene; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__open_serv_BusinessType": {
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "type": "integer",
+      "x-source": "contract-source-22",
+      "x-protocol-enum": [
+        {
+          "symbol": "BUSINESS_TYPE_UNKNOWN",
+          "value": 0,
+          "description": "Unknown entity type"
+        },
+        {
+          "symbol": "BUSINESS_TYPE_INDIVIDUAL",
+          "value": 1,
+          "description": "Individual entity"
+        },
+        {
+          "symbol": "BUSINESS_TYPE_ENTERPRISE",
+          "value": 2,
+          "description": "Corporate entity"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-22",
+        "contract-source-29"
+      ],
+      "description": "Protocol values for BusinessType; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__open_serv_CertificationStatus": {
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "type": "integer",
+      "x-source": "contract-source-22",
+      "x-protocol-enum": [
+        {
+          "symbol": "CERTIFICATION_STATUS_UNKNOWN",
+          "value": 0,
+          "description": "Unknown certification status"
+        },
+        {
+          "symbol": "CERTIFICATION_STATUS_HAVENT_AUDITED",
+          "value": 1,
+          "description": "Not yet reviewed"
+        },
+        {
+          "symbol": "CERTIFICATION_STATUS_AUDITING",
+          "value": 2,
+          "description": "Under review"
+        },
+        {
+          "symbol": "CERTIFICATION_STATUS_SUCCESS",
+          "value": 3,
+          "description": "Certified"
+        },
+        {
+          "symbol": "CERTIFICATION_STATUS_FAILED",
+          "value": 4,
+          "description": "Certification failed"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-22",
+        "contract-source-29"
+      ],
+      "description": "Protocol values for CertificationStatus; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__open_serv_FileInfo": {
+      "properties": {
+        "file_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Supply this field when saving FileInfo and in business write requests; business read APIs return it.",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "file_name": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Supply this field when saving FileInfo, but omit it from business write requests. Whether business read APIs return it depends on the business scenario.",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "file_src": {
+          "$ref": "#/$defs/developer__open_serv_FileSrc",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "enum",
+          "description": "Source comment: Supply this field when saving FileInfo, but omit it from business write requests; business read APIs do not return it.",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "file_type": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Supply this field when saving FileInfo, but omit it from business write requests; business read APIs return it.",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "preview": {
+          "items": {
+            "$ref": "#/$defs/developer__open_serv_FileInfo"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "message",
+          "description": "Source comment: List of preview images",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "scene": {
+          "$ref": "#/$defs/developer__open_serv_BusinessScene",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "enum",
+          "description": "Source comment: Supply this field when saving FileInfo, but omit it from business write requests; business read APIs do not return it.",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "url": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Omit this field when saving FileInfo and from business write requests; business read APIs return it.",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-22"
+    },
+    "developer__open_serv_FileSrc": {
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "type": "integer",
+      "x-source": "contract-source-22",
+      "x-protocol-enum": [
+        {
+          "symbol": "FILE_SRC_UNKNOWN",
+          "value": 0,
+          "description": "Unknown file source"
+        },
+        {
+          "symbol": "FILE_SRC_PSS",
+          "value": 1,
+          "description": "PSS file source"
+        },
+        {
+          "symbol": "FILE_SRC_IMAGEX",
+          "value": 2,
+          "description": "ImageX file source"
+        },
+        {
+          "symbol": "FILE_SRC_TOS",
+          "value": 3,
+          "description": "TOS file source"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-22",
+        "contract-source-29"
+      ],
+      "description": "Protocol values for FileSrc; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__open_serv_GetAccountBasicInfoRequest": {
+      "properties": {},
+      "type": "object",
+      "x-source": "contract-source-22"
+    },
+    "developer__open_serv_GetAccountBasicInfoResponse": {
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "int32"
+        },
+        "data": {
+          "$ref": "#/$defs/developer__open_serv_AccountBasicInfoData",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "message": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object",
+      "x-source": "contract-source-22"
+    },
+    "developer__open_serv_GetIdentityCertificationRequest": {
+      "properties": {},
+      "type": "object",
+      "x-source": "contract-source-22"
+    },
+    "developer__open_serv_GetIdentityCertificationResponse": {
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "int32"
+        },
+        "data": {
+          "$ref": "#/$defs/developer__open_serv_IdentityCertificationData",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "message",
+          "description": "Source comment: The frontend display is determined jointly by the certification status and returned certification information.",
+          "x-description-sources": [
+            "contract-source-22"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object",
+      "x-source": "contract-source-22"
+    },
+    "developer__open_serv_IdentityCertificationData": {
+      "properties": {
+        "business_certification": {
+          "$ref": "#/$defs/developer__open_serv_BusinessCertification",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "message",
+          "description": "Source comment: Corporate certification information",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "certification_status": {
+          "$ref": "#/$defs/developer__open_serv_IdentityCertificationStatus",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "message",
+          "description": "Source comment: Certification status",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        },
+        "seller_certification": {
+          "$ref": "#/$defs/developer__open_serv_SellerCertification",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "message",
+          "description": "Source comment: Merchant certification information",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-22"
+    },
+    "developer__open_serv_IdentityCertificationStatus": {
+      "properties": {
+        "fail_reason": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/developer__open_serv_CertificationStatus",
+          "x-binding": {},
+          "x-description-status": "protocol-documented",
+          "x-proto-type": "enum",
+          "description": "Protocol values for CertificationStatus; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-sources": [
+            "contract-source-22",
+            "contract-source-29"
+          ]
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "type": "object",
+      "x-source": "contract-source-22"
+    },
+    "developer__open_serv_IdentityType": {
+      "enum": [
+        0,
+        1,
+        3
+      ],
+      "type": "integer",
+      "x-source": "contract-source-22",
+      "x-protocol-enum": [
+        {
+          "symbol": "IDENTITY_TYPE_UNKNOWN",
+          "value": 0,
+          "description": "Unknown developer identity"
+        },
+        {
+          "symbol": "IDENTITY_TYPE_ISV",
+          "value": 1,
+          "description": "ISV, a developer of applications for merchants"
+        },
+        {
+          "symbol": "IDENTITY_TYPE_SELLER_DEVELOPER",
+          "value": 3,
+          "description": "Seller Developer (merchant developing its own applications)"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-22",
+        "contract-source-29"
+      ],
+      "description": "Protocol values for IdentityType; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__open_serv_SellerCertification": {
+      "properties": {
+        "email": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "mobile": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-22"
+    },
+    "partner__open_data_PartnerTier": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "description": "Partner tier; applies to data.tier_data[].tier. Tier names come from the protocol; display text is determined by the Starling key in tier_name. The upstream RPC also defines Undefined=-1. The Handler converts the type directly, so a received -1 means an undefined tier; this value is not declared in the HTTP enum.",
+      "x-source": "contract-source-12",
+      "x-protocol-enum": [
+        {
+          "symbol": "Certified",
+          "value": 1,
+          "description": "Certified"
+        },
+        {
+          "symbol": "Bronze",
+          "value": 2,
+          "description": "Bronze"
+        },
+        {
+          "symbol": "Silver",
+          "value": 3,
+          "description": "Silver"
+        },
+        {
+          "symbol": "Gold",
+          "value": 4,
+          "description": "Gold level"
+        },
+        {
+          "symbol": "Platinum",
+          "value": 5,
+          "description": "Platinum"
+        }
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-12",
+        "contract-source-13",
+        "contract-source-6",
+        "contract-source-8"
+      ],
+      "x-runtime-values": [
+        {
+          "value": -1,
+          "description": "Upstream RPC Undefined (undefined tier). The Handler may pass through this value when returned upstream; it is not declared in the HTTP enum.",
+          "source": "contract-source-6"
+        }
+      ]
+    },
+    "partner__open_data_PartnerTierType": {
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "description": "The business role to which the tier belongs; applies to data.tier_data[].type. 0 is a valid overall tier type and must not be ignored as empty; the protocol does not define 3.",
+      "x-source": "contract-source-12",
+      "x-protocol-enum": [
+        {
+          "symbol": "PartnerTierType_United",
+          "value": 0,
+          "description": "Overall agency tier; used for the frontend's overall role and US agency entities"
+        },
+        {
+          "symbol": "PartnerTierType_CAP",
+          "value": 1,
+          "description": "Creator agency partner (CAP) tier; corresponds to MCN_ROLE"
+        },
+        {
+          "symbol": "PartnerTierType_TSP",
+          "value": 2,
+          "description": "TikTok Shop service partner (TSP) tier; corresponds to TSP_ROLE"
+        },
+        {
+          "symbol": "PartnerTierType_TAP",
+          "value": 4,
+          "description": "Affiliate partner (TAP) tier; corresponds to AFFILIATE_PARTNER_ROLE"
+        }
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-12",
+        "contract-source-16",
+        "contract-source-14",
+        "contract-source-8"
+      ]
+    },
+    "partner__open_data_PartnerTierData": {
+      "type": "object",
+      "required": [
+        "tier",
+        "market"
+      ],
+      "properties": {
+        "tier": {
+          "$ref": "#/$defs/partner__open_data_PartnerTier",
+          "description": "The current Partner's tier.",
+          "x-proto-type": "enum",
+          "x-description-status": "verified"
+        },
+        "market": {
+          "type": "string",
+          "description": "The market code associated with the tier.",
+          "x-proto-type": "string",
+          "x-description-status": "verified"
+        },
+        "tier_name": {
+          "type": "string",
+          "description": "The Starling internationalization key for the tier name, not an already translated name.",
+          "x-proto-type": "string",
+          "x-description-status": "verified"
+        },
+        "type": {
+          "$ref": "#/$defs/partner__open_data_PartnerTierType",
+          "description": "The business role to which the tier belongs; 0 means the overall tier.",
+          "x-proto-type": "enum",
+          "x-description-status": "verified"
+        },
+        "description": {
+          "type": "string",
+          "description": "The Starling internationalization key for the tier description.",
+          "x-proto-type": "string",
+          "x-description-status": "verified"
+        },
+        "redirection_name": {
+          "type": "string",
+          "description": "The Starling internationalization key for the tier-details entry text.",
+          "x-proto-type": "string",
+          "x-description-status": "verified"
+        },
+        "redirection_url": {
+          "type": "string",
+          "description": "The URL for the tier-details entry.",
+          "x-proto-type": "string",
+          "x-description-status": "verified"
+        }
+      },
+      "x-source": "contract-source-12"
+    },
+    "partner__open_serv_AccountType": {
+      "description": "The currently logged-in account's type; applies to data.account_type. TEMA_MEMBER is the spelling retained by the protocol; it actually means a team member sub-account.",
+      "enum": [
+        1,
+        2
+      ],
+      "type": "integer",
+      "x-source": "contract-source-26",
+      "x-protocol-enum": [
+        {
+          "symbol": "MASTER",
+          "value": 1,
+          "description": "Main account"
+        },
+        {
+          "symbol": "TEMA_MEMBER",
+          "value": 2,
+          "description": "Team member sub-account"
+        }
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-8",
+        "contract-source-15"
+      ]
+    },
+    "partner__open_serv_AgencyUboStatus": {
+      "properties": {
+        "deadline_time": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "int64",
+          "description": "Source comment: Deadline returned by PIPO compliance, in Unix seconds",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "onboard_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "reason_detail": {
+          "items": {
+            "$ref": "#/$defs/partner__open_serv_UboAuditReasonDetail"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "message",
+          "description": "Source comment: Reason for returning the submission",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "ubo_collection_url": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Link for supplementary materials; present only for RETURNED",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "ubo_status": {
+          "$ref": "#/$defs/partner__open_serv_UboAuditStatus",
+          "x-binding": {},
+          "x-description-status": "verified",
+          "x-proto-type": "enum",
+          "description": "Review status of the agency's ultimate beneficial owner (UBO); applies to data.agency_ubo_status.ubo_status. A UBO supplementary-materials link is returned only for RETURNED=2.",
+          "x-description-sources": [
+            "contract-source-7",
+            "contract-source-8"
+          ]
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-26"
+    },
+    "partner__open_serv_BusinessIdentity": {
+      "properties": {
+        "biz_role": {
+          "$ref": "#/$defs/partner__open_serv_BusinessRole",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "enum",
+          "description": "Source comment: Business ownership",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "category_description": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Category description",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "category_description_starling_key": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Starling key for the category description",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "category_icon": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Category icon URL",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "category_icon_starling_key": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Starling key for the category icon URL",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "category_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Category ID",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "category_name": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Category name",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "category_name_starling_key": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Starling key for the category name",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "category_parent_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Parent category ID",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "category_parent_name": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Parent category name",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "category_parent_name_starling_key": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Starling key for the parent category name",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "category_type": {
+          "$ref": "#/$defs/partner__open_serv_CategoryType",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "enum",
+          "description": "Source comment: Category type",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "country": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Two-letter registration country code",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "entity_role": {
+          "$ref": "#/$defs/partner__open_serv_EntityRole",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "enum",
+          "description": "Source comment: Entity role to which the qualification belongs",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "identity_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "market": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Two-letter market country code",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "type": {
+          "$ref": "#/$defs/partner__open_serv_BusinessIdentityType",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "enum",
+          "description": "Source comment: Identity type",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-26"
+    },
+    "partner__open_serv_BusinessIdentityStatus": {
+      "description": "The status of an individual business qualification: data.identity_info_list[].status is the qualification status, whereas edit_status is the review status of a material amendment. Removal of a qualification differs from the agency login ban in data.login_ban_status.",
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "type": "integer",
+      "x-source": "contract-source-26",
+      "x-protocol-enum": [
+        {
+          "symbol": "UNDEFINED",
+          "value": 0,
+          "description": "Undefined status"
+        },
+        {
+          "symbol": "APPROVED",
+          "value": 1,
+          "description": "Approved"
+        },
+        {
+          "symbol": "APPROVING",
+          "value": 2,
+          "description": "Under review"
+        },
+        {
+          "symbol": "REJECTED",
+          "value": 3,
+          "description": "Review rejected / not approved"
+        },
+        {
+          "symbol": "BANNED",
+          "value": 4,
+          "description": "This qualification has been removed"
+        },
+        {
+          "symbol": "DRAFT_CERT",
+          "value": 5,
+          "description": "Qualification draft"
+        }
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-7",
+        "contract-source-8"
+      ]
+    },
+    "partner__open_serv_BusinessIdentityType": {
+      "description": "Public/private type of the business qualification; applies to data.identity_info_list[].business_identity.type. This is distinct from App type. The operations ServiceableType uses the opposite numeric mapping; interpret the HTTP values after server-side conversion.",
+      "enum": [
+        1,
+        2
+      ],
+      "type": "integer",
+      "x-source": "contract-source-26",
+      "x-protocol-enum": [
+        {
+          "symbol": "PUBLIC",
+          "value": 1,
+          "description": "Public qualification / public serviceable scope"
+        },
+        {
+          "symbol": "CUSTOM",
+          "value": 2,
+          "description": "Private qualification / private serviceable scope"
+        }
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-7",
+        "contract-source-9",
+        "contract-source-11"
+      ]
+    },
+    "partner__open_serv_BusinessRole": {
+      "description": "Business role; applies to data.identity_info_list[].business_identity.biz_role and data.market_role_list[].role_list[]. ISV_ROLE is the application developer role; also consider category_type to distinguish the third-party developer and Seller Developer paths.",
+      "enum": [
+        1,
+        2,
+        6,
+        7,
+        8
+      ],
+      "type": "integer",
+      "x-source": "contract-source-26",
+      "x-protocol-enum": [
+        {
+          "symbol": "TSP_ROLE",
+          "value": 1,
+          "description": "TikTok Shop service partner TSP"
+        },
+        {
+          "symbol": "MCN_ROLE",
+          "value": 2,
+          "description": "Creator agency partner CAP / MCN"
+        },
+        {
+          "symbol": "TALENT_SCOUT_ROLE",
+          "value": 6,
+          "description": "Talent scout"
+        },
+        {
+          "symbol": "AFFILIATE_PARTNER_ROLE",
+          "value": 7,
+          "description": "Affiliate partner TAP, also known as a team leader"
+        },
+        {
+          "symbol": "ISV_ROLE",
+          "value": 8,
+          "description": "Application developer role, including ISVs and Seller Developers"
+        }
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-7",
+        "contract-source-14",
+        "contract-source-15"
+      ]
+    },
+    "partner__open_serv_CategoryType": {
+      "description": "Qualification category type; applies to data.identity_info_list[].business_identity.category_type. These are HTTP values: Rpc2HttpCategoryType converts RPC MCN=2 and SELF_DEVELOPED=1 to HTTP 1 and 2, respectively; other RPC types map to 50.",
+      "enum": [
+        1,
+        2,
+        50
+      ],
+      "type": "integer",
+      "x-source": "contract-source-26",
+      "x-protocol-enum": [
+        {
+          "symbol": "MCN",
+          "value": 1,
+          "description": "MCN / creator agency category"
+        },
+        {
+          "symbol": "SELF_DEVELOPED",
+          "value": 2,
+          "description": "Seller Developer category"
+        },
+        {
+          "symbol": "OTHERS",
+          "value": 50,
+          "description": "Other categories, including RPC category types not mapped individually during server-side conversion"
+        }
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-7",
+        "contract-source-9",
+        "contract-source-15"
+      ]
+    },
+    "partner__open_serv_EntityRole": {
+      "description": "The entity role to which the qualification belongs; applies to data.identity_info_list[].business_identity.entity_role. Agency entities and application developer entities are separate.",
+      "enum": [
+        1,
+        2
+      ],
+      "type": "integer",
+      "x-source": "contract-source-26",
+      "x-protocol-enum": [
+        {
+          "symbol": "ENTITY_AGENCY",
+          "value": 1,
+          "description": "Agency entity"
+        },
+        {
+          "symbol": "ENTITY_ISV",
+          "value": 2,
+          "description": "Application developer entity"
+        }
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-7",
+        "contract-source-8",
+        "contract-source-15"
+      ]
+    },
+    "partner__open_serv_GetPartnerIdentityData": {
+      "properties": {
+        "account_type": {
+          "$ref": "#/$defs/partner__open_serv_AccountType",
+          "x-binding": {},
+          "x-description-status": "verified",
+          "x-proto-type": "enum",
+          "description": "The currently logged-in account's type; applies to data.account_type. TEMA_MEMBER is the spelling retained by the protocol; it actually means a team member sub-account.",
+          "x-description-sources": [
+            "contract-source-8",
+            "contract-source-15"
+          ]
+        },
+        "agency_ubo_status": {
+          "$ref": "#/$defs/partner__open_serv_AgencyUboStatus",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "message",
+          "description": "Source comment: UBO review result; RETURNED includes a supplementary-materials link that the frontend uses to prompt for missing information.",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "identity_info_list": {
+          "items": {
+            "$ref": "#/$defs/partner__open_serv_IdentityInfo"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "is_agency_assistant_white_listed": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "bool"
+        },
+        "is_agency_gka": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "bool",
+          "description": "Source comment: Whether this is an Agency GKA agency (determined by allowlist registration; data source: PartnerAccountInfo.is_agency_gka)",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "is_enroll_company_profile": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "bool"
+        },
+        "is_existing_self_developed": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "bool",
+          "description": "Source comment: Whether this is an existing Seller Developer",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "is_offline_campaign_white_listed": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "bool",
+          "description": "Source comment: Indicate if the seller is in offline campaign whitelist",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "is_online_campaign_white_listed": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "bool",
+          "description": "Source comment: Indicate if the seller is in online campaign whitelist",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "is_previous_private_white_listed": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "bool",
+          "description": "Source comment: Whether this account was previously on the Seller Developer allowlist",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "is_private_white_listed": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "bool",
+          "description": "Source comment: Whether this account is on the Seller Developer allowlist",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "is_seller_account": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "bool",
+          "description": "Source comment: Reuse the Seller Center login session to log in to Partner Center directly",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "login_ban_status": {
+          "$ref": "#/$defs/partner__open_serv_LoginBanStatus",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "enum",
+          "description": "Source comment: Agency login-ban status, taken from the main account. When banned, the frontend should display the ban page instead of the workspace.",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "market_role_list": {
+          "items": {
+            "$ref": "#/$defs/partner__open_serv_MarketRole"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "message",
+          "description": "Source comment: identities of the main account per market; absent when the login is banned or the sub-account is not activated",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "master_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "multi_shop_login_enabled_region": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: List of markets (uppercase 2-letter country codes). A market in this list means the agency can see the multi-account switching entry.",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "partner_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "partner_name": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "registered_region": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "self_developed_seller_id": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "int64",
+          "description": "Source comment: global_seller_id of the merchant certified as a Seller Developer",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "settled_area": {
+          "$ref": "#/$defs/partner__open_serv_SettledArea",
+          "x-binding": {},
+          "x-description-status": "verified",
+          "x-proto-type": "enum",
+          "description": "Account onboarding area; applies to data.settled_area. It comes from the server-side account context and must not be confused with registered_region, the business market or OAuth site_region.",
+          "x-description-sources": [
+            "contract-source-7",
+            "contract-source-10",
+            "contract-source-15"
+          ]
+        },
+        "team_member_status": {
+          "$ref": "#/$defs/partner__open_serv_TeamAccountStatus",
+          "x-binding": {},
+          "x-description-status": "verified",
+          "x-proto-type": "enum",
+          "description": "Team member sub-account status; applies to data.team_member_status. This has business meaning only for sub-accounts. For main accounts, the Handler explicitly returns 0, which is not declared in the HTTP enum; it means not applicable, not activated. Qualification information is not returned for inactive sub-accounts.",
+          "x-description-sources": [
+            "contract-source-8",
+            "contract-source-15",
+            "contract-source-18"
+          ]
+        },
+        "tier_data": {
+          "items": {
+            "$ref": "#/$defs/partner__open_data_PartnerTierData"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "toko_bind_status": {
+          "$ref": "#/$defs/partner__open_serv_TokoBindStatus",
+          "x-binding": {},
+          "x-description-status": "verified",
+          "x-proto-type": "enum",
+          "description": "Shop | Tokopedia developer account binding status; applies to data.toko_bind_status. The server directly returns 3 for sub-accounts; they are not required to perform the main-account binding step.",
+          "x-description-sources": [
+            "contract-source-7",
+            "contract-source-8",
+            "contract-source-19"
+          ]
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-26"
+    },
+    "partner__open_serv_GetPartnerIdentityRequest": {
+      "properties": {
+        "include_full_sign": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "bool"
+        },
+        "version": {
+          "type": "string",
+          "x-binding": {
+            "api.path": "version"
+          },
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-26"
+    },
+    "partner__open_serv_GetPartnerIdentityResponse": {
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "int32"
+        },
+        "data": {
+          "$ref": "#/$defs/partner__open_serv_GetPartnerIdentityData",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "message": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "type": "object",
+      "x-source": "contract-source-26"
+    },
+    "partner__open_serv_IdentityInfo": {
+      "properties": {
+        "business_identity": {
+          "$ref": "#/$defs/partner__open_serv_BusinessIdentity",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "cb_biz_status": {
+          "$ref": "#/$defs/partner__open_serv_SellerBizStatus",
+          "x-binding": {},
+          "x-description-status": "verified",
+          "x-proto-type": "enum",
+          "description": "Business status of the sellers serviceable under this qualification: data.identity_info_list[].local_biz_status applies to local sellers, and cb_biz_status applies to cross-border sellers. The currently verified partner_info Handler does not populate either field; do not infer that the business is closed from missing values.",
+          "x-description-sources": [
+            "contract-source-7",
+            "contract-source-11",
+            "contract-source-8",
+            "contract-source-17"
+          ]
+        },
+        "create_time": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "int64"
+        },
+        "edit_status": {
+          "$ref": "#/$defs/partner__open_serv_BusinessIdentityStatus",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "enum",
+          "description": "Source comment: Amendment record status",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "identity_group_list": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Category list for full-service contracting",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "identity_group_name": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Group name for full-service contracting",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "local_biz_status": {
+          "$ref": "#/$defs/partner__open_serv_SellerBizStatus",
+          "x-binding": {},
+          "x-description-status": "verified",
+          "x-proto-type": "enum",
+          "description": "Business status of the sellers serviceable under this qualification: data.identity_info_list[].local_biz_status applies to local sellers, and cb_biz_status applies to cross-border sellers. The currently verified partner_info Handler does not populate either field; do not infer that the business is closed from missing values.",
+          "x-description-sources": [
+            "contract-source-7",
+            "contract-source-11",
+            "contract-source-8",
+            "contract-source-17"
+          ]
+        },
+        "lower_threshold": {
+          "type": "boolean",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "bool"
+        },
+        "rejected_reason": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/partner__open_serv_BusinessIdentityStatus",
+          "x-binding": {},
+          "x-description-status": "verified",
+          "x-proto-type": "enum",
+          "description": "The status of an individual business qualification: data.identity_info_list[].status is the qualification status, whereas edit_status is the review status of a material amendment. Removal of a qualification differs from the agency login ban in data.login_ban_status.",
+          "x-description-sources": [
+            "contract-source-7",
+            "contract-source-8"
+          ]
+        },
+        "update_time": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "int64",
+          "description": "Source comment: Timestamp in milliseconds",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-26"
+    },
+    "partner__open_serv_LoginBanStatus": {
+      "description": "Whether operations has banned the agency account from logging in; applies to data.login_ban_status. The status belongs to the main account and is the same for the agency's main account and sub-accounts. It differs from BusinessIdentityStatus.BANNED for an individual qualification.",
+      "enum": [
+        0,
+        1
+      ],
+      "type": "integer",
+      "x-source": "contract-source-26",
+      "x-protocol-enum": [
+        {
+          "symbol": "LOGIN_BAN_STATUS_NORMAL",
+          "value": 0,
+          "description": "Login is normal, unblocked"
+        },
+        {
+          "symbol": "LOGIN_BAN_STATUS_BANNED",
+          "value": 1,
+          "description": "Agency account banned from logging in"
+        }
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-7",
+        "contract-source-8"
+      ]
+    },
+    "partner__open_serv_MarketRole": {
+      "properties": {
+        "market": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: two-letter upper case market code, GB for the UK; same as the market in identity_info_list",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "role_list": {
+          "items": {
+            "$ref": "#/$defs/partner__open_serv_BusinessRole"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "enum",
+          "description": "Source comment: identities held, deduplicated and in ascending order",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-26"
+    },
+    "partner__open_serv_SellerBizStatus": {
+      "description": "Business status of the sellers serviceable under this qualification: data.identity_info_list[].local_biz_status applies to local sellers, and cb_biz_status applies to cross-border sellers. The currently verified partner_info Handler does not populate either field; do not infer that the business is closed from missing values.",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "type": "integer",
+      "x-source": "contract-source-26",
+      "x-protocol-enum": [
+        {
+          "symbol": "OPEN",
+          "value": 1,
+          "description": "The corresponding business is enabled / open"
+        },
+        {
+          "symbol": "CLOSE",
+          "value": 2,
+          "description": "The corresponding business is closed"
+        },
+        {
+          "symbol": "DISABLE",
+          "value": 3,
+          "description": "The corresponding business is disabled"
+        }
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-7",
+        "contract-source-11",
+        "contract-source-8",
+        "contract-source-17"
+      ]
+    },
+    "partner__open_serv_SettledArea": {
+      "description": "Account onboarding area; applies to data.settled_area. It comes from the server-side account context and must not be confused with registered_region, the business market or OAuth site_region.",
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "type": "integer",
+      "x-source": "contract-source-26",
+      "x-protocol-enum": [
+        {
+          "symbol": "UNSETTLED",
+          "value": 0,
+          "description": "Not yet onboarded / onboarding area not set"
+        },
+        {
+          "symbol": "ROW",
+          "value": 1,
+          "description": "Global / ROW onboarding area"
+        },
+        {
+          "symbol": "TTP",
+          "value": 2,
+          "description": "US TTP onboarding area; the frontend treats this as a US-onboarded account"
+        }
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-7",
+        "contract-source-10",
+        "contract-source-15"
+      ]
+    },
+    "partner__open_serv_TeamAccountStatus": {
+      "description": "Team member sub-account status; applies to data.team_member_status. This has business meaning only for sub-accounts. For main accounts, the Handler explicitly returns 0, which is not declared in the HTTP enum; it means not applicable, not activated. Qualification information is not returned for inactive sub-accounts.",
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "type": "integer",
+      "x-source": "contract-source-26",
+      "x-protocol-enum": [
+        {
+          "symbol": "TEAM_ACCOUNT_ACTIVE",
+          "value": 1,
+          "description": "Sub-account activated"
+        },
+        {
+          "symbol": "TEAM_ACCOUNT_DEACTIVE",
+          "value": 2,
+          "description": "Sub-account is deactivated"
+        },
+        {
+          "symbol": "TEAM_ACCOUNT_PENDING",
+          "value": 3,
+          "description": "Sub-account pending activation / invitation confirmation"
+        },
+        {
+          "symbol": "TEAM_ACCOUNT_DELETE",
+          "value": 4,
+          "description": "Sub-account deleted"
+        }
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-8",
+        "contract-source-15",
+        "contract-source-18"
+      ],
+      "x-runtime-values": [
+        {
+          "value": 0,
+          "description": "The not-applicable sub-account status value returned by this API's main-account branch; not declared in the HTTP enum.",
+          "source": "contract-source-8"
+        }
+      ]
+    },
+    "partner__open_serv_TokoBindStatus": {
+      "description": "Shop | Tokopedia developer account binding status; applies to data.toko_bind_status. The server directly returns 3 for sub-accounts; they are not required to perform the main-account binding step.",
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "type": "integer",
+      "x-source": "contract-source-26",
+      "x-protocol-enum": [
+        {
+          "symbol": "BIND_STATUS_UNKNOW",
+          "value": 0,
+          "description": "Unknown binding status"
+        },
+        {
+          "symbol": "NEED_BIND",
+          "value": 1,
+          "description": "Binding required; the frontend displays binding guidance"
+        },
+        {
+          "symbol": "BINDED",
+          "value": 2,
+          "description": "Bound; used to determine menu functionality"
+        },
+        {
+          "symbol": "NONEED_BIND",
+          "value": 3,
+          "description": "No binding required; this API returns this value to the sub-account"
+        }
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-7",
+        "contract-source-8",
+        "contract-source-19"
+      ]
+    },
+    "partner__open_serv_UboAuditReasonDetail": {
+      "properties": {
+        "document_valid_begin_time": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "int64",
+          "description": "Source comment: Unix seconds",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "document_valid_end_time": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "int64",
+          "description": "Source comment: Unix seconds",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "field_desc": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Review field description",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "field_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Unique identifier of the review field, such as personId",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "field_type": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Review field type",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "reason_code": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Review error code",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        },
+        "reason_desc": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: Review reason description",
+          "x-description-sources": [
+            "contract-source-26",
+            "contract-source-30"
+          ]
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-26"
+    },
+    "partner__open_serv_UboAuditStatus": {
+      "description": "Review status of the agency's ultimate beneficial owner (UBO); applies to data.agency_ubo_status.ubo_status. A UBO supplementary-materials link is returned only for RETURNED=2.",
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "type": "integer",
+      "x-source": "contract-source-26",
+      "x-protocol-enum": [
+        {
+          "symbol": "UBO_AUDIT_STATUS_UNKNOWN",
+          "value": 0,
+          "description": "Unknown review status"
+        },
+        {
+          "symbol": "UBO_AUDIT_STATUS_PENDING",
+          "value": 1,
+          "description": "UBO under review"
+        },
+        {
+          "symbol": "UBO_AUDIT_STATUS_RETURNED",
+          "value": 2,
+          "description": "Review returned; supplementary UBO information is required. This status provides a supplementary-materials link."
+        },
+        {
+          "symbol": "UBO_AUDIT_STATUS_ACTIVE",
+          "value": 3,
+          "description": "UBO review approved"
+        },
+        {
+          "symbol": "UBO_AUDIT_STATUS_REJECTED",
+          "value": 4,
+          "description": "Rejected due to a sanctions match"
+        }
+      ],
+      "x-business-mapping-status": "verified",
+      "x-business-mapping-sources": [
+        "contract-source-7",
+        "contract-source-8"
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__PartnerCheckStatusRequest": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "x-binding": {
+            "path": true
+          }
+        }
+      },
+      "required": []
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__PartnerCheckStatusResponse": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__PartnerCheckStatusData"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__PartnerCheckStatusData": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "entity_status": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityStatus"
+          }
+        },
+        "cert_status": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__CertStatus"
+        }
+      },
+      "required": []
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityStatus": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentityStatus"
+        },
+        "entity_role": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityRole"
+        },
+        "reject_reason": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentityStatus": {
+      "x-source": "contract-source-32",
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "name": "UNDEFINED",
+          "value": 0
+        },
+        {
+          "name": "APPROVED",
+          "value": 1
+        },
+        {
+          "name": "APPROVING",
+          "value": 2
+        },
+        {
+          "name": "REJECTED",
+          "value": 3
+        },
+        {
+          "name": "BANNED",
+          "value": 4
+        },
+        {
+          "name": "DRAFT_CERT",
+          "value": 5
+        }
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityRole": {
+      "x-source": "contract-source-32",
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "name": "ENTITY_AGENCY",
+          "value": 1
+        },
+        {
+          "name": "ENTITY_ISV",
+          "value": 2
+        }
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__CertStatus": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "identity_info_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__IdentityInfo"
+          }
+        }
+      },
+      "required": []
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__IdentityInfo": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "business_identity": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentity"
+        },
+        "status": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentityStatus"
+        },
+        "rejected_reason": {
+          "type": "string"
+        },
+        "update_time": {
+          "type": "number"
+        },
+        "create_time": {
+          "type": "number"
+        },
+        "local_biz_status": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SellerBizStatus"
+        },
+        "cb_biz_status": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SellerBizStatus"
+        },
+        "edit_status": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentityStatus"
+        },
+        "lower_threshold": {
+          "type": "boolean"
+        },
+        "identity_group_name": {
+          "type": "string"
+        },
+        "identity_group_list": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": []
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentity": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "identity_id": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentityType"
+        },
+        "country": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "category_id": {
+          "type": "string"
+        },
+        "category_name": {
+          "type": "string"
+        },
+        "category_type": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__CategoryType"
+        },
+        "biz_role": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessRole"
+        },
+        "category_parent_name": {
+          "type": "string"
+        },
+        "category_parent_id": {
+          "type": "string"
+        },
+        "category_name_starling_key": {
+          "type": "string"
+        },
+        "entity_role": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityRole"
+        },
+        "category_parent_name_starling_key": {
+          "type": "string"
+        },
+        "category_description": {
+          "type": "string"
+        },
+        "category_description_starling_key": {
+          "type": "string"
+        },
+        "category_icon": {
+          "type": "string"
+        },
+        "category_icon_starling_key": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentityType": {
+      "x-source": "contract-source-32",
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "name": "PUBLIC",
+          "value": 1
+        },
+        {
+          "name": "CUSTOM",
+          "value": 2
+        }
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__CategoryType": {
+      "x-source": "contract-source-32",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        50
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "name": "MCN",
+          "value": 1
+        },
+        {
+          "name": "SELF_DEVELOPED",
+          "value": 2
+        },
+        {
+          "name": "OTHERS",
+          "value": 50
+        }
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessRole": {
+      "x-source": "contract-source-32",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        6,
+        7,
+        8
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "name": "TSP_ROLE",
+          "value": 1
+        },
+        {
+          "name": "MCN_ROLE",
+          "value": 2
+        },
+        {
+          "name": "TALENT_SCOUT_ROLE",
+          "value": 6
+        },
+        {
+          "name": "AFFILIATE_PARTNER_ROLE",
+          "value": 7
+        },
+        {
+          "name": "ISV_ROLE",
+          "value": 8
+        }
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SellerBizStatus": {
+      "x-source": "contract-source-32",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "name": "OPEN",
+          "value": 1
+        },
+        {
+          "name": "CLOSE",
+          "value": 2
+        },
+        {
+          "name": "DISABLE",
+          "value": 3
+        }
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EditPartnerEntityFormRequest": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "entity_identity": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityIdentity"
+        },
+        "form_info": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FormValue"
+          }
+        },
+        "schema": {
+          "type": "string"
+        },
+        "precheck_continue_token": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string",
+          "x-binding": {
+            "path": true
+          }
+        }
+      },
+      "required": [
+        "entity_identity"
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityIdentity": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "country": {
+          "type": "string"
+        },
+        "entity_role": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityRole"
+        }
+      },
+      "required": []
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FormValue": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string"
+        },
+        "value": {
+          "type": "string"
+        },
+        "not_editable": {
+          "type": "boolean"
+        },
+        "extra": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_operation_data_form_page_d_ts__FormValueType"
+        },
+        "biz_type": {
+          "type": "number"
+        },
+        "country": {
+          "type": "string"
+        },
+        "edited_status": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FormEditedStatus"
+        }
+      },
+      "required": [
+        "key",
+        "value"
+      ]
+    },
+    "app_management__apps_partner_center_src_api_operation_data_form_page_d_ts__FormValueType": {
+      "x-source": "contract-source-35",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "name": "SELECT",
+          "value": 1
+        },
+        {
+          "name": "INPUT",
+          "value": 2
+        },
+        {
+          "name": "INPUT_GROUP",
+          "value": 3
+        },
+        {
+          "name": "INPUT_SEARCH",
+          "value": 4
+        },
+        {
+          "name": "TEXT_AREA",
+          "value": 5
+        },
+        {
+          "name": "INPUT_NUMBER",
+          "value": 6
+        },
+        {
+          "name": "DATE_PICKER",
+          "value": 7
+        },
+        {
+          "name": "DATE_PICKER_I18N",
+          "value": 8
+        },
+        {
+          "name": "DATE_MONTH_PICKER",
+          "value": 9
+        },
+        {
+          "name": "DATE_YEAR_PICKER",
+          "value": 10
+        },
+        {
+          "name": "DATE_WEEK_PICKER",
+          "value": 11
+        },
+        {
+          "name": "DATE_RANGE_PICKER",
+          "value": 12
+        },
+        {
+          "name": "DATE_RANGE_PICKER_I18N",
+          "value": 13
+        },
+        {
+          "name": "TIME_PICKER",
+          "value": 14
+        },
+        {
+          "name": "TIME_RANGE_PICKER",
+          "value": 15
+        },
+        {
+          "name": "AUTO_COMPLETE",
+          "value": 16
+        },
+        {
+          "name": "CHECKBOX",
+          "value": 17
+        },
+        {
+          "name": "RADIO",
+          "value": 18
+        },
+        {
+          "name": "RATE",
+          "value": 19
+        },
+        {
+          "name": "SWITCH",
+          "value": 20
+        },
+        {
+          "name": "TREE_SELECT",
+          "value": 21
+        },
+        {
+          "name": "CASCADER",
+          "value": 22
+        },
+        {
+          "name": "SLIDER",
+          "value": 23
+        },
+        {
+          "name": "FORM_UPLOAD",
+          "value": 24
+        },
+        {
+          "name": "BUTTON",
+          "value": 25
+        },
+        {
+          "name": "SPACE",
+          "value": 26
+        },
+        {
+          "name": "INPUT_TAG",
+          "value": 27
+        },
+        {
+          "name": "SECTION",
+          "value": 28
+        },
+        {
+          "name": "IMAGE_UPLOAD",
+          "value": 29
+        },
+        {
+          "name": "FILE_UPLOAD",
+          "value": 30
+        },
+        {
+          "name": "GROUP",
+          "value": 31
+        }
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FormEditedStatus": {
+      "x-source": "contract-source-32",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "name": "EDITED_SELF",
+          "value": 1
+        },
+        {
+          "name": "EDITED_ELSEWHERE",
+          "value": 2
+        },
+        {
+          "name": "EDITED_EDITABLE",
+          "value": 3
+        },
+        {
+          "name": "EDITED_NOT_EDITABLE",
+          "value": 4
+        }
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EditPartnerEntityFormResponse": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EditIdentityFormData"
+        },
+        "precheck_result": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AIPrecheckResult"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EditIdentityFormData": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "instance_id": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AIPrecheckResult": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "decision": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AIPrecheckDecision"
+        },
+        "risk_level": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AIPrecheckRiskLevel"
+        },
+        "allow_submit": {
+          "type": "boolean"
+        },
+        "display_mode": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AIPrecheckDisplayMode"
+        },
+        "issues": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AIPrecheckIssue"
+          }
+        },
+        "trace_id": {
+          "type": "string"
+        },
+        "continuation_token": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AIPrecheckDecision": {
+      "x-source": "contract-source-32",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "name": "AI_PRECHECK_DECISION_BLOCK",
+          "value": 1
+        },
+        {
+          "name": "AI_PRECHECK_DECISION_WARN",
+          "value": 2
+        },
+        {
+          "name": "AI_PRECHECK_DECISION_PASS",
+          "value": 3
+        },
+        {
+          "name": "AI_PRECHECK_DECISION_SKIP",
+          "value": 4
+        },
+        {
+          "name": "AI_PRECHECK_DECISION_DEGRADE_ALLOW",
+          "value": 5
+        }
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AIPrecheckRiskLevel": {
+      "x-source": "contract-source-32",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "name": "AI_PRECHECK_RISK_LEVEL_HIGH",
+          "value": 1
+        },
+        {
+          "name": "AI_PRECHECK_RISK_LEVEL_MEDIUM",
+          "value": 2
+        },
+        {
+          "name": "AI_PRECHECK_RISK_LEVEL_LOW",
+          "value": 3
+        },
+        {
+          "name": "AI_PRECHECK_RISK_LEVEL_NONE",
+          "value": 4
+        },
+        {
+          "name": "AI_PRECHECK_RISK_LEVEL_UNKNOWN",
+          "value": 5
+        }
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AIPrecheckDisplayMode": {
+      "x-source": "contract-source-32",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "name": "AI_PRECHECK_DISPLAY_MODE_BLOCKING_ERROR",
+          "value": 1
+        },
+        {
+          "name": "AI_PRECHECK_DISPLAY_MODE_WARNING",
+          "value": 2
+        },
+        {
+          "name": "AI_PRECHECK_DISPLAY_MODE_NONE",
+          "value": 3
+        }
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AIPrecheckIssue": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "field_key": {
+          "type": "string"
+        },
+        "field_label": {
+          "type": "string"
+        },
+        "risk_level": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AIPrecheckRiskLevel"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "suggestion": {
+          "type": "string"
+        },
+        "submitted_value": {
+          "type": "string"
+        },
+        "recognized_value": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "field_key"
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetPartnerEntityFormRequest": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "entity_role": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityRole"
+          }
+        },
+        "version": {
+          "type": "string",
+          "x-binding": {
+            "path": true
+          }
+        }
+      },
+      "required": []
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetPartnerEntityFormResponse": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetPartnerEntityFormData"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetPartnerEntityFormData": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "partner_entity_form_data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__PartnerEntityFormData"
+          }
+        }
+      },
+      "required": []
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__PartnerEntityFormData": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "string"
+        },
+        "form_info": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FormValue"
+          }
+        },
+        "entity_identity": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityIdentity"
+        },
+        "entity_role": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityRole"
+        },
+        "reject_reason": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentityStatus"
+        }
+      },
+      "required": [
+        "schema"
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetEntityFormRequest": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "entity_identity": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityIdentity"
+        },
+        "version": {
+          "type": "string",
+          "x-binding": {
+            "path": true
+          }
+        }
+      },
+      "required": []
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetEntityFormResponse": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetEntityFormData"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetEntityFormData": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "schema": {
+          "type": "string"
+        },
+        "form_info_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FormValue"
+          }
+        }
+      },
+      "required": []
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubmitPartnerEntityFormRequest": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "entity_identity": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityIdentity"
+        },
+        "form_info": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FormValue"
+          }
+        },
+        "schema": {
+          "type": "string"
+        },
+        "is_skip": {
+          "type": "boolean"
+        },
+        "precheck_continue_token": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string",
+          "x-binding": {
+            "path": true
+          }
+        },
+        "cookie": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "entity_identity",
+        "schema"
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubmitPartnerEntityFormResponse": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubmitIdentityFormData"
+        },
+        "precheck_result": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AIPrecheckResult"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubmitIdentityFormData": {
+      "x-source": "contract-source-32",
+      "type": "object",
+      "properties": {
+        "approval_id": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/app_management__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentityStatus"
+        }
+      },
+      "required": []
+    }
+  },
+  "sources": [
+    {
+      "id": "contract-source-1",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-2",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-3",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-4",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-5",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-6",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-7",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-8",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-9",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-10",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-11",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-12",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-13",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-14",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-15",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-16",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-17",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-18",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-19",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-20",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-21",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-22",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-23",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-24",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-25",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-26",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-27",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-28",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-29",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-30",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-31",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-32",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-33",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-34",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-35",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-36",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    }
+  ]
+}

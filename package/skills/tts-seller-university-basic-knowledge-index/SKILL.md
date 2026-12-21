@@ -1,9 +1,9 @@
 ---
 name: tts-seller-university-basic-knowledge-index
-description: Use this skill when the user asks for TikTok Shop Seller University merchant basic knowledge, 商家大学 docs, seller education categories, campaign or promotion documentation links, shop design guidance links, GMV Max or ads education links, fulfillment or customer-service policy links, or when they need a categorized URL index rather than full document text. This skill returns categories and corresponding Seller University URLs for external developers or ISV support.
+description: Use this skill when the user asks for TikTok Shop Seller University merchant basic knowledge, Seller University docs, seller education categories, campaign or promotion documentation links, shop design guidance links, GMV Max or ads education links, fulfillment or customer-service policy links, or when they need a categorized URL index rather than full document text. This skill returns categories and corresponding Seller University URLs for external developers or ISV support.
 ---
 
-# 商家基础知识索引
+# Merchant Basic Knowledge Index
 
 Use this skill to map merchant-support topics to Seller University categories and public Seller University URLs. Keep the response lightweight; this is an index, not a document-body knowledge base.
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sandbox Products and Orders"
+  short_description: "Prepare and restore product, logistics, ordering, fulfillment, and after-sales workflows"
+  default_prompt: "Use $sandbox-order-lifecycle to reuse sandbox products and orders, resolve the requested lifecycle step from current facts, hand off to the exact authenticated page when needed, and read back the same objects."

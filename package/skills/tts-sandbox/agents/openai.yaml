@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sandbox Shop Creation"
+  short_description: "Guide market selection, shop creation, activation, onboarding and authorization"
+  default_prompt: "Use $tts-sandbox to select or restore the sandbox shop, apply source-backed regional creation rules, complete the required setup and authorization, then hand product and order work to $sandbox-order-lifecycle."

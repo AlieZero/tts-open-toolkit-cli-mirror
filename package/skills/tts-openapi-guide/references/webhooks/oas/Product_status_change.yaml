@@ -1,0 +1,80 @@
+openapi: 3.1.1
+info:
+  title: TikTok Shop Webhooks
+  description: OpenAPI specification for TikTok Shop webhook notifications.
+  version: 1.0.0
+components:
+  securitySchemes:
+    TikTokShopWebhookSignature:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Lowercase hex HMAC-SHA256 of `{app_key}{raw_webhook_payload}`, keyed by the app secret. Not a bearer token; no `Bearer` prefix.
+webhooks:
+  Product status change:
+    post:
+      summary: (5) Product status change
+      description: 'The **product status change** webhook triggers when a product audit status changes or is completed: * Product passes the first audit: PRODUCT_FIRST_PASS_REVIEW * Product status changes by platform: PRODUCT_STATUS_CHANGED * Product audit fails: PRODUCT_AUDIT_FAILURE'
+      operationId: receiveProductStatusChange5
+      security:
+        - TikTokShopWebhookSignature: []
+      parameters:
+        - name: Authorization
+          in: header
+          description: Lowercase hex HMAC-SHA256 signature of `{app_key}{raw_webhook_payload}` keyed by the app secret. Not a bearer token.
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - type: object
+                  required: []
+                  properties:
+                    type:
+                      type: integer
+                      description: ""
+                      example: 5
+                    tts_notification_id:
+                      type: string
+                      description: ""
+                      example: "7327112393057371910"
+                    shop_id:
+                      type: string
+                      description: ""
+                      example: "7494049642642441621"
+                    timestamp:
+                      type: integer
+                      description: ""
+                      example: 1644412885
+                    data:
+                      type: object
+                      description: ""
+                      properties:
+                        product_id:
+                          type: integer
+                          description: The identification of a TikTok Shop product
+                          example: 576486316948490000
+                        status:
+                          type: string
+                          description: 'Product audit status, with possible values: * PRODUCT_FIRST_PASS_REVIEW * PRODUCT_STATUS_CHANGED * PRODUCT_AUDIT_FAILURE'
+                          example: PRODUCT_FIRST_PASS_REVIEW
+                        suspended_reason:
+                          type: string
+                          description: The reason a product audit was rejected or frozen
+                          example: 1X2X3X4X5
+                        update_time:
+                          type: integer
+                          description: The time when the status changed, represented as a Unix timestamp (seconds).
+                          example: 1644412885
+      responses:
+        "200":
+          description: Notification accepted. Return HTTP 200 with an empty body within 3 seconds; TikTok Shop treats the notification as delivered.
+        "401":
+          description: Signature or authentication failed. Return an empty body. This is a valid semantic response but not a success acknowledgement; TikTok Shop treats it as a failed delivery and may retry per the retry schedule.
+        default:
+          description: Timeout, network failure, or any non-200 response. Delivery failed or was not acknowledged in time; TikTok Shop retries per the retry schedule.

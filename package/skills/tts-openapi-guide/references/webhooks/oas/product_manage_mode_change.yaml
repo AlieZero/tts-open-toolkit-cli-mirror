@@ -1,0 +1,86 @@
+openapi: 3.1.1
+info:
+  title: TikTok Shop Webhooks
+  description: OpenAPI specification for TikTok Shop webhook notifications.
+  version: 1.0.0
+components:
+  securitySchemes:
+    TikTokShopWebhookSignature:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Lowercase hex HMAC-SHA256 of `{app_key}{raw_webhook_payload}`, keyed by the app secret. Not a bearer token; no `Bearer` prefix.
+webhooks:
+  product manage mode change:
+    post:
+      summary: (52) Global listing method change
+      description: product manage_mode change
+      operationId: receiveGlobalListingMethodChange52
+      security:
+        - TikTokShopWebhookSignature: []
+      parameters:
+        - name: Authorization
+          in: header
+          description: Lowercase hex HMAC-SHA256 signature of `{app_key}{raw_webhook_payload}` keyed by the app secret. Not a bearer token.
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - type: object
+                  required:
+                    - type
+                    - tts_notification_id
+                    - timestamp
+                    - seller_open_id
+                    - data
+                  properties:
+                    type:
+                      type: integer
+                      description: The ID of this webhook topic, which is 52.
+                      example: 52
+                    tts_notification_id:
+                      type: string
+                      description: The ID of this webhook notification.
+                      example: "7327112393057371910"
+                    timestamp:
+                      type: integer
+                      description: The time when this webhook is triggered. Unix timestamp.
+                      example: 1644412885
+                    seller_open_id:
+                      type: string
+                      description: The open_id of the seller. For more information, refer to [Authorization overview](https://partner.tiktokshop.com/docv2/page/authorization-overview-202407).
+                      example: VIyStQAAAADCBQ40s4TzOSSOEIW-bM5O9cod3vK8OytW8m-bnBYlXw
+                    data:
+                      type: object
+                      description: ""
+                      required:
+                        - global_product_id
+                        - local_product_id
+                        - listing_method
+                      properties:
+                        global_product_id:
+                          type: string
+                          description: The global product ID associated with the local product.
+                          example: "1729715829872102020"
+                        local_product_id:
+                          type: array
+                          description: The local product ID.
+                          example:
+                            - "1731711955927208538"
+                        listing_method:
+                          type: string
+                          description: 'The listing method applicable to the local product. Possible values: * GLOBAL_PUBLISHING: Create a global product, then publish it to target local markets. * LOCAL_REPLICATION: Create local product, then replicate it to other target local markets.'
+                          example: GLOBAL_PUBLISHING
+      responses:
+        "200":
+          description: Notification accepted. Return HTTP 200 with an empty body within 3 seconds; TikTok Shop treats the notification as delivered.
+        "401":
+          description: Signature or authentication failed. Return an empty body. This is a valid semantic response but not a success acknowledgement; TikTok Shop treats it as a failed delivery and may retry per the retry schedule.
+        default:
+          description: Timeout, network failure, or any non-200 response. Delivery failed or was not acknowledged in time; TikTok Shop retries per the retry schedule.

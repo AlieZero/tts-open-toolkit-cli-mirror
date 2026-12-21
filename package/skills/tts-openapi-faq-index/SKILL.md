@@ -1,6 +1,6 @@
 ---
 name: tts-openapi-faq-index
-description: Use this skill when the user asks a TikTok Shop OpenAPI FAQ, common integration question, API troubleshooting question, authorization issue, token refresh issue, signature issue, order/product/logistics/reverse-order API question, webhook setup issue, sandbox testing issue, or needs a categorized FAQ routing index for external developers. This skill maps the question to a topic area and recommends the next documentation or diagnostic path without embedding internal document sources.
+description: Route TikTok Shop OpenAPI FAQs and integration or troubleshooting questions to topics, knowledge search, and source verification. Use for authorization, signatures, webhooks, orders, or sandbox questions.
 ---
 
 # TTS OpenAPI FAQ Index
@@ -11,9 +11,10 @@ Use this skill to route common TikTok Shop OpenAPI developer questions to the ri
 
 1. Read `references/faq-index.md`.
 2. Match the user's question to the closest FAQ category and question title.
-3. Return the category, matched FAQ title, and a concise next-step checklist.
-4. If the user needs exact endpoint fields, request/response schemas, rate limits, or policy-current behavior, verify with official Partner Center docs or the TTS OpenAPI MCP tools before giving final details.
-5. If the issue still cannot be resolved, direct the developer to TTSPC / TikTok Shop Partner Center `Contact Us` to submit a support ticket. Tell them to include App Key, API name, full request and response payloads, error codes, timestamps, shop or region context, and screenshots when available.
+3. Treat the category and matched FAQ title as routing hints; verify the evidence before recommending a remedy.
+4. For business rules, eligibility, workflows, state meaning, applicability or error causes, apply the `tts-knowledge-search` diagnosis and resolution flow. Search again for missing cause or remedy evidence as needed and read applicable sources. Deliver the supported cause, ordered solution and verification; a query result or matching FAQ title does not prove a cause. Distinguish retrieval failure, no matches and source-supported conclusions.
+5. For exact API paths, types, required fields, payloads or protocol enums, use `tts-openapi-guide` and `oas get`. Use `commands`/`help` for CLI syntax and live queries for current state. For mixed questions, retrieve missing business conditions before verifying the needed contract; start with OAS when the concrete API is known. Keep source links and recommend only evidence-supported next steps.
+6. If useful follow-up searches and supported checks cannot resolve the issue, identify the remaining evidence gap and direct the developer to TTSPC / TikTok Shop Partner Center `Contact Us` to submit a support ticket. Tell them to include App Key, API name, redacted request and response payloads, error codes, timestamps, shop or region context, and screenshots when available.
 
 ## Output Shape
 
@@ -21,7 +22,9 @@ Use this skill to route common TikTok Shop OpenAPI developer questions to the ri
 Question:
 Matched FAQ category:
 Closest FAQ title(s):
-Suggested next step:
+Root cause and evidence:
+Solution and verification:
+Remaining evidence gap:
 Docs/tooling to verify:
 Escalation:
 ```

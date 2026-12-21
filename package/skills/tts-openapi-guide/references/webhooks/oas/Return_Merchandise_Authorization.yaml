@@ -1,0 +1,97 @@
+openapi: 3.1.1
+info:
+  title: TikTok Shop Webhooks
+  description: OpenAPI specification for TikTok Shop webhook notifications.
+  version: 1.0.0
+components:
+  securitySchemes:
+    TikTokShopWebhookSignature:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Lowercase hex HMAC-SHA256 of `{app_key}{raw_webhook_payload}`, keyed by the app secret. Not a bearer token; no `Bearer` prefix.
+webhooks:
+  Return Merchandise Authorization:
+    post:
+      summary: (65) RMA Status Update
+      description: This webhook will be triggered whenever a new Return Merchandise Authorization is created or there is an update to an existing Return Merchandise Authorization.
+      operationId: receiveRMAStatusUpdate65
+      security:
+        - TikTokShopWebhookSignature: []
+      parameters:
+        - name: Authorization
+          in: header
+          description: Lowercase hex HMAC-SHA256 signature of `{app_key}{raw_webhook_payload}` keyed by the app secret. Not a bearer token.
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - type: object
+                  required:
+                    - shop_id
+                    - type
+                    - tts_notification_id
+                    - timestamp
+                    - data
+                  properties:
+                    shop_id:
+                      type: string
+                      description: TikTok Shop identifier associated with the event.
+                      example: "7494049642642441621"
+                    type:
+                      type: integer
+                      description: Numeric webhook event type.
+                      example: 65
+                    tts_notification_id:
+                      type: string
+                      description: Unique notification identifier for deduplication and tracing.
+                      example: "7327112393057371910"
+                    timestamp:
+                      type: integer
+                      description: The time when this webhook was triggered, represented by Unix timestamp.
+                      example: 1732526400
+                    data:
+                      type: object
+                      description: ""
+                      required:
+                        - aftersales_request_id
+                        - return_role
+                        - rma_id
+                        - rma_status
+                        - rma_create_time
+                        - rma_update_time
+                      properties:
+                        aftersales_request_id:
+                          type: string
+                          description: Parent aftersales request identifier.
+                          example: "576486316948490001"
+                        return_role:
+                          type: string
+                          description: 'Role that initiated the return flow. Possible enumerations: * `BUYER` * `SELLER`'
+                          example: BUYER
+                        rma_id:
+                          type: string
+                          description: Unique identifier of the RMA.
+                          example: "576486316948490002"
+                        rma_status:
+                          type: string
+                          description: 'Current RMA status. Possible enumerations: * `RMA_CREATED` = The RMA has been created * `PENDING_PACKAGE_REVIEW` = The return package has been delivered and is pending seller package review. The seller has **2 business days** **SLA** to respond with a refund review/decision. * `PACKAGE_REVIEW_COMPLETED` = The package review lifecycle is complete.'
+                        rma_create_time:
+                          type: integer
+                          description: ""
+                        rma_update_time:
+                          type: integer
+                          description: ""
+      responses:
+        "200":
+          description: Notification accepted. Return HTTP 200 with an empty body within 3 seconds; TikTok Shop treats the notification as delivered.
+        "401":
+          description: Signature or authentication failed. Return an empty body. This is a valid semantic response but not a success acknowledgement; TikTok Shop treats it as a failed delivery and may retry per the retry schedule.
+        default:
+          description: Timeout, network failure, or any non-200 response. Delivery failed or was not acknowledged in time; TikTok Shop retries per the retry schedule.

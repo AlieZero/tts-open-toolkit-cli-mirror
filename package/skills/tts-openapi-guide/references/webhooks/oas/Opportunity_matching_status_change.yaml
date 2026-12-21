@@ -1,0 +1,86 @@
+openapi: 3.1.1
+info:
+  title: TikTok Shop Webhooks
+  description: OpenAPI specification for TikTok Shop webhook notifications.
+  version: 1.0.0
+components:
+  securitySchemes:
+    TikTokShopWebhookSignature:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Lowercase hex HMAC-SHA256 of `{app_key}{raw_webhook_payload}`, keyed by the app secret. Not a bearer token; no `Bearer` prefix.
+webhooks:
+  Opportunity matching status change:
+    post:
+      summary: (25) Opportunity matching status change
+      description: "This webhook is triggered when the status of opportunity matching for a candidate product changes. **Prerequisite**: The \"Product Opportunities\" API scope is enabled in Partner Center. For more information, refer to [Access Scope](access-scope). 📌 This webhook is currently available only to a limited set of developers."
+      operationId: receiveOpportunityMatchingStatusChange25
+      security:
+        - TikTokShopWebhookSignature: []
+      parameters:
+        - name: Authorization
+          in: header
+          description: Lowercase hex HMAC-SHA256 signature of `{app_key}{raw_webhook_payload}` keyed by the app secret. Not a bearer token.
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - type: object
+                  required: []
+                  properties:
+                    type:
+                      type: integer
+                      description: The ID of this webhook topic, which is 25.
+                      example: 25
+                    tts_notification_id:
+                      type: string
+                      description: The ID of this webhook notification.
+                      example: "7327112393057371910"
+                    shop_id:
+                      type: string
+                      description: The shop ID.
+                      example: "7494049642642441621"
+                    timestamp:
+                      type: integer
+                      description: The time when this webhook is triggered. Unix timestamp.
+                      example: 1730458800
+                    data:
+                      type: object
+                      description: ""
+                      properties:
+                        external_product_id:
+                          type: string
+                          description: An external product identifier used in the external ecommerce platform.
+                          example: "576486316948490000"
+                        opportunity_matching_status:
+                          type: string
+                          description: 'The status of opportunity matching. Possible values: - `PENDING`: Waiting for opportunity matching. - `MATCHED`: There are one or more matched opportunities. - `NOT_MATCHED`: There are no matches.'
+                          example: PENDING
+                        opportunity_ids:
+                          type: array
+                          description: A list of IDs for the matched opportunities.
+                          example:
+                            - "213231"
+                            - "213233"
+                        opportunity_matching_end_time:
+                          type: integer
+                          description: 'The time by which the system will stop matching opportunities for this candidate product. Unix timestamp. - Default: 60 days from the upload time. - Latest allowable time: 60 days from the upload time.'
+                          example: 1735603200
+                        update_time:
+                          type: integer
+                          description: The time when the opportunity matching status is last updated. Unix timestamp.
+                          example: 1730458800
+      responses:
+        "200":
+          description: Notification accepted. Return HTTP 200 with an empty body within 3 seconds; TikTok Shop treats the notification as delivered.
+        "401":
+          description: Signature or authentication failed. Return an empty body. This is a valid semantic response but not a success acknowledgement; TikTok Shop treats it as a failed delivery and may retry per the retry schedule.
+        default:
+          description: Timeout, network failure, or any non-200 response. Delivery failed or was not acknowledged in time; TikTok Shop retries per the retry schedule.

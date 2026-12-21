@@ -1,0 +1,120 @@
+openapi: 3.1.1
+info:
+  title: TikTok Shop Webhooks
+  description: OpenAPI specification for TikTok Shop webhook notifications.
+  version: 1.0.0
+components:
+  securitySchemes:
+    TikTokShopWebhookSignature:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Lowercase hex HMAC-SHA256 of `{app_key}{raw_webhook_payload}`, keyed by the app secret. Not a bearer token; no `Bearer` prefix.
+webhooks:
+  Product attribute recommendation generated:
+    post:
+      summary: (45) Product attribute recommendation generated
+      description: |-
+        This webhook is triggered when TikTok Shop completes generation of the product attribute recommendation for a specific product.
+        Prerequisite: The “Product Basic” API scope is enabled in Partner Center. For more information, refer to Access Scope.
+      operationId: receiveProductAttributeRecommendationGenerated45
+      security:
+        - TikTokShopWebhookSignature: []
+      parameters:
+        - name: Authorization
+          in: header
+          description: Lowercase hex HMAC-SHA256 signature of `{app_key}{raw_webhook_payload}` keyed by the app secret. Not a bearer token.
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - type: object
+                  required:
+                    - shop_id
+                    - type
+                    - tts_notification_id
+                    - timestamp
+                    - data
+                  properties:
+                    shop_id:
+                      type: string
+                      description: ""
+                    type:
+                      type: integer
+                      description: ""
+                    tts_notification_id:
+                      type: string
+                      description: ""
+                    timestamp:
+                      type: integer
+                      description: ""
+                    data:
+                      type: object
+                      description: ""
+                      required:
+                        - external_product_id
+                        - version
+                        - tts_category_id
+                        - recommended_product_attributes
+                        - update_time
+                      properties:
+                        external_product_id:
+                          type: string
+                          description: ""
+                        version:
+                          type: string
+                          description: ""
+                        tts_category_id:
+                          type: string
+                          description: ""
+                        recommended_product_attributes:
+                          type: array
+                          description: ""
+                          items:
+                            type: object
+                            description: ""
+                            required:
+                              - id
+                              - name
+                            properties:
+                              id:
+                                type: string
+                                description: ""
+                              name:
+                                type: string
+                                description: ""
+                              values:
+                                type: array
+                                description: ""
+                                items:
+                                  type: object
+                                  description: ""
+                                  properties:
+                                    id:
+                                      type: string
+                                      description: ""
+                                    name:
+                                      type: string
+                                      description: ""
+                              accuracy_level:
+                                type: string
+                                description: ""
+                        update_time:
+                          type: integer
+                          description: ""
+                        manually_reviewed:
+                          type: boolean
+                          description: ""
+      responses:
+        "200":
+          description: Notification accepted. Return HTTP 200 with an empty body within 3 seconds; TikTok Shop treats the notification as delivered.
+        "401":
+          description: Signature or authentication failed. Return an empty body. This is a valid semantic response but not a success acknowledgement; TikTok Shop treats it as a failed delivery and may retry per the retry schedule.
+        default:
+          description: Timeout, network failure, or any non-200 response. Delivery failed or was not acknowledged in time; TikTok Shop retries per the retry schedule.

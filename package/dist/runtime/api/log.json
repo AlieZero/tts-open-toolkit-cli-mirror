@@ -1,0 +1,1204 @@
+{
+  "module": "log",
+  "schemaVersion": 2,
+  "defaults": {
+    "responseOmitFields": [],
+    "enumMappings": {},
+    "sources": [],
+    "routing": {
+      "strategy": "fixed",
+      "base": "authorization-origin"
+    }
+  },
+  "interfaces": [
+    {
+      "id": "POST:/api/v1/open/api_log/list",
+      "command": [
+        "log",
+        "api",
+        "list"
+      ],
+      "description": "List OpenAPI request logs",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/open/api_log/list",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null,
+        "routing": {
+          "strategy": "log-region",
+          "regions": {
+            "global": "https://partner.tiktokshop.com",
+            "us": "https://partner.us.tiktokshop.com",
+            "eu": "https://partner.eu.tiktokshop.com",
+            "uk": "https://partner.eu.tiktokshop.com",
+            "mexico": "https://partner.tiktokshop.com"
+          },
+          "allowMissingRegion": false,
+          "source": "contract-source-5"
+        }
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/log__ListAPIRequestLogRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "condition",
+            "offset",
+            "limit"
+          ],
+          "required": [
+            "condition",
+            "offset",
+            "limit"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/log__ListAPIRequestLogResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": "logApiList",
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "List OpenAPI request logs",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires the current Partner account, an explicit log region and access through the corresponding OAuth allowlist."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "An empty result means only that no records matched this query's account, region, time window and filters."
+          ]
+        },
+        "runtimeNote": "The fixed frontend/backend contract has been checked. The page's query window and display limit do not establish server-side retention or query limits."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2",
+          "contract-source-3",
+          "contract-source-4",
+          "contract-source-5",
+          "contract-source-6",
+          "contract-source-12",
+          "contract-source-13",
+          "contract-source-14"
+        ],
+        "ownership": {
+          "source": "contract-source-13",
+          "fallback": null
+        },
+        "route": {
+          "handler": "logApiList",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-and-environment-verification",
+          "server-retention-and-filter-operation-review"
+        ]
+      }
+    },
+    {
+      "id": "POST:/api/v1/open/api_log/detail",
+      "command": [
+        "log",
+        "api",
+        "get"
+      ],
+      "description": "Get one OpenAPI request log detail",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/open/api_log/detail",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null,
+        "routing": {
+          "strategy": "log-region",
+          "regions": {
+            "global": "https://partner.tiktokshop.com",
+            "us": "https://partner.us.tiktokshop.com",
+            "eu": "https://partner.eu.tiktokshop.com",
+            "uk": "https://partner.eu.tiktokshop.com",
+            "mexico": "https://partner.tiktokshop.com"
+          },
+          "allowMissingRegion": false,
+          "source": "contract-source-5"
+        }
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/log__GetAPIRequestLogDetailRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "index",
+            "document_id"
+          ],
+          "required": [
+            "index",
+            "document_id"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/log__GetAPIRequestLogDetailResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": "logApiGet",
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Get one OpenAPI request log detail",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires the current Partner account, an explicit log region and access through the corresponding OAuth allowlist."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "An empty result means only that no records matched this query's account, region, time window and filters."
+          ]
+        },
+        "runtimeNote": "The fixed frontend/backend contract has been checked. The page's query window and display limit do not establish server-side retention or query limits."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2",
+          "contract-source-3",
+          "contract-source-4",
+          "contract-source-5",
+          "contract-source-6",
+          "contract-source-12",
+          "contract-source-13",
+          "contract-source-15"
+        ],
+        "ownership": {
+          "source": "contract-source-13",
+          "fallback": null
+        },
+        "route": {
+          "handler": "logApiGet",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-and-environment-verification",
+          "server-retention-and-filter-operation-review"
+        ]
+      }
+    },
+    {
+      "id": "POST:/api/v1/open/api_log/api/list",
+      "command": [
+        "log",
+        "api",
+        "path",
+        "list"
+      ],
+      "description": "List API paths available in request logs",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/open/api_log/api/list",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null,
+        "routing": {
+          "strategy": "log-region",
+          "regions": {
+            "global": "https://partner.tiktokshop.com",
+            "us": "https://partner.us.tiktokshop.com",
+            "eu": "https://partner.eu.tiktokshop.com",
+            "uk": "https://partner.eu.tiktokshop.com",
+            "mexico": "https://partner.tiktokshop.com"
+          },
+          "allowMissingRegion": false,
+          "source": "contract-source-5"
+        }
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/log__EmptyRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/log__ListAPIPathByPartnerResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": "logApiPathList",
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "List API paths available in request logs",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires the current Partner account, an explicit log region and access through the corresponding OAuth allowlist."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "An empty result means only that no records matched this query's account, region, time window and filters."
+          ]
+        },
+        "runtimeNote": "The fixed frontend/backend contract has been checked. The page's query window and display limit do not establish server-side retention or query limits."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2",
+          "contract-source-3",
+          "contract-source-4",
+          "contract-source-5",
+          "contract-source-6",
+          "contract-source-12",
+          "contract-source-13",
+          "contract-source-16"
+        ],
+        "ownership": {
+          "source": "contract-source-13",
+          "fallback": null
+        },
+        "route": {
+          "handler": "logApiPathList",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-and-environment-verification",
+          "server-retention-and-filter-operation-review"
+        ]
+      }
+    },
+    {
+      "id": "POST:/api/v1/open/api_log/list_region",
+      "command": [
+        "log",
+        "region",
+        "list"
+      ],
+      "description": "Discover visible log regions from the current OAuth origin; select --log-region only for subsequent log data queries",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/open/api_log/list_region",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null,
+        "routing": {
+          "strategy": "fixed",
+          "base": "authorization-origin",
+          "source": "contract-source-5"
+        }
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/log__EmptyRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/log__ListDisplayRegionResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": "logRegionList",
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "List visible log regions",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires current Toolkit OAuth and route access. Use its saved API origin, or an explicit api-base-url override; no log region is selected for discovery."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "Return configured display regions with API/Webhook support, queried_origin and route_source. Select a returned region explicitly before querying logs; this does not prove matching logs exist."
+          ]
+        },
+        "runtimeNote": "The frontend reads ListDisplayRegion from its current origin before switching the log data region. The backend returns display-region configuration; it does not query API logs or infer a shop's region."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2",
+          "contract-source-3",
+          "contract-source-4",
+          "contract-source-5",
+          "contract-source-6",
+          "contract-source-12",
+          "contract-source-13",
+          "contract-source-17"
+        ],
+        "ownership": {
+          "source": "contract-source-13",
+          "fallback": null
+        },
+        "route": {
+          "handler": "logRegionList",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-and-environment-verification",
+          "server-retention-and-filter-operation-review"
+        ]
+      }
+    },
+    {
+      "id": "POST:/api/v1/partner/service/get_webhook_log",
+      "command": [
+        "log",
+        "webhook",
+        "list"
+      ],
+      "description": "List live Webhook delivery logs",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "POST",
+        "path": "/api/v1/partner/service/get_webhook_log",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null,
+        "routing": {
+          "strategy": "log-region",
+          "regions": {
+            "global": "https://partner.tiktokshop.com",
+            "us": "https://partner.us.tiktokshop.com",
+            "eu": "https://partner.eu.tiktokshop.com",
+            "uk": "https://partner.eu.tiktokshop.com"
+          },
+          "allowMissingRegion": false,
+          "source": "contract-source-10"
+        }
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/log__GetWebhookLogRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": {
+          "fields": [
+            "condition"
+          ],
+          "required": [
+            "condition"
+          ]
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/log__GetWebhookLogResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": "logWebhookList",
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "List live Webhook delivery logs",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Requires the current Partner account, an explicit log region and access through the corresponding OAuth allowlist."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "An empty result means only that no records matched this query's account, region, time window and filters."
+          ]
+        },
+        "runtimeNote": "The fixed frontend/backend contract has been checked. The page's query window and display limit do not establish server-side retention or query limits."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-7",
+          "contract-source-8",
+          "contract-source-9",
+          "contract-source-10",
+          "contract-source-11",
+          "contract-source-18",
+          "contract-source-19",
+          "contract-source-20"
+        ],
+        "ownership": {
+          "source": "contract-source-19",
+          "fallback": null
+        },
+        "route": {
+          "handler": "logWebhookList",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-and-environment-verification",
+          "server-retention-and-filter-operation-review"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "log__APIRequestLogSearchCondition": {
+      "type": "object",
+      "properties": {
+        "app_key": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "log_id": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "shop_id": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "err_code": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        },
+        "err_msg": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "start_time": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        },
+        "end_time": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "x-source": "contract-source-12"
+          },
+          "x-source": "contract-source-12"
+        },
+        "method": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "x-source": "contract-source-12"
+          },
+          "x-source": "contract-source-12"
+        },
+        "is_http_success": {
+          "type": "boolean",
+          "x-source": "contract-source-12"
+        },
+        "path_params": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "query_params": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "body_params": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "http_code": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        }
+      },
+      "required": [],
+      "x-source": "contract-source-12"
+    },
+    "log__ListAPIRequestLogRequest": {
+      "type": "object",
+      "properties": {
+        "condition": {
+          "$ref": "#/$defs/log__APIRequestLogSearchCondition",
+          "x-source": "contract-source-12"
+        },
+        "offset": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        },
+        "limit": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        }
+      },
+      "required": [
+        "condition",
+        "offset",
+        "limit"
+      ],
+      "x-source": "contract-source-12"
+    },
+    "log__APIRequestLog": {
+      "type": "object",
+      "properties": {
+        "request_time": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        },
+        "log_id": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "path": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "is_http_success": {
+          "type": "boolean",
+          "x-source": "contract-source-12"
+        },
+        "index": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "document_id": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "open_err_code": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        },
+        "http_code": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        }
+      },
+      "required": [
+        "request_time",
+        "log_id",
+        "path",
+        "is_http_success",
+        "index",
+        "document_id"
+      ],
+      "x-source": "contract-source-12"
+    },
+    "log__ListAPIRequestLogResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        },
+        "message": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "log_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/log__APIRequestLog"
+          },
+          "x-source": "contract-source-12"
+        },
+        "total_count": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-12"
+    },
+    "log__GetAPIRequestLogDetailRequest": {
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "document_id": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        }
+      },
+      "required": [
+        "index",
+        "document_id"
+      ],
+      "x-source": "contract-source-12"
+    },
+    "log__APIRequestLogDetail": {
+      "type": "object",
+      "properties": {
+        "log_id": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "region": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "app_key": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "shop_id": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "path": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "method": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "request_time": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        },
+        "external_version": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "request_query": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "request_body": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "response": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "is_http_success": {
+          "type": "boolean",
+          "x-source": "contract-source-12"
+        },
+        "doc_id": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        }
+      },
+      "required": [
+        "log_id",
+        "region",
+        "app_key",
+        "shop_id",
+        "path",
+        "method",
+        "request_time",
+        "external_version",
+        "request_query",
+        "request_body",
+        "response",
+        "is_http_success"
+      ],
+      "x-source": "contract-source-12"
+    },
+    "log__GetAPIRequestLogDetailResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        },
+        "message": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "log": {
+          "$ref": "#/$defs/log__APIRequestLogDetail",
+          "x-source": "contract-source-12"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-12"
+    },
+    "log__EmptyRequest": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "x-source": "contract-source-12"
+    },
+    "log__ApiPath": {
+      "type": "object",
+      "properties": {
+        "api_path": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        }
+      },
+      "required": [
+        "api_path"
+      ],
+      "x-source": "contract-source-12"
+    },
+    "log__ListAPIPathByPartnerResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        },
+        "message": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "api_path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/log__ApiPath"
+          },
+          "x-source": "contract-source-12"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-12"
+    },
+    "log__Region": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "country": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "x-source": "contract-source-12"
+          },
+          "x-source": "contract-source-12"
+        },
+        "order": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "x-source": "contract-source-12"
+    },
+    "log__RegionResp": {
+      "type": "object",
+      "properties": {
+        "regions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/log__Region"
+          },
+          "x-source": "contract-source-12"
+        }
+      },
+      "required": [],
+      "x-source": "contract-source-12"
+    },
+    "log__ListDisplayRegionResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-source": "contract-source-12"
+        },
+        "message": {
+          "type": "string",
+          "x-source": "contract-source-12"
+        },
+        "data": {
+          "$ref": "#/$defs/log__RegionResp",
+          "x-source": "contract-source-12"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-12"
+    },
+    "log__WebhookLogSearchCondition": {
+      "type": "object",
+      "properties": {
+        "offset": {
+          "type": "integer",
+          "x-source": "contract-source-18"
+        },
+        "limit": {
+          "type": "integer",
+          "x-source": "contract-source-18"
+        },
+        "app_key": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "x-source": "contract-source-18"
+          },
+          "x-source": "contract-source-18"
+        },
+        "event_type": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "x-source": "contract-source-18"
+          },
+          "x-source": "contract-source-18"
+        },
+        "shop_id": {
+          "type": "string",
+          "x-source": "contract-source-18"
+        },
+        "message": {
+          "type": "string",
+          "x-source": "contract-source-18"
+        },
+        "is_success": {
+          "type": "boolean",
+          "x-source": "contract-source-18"
+        },
+        "push_start_time": {
+          "type": "integer",
+          "x-source": "contract-source-18"
+        },
+        "push_end_time": {
+          "type": "integer",
+          "x-source": "contract-source-18"
+        }
+      },
+      "required": [
+        "offset",
+        "limit"
+      ],
+      "x-source": "contract-source-18"
+    },
+    "log__GetWebhookLogRequest": {
+      "type": "object",
+      "properties": {
+        "condition": {
+          "$ref": "#/$defs/log__WebhookLogSearchCondition",
+          "x-source": "contract-source-18"
+        }
+      },
+      "required": [
+        "condition"
+      ],
+      "x-source": "contract-source-18"
+    },
+    "log__WebhookLogData": {
+      "type": "object",
+      "properties": {
+        "app_key": {
+          "type": "string",
+          "x-source": "contract-source-18"
+        },
+        "event_type": {
+          "type": "integer",
+          "x-source": "contract-source-18"
+        },
+        "shop_id": {
+          "type": "string",
+          "x-source": "contract-source-18"
+        },
+        "push_time_stamp": {
+          "type": "integer",
+          "x-source": "contract-source-18"
+        },
+        "message": {
+          "type": "string",
+          "x-source": "contract-source-18"
+        },
+        "status_code": {
+          "type": "integer",
+          "x-source": "contract-source-18"
+        },
+        "response_message": {
+          "type": "string",
+          "x-source": "contract-source-18"
+        },
+        "retry_times": {
+          "type": "integer",
+          "x-source": "contract-source-18"
+        },
+        "message_id": {
+          "type": "string",
+          "x-source": "contract-source-18"
+        }
+      },
+      "required": [
+        "app_key",
+        "event_type",
+        "shop_id",
+        "push_time_stamp",
+        "message",
+        "status_code",
+        "response_message",
+        "retry_times",
+        "message_id"
+      ],
+      "x-source": "contract-source-18"
+    },
+    "log__GetWebhookLogResponse": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-source": "contract-source-18"
+        },
+        "message": {
+          "type": "string",
+          "x-source": "contract-source-18"
+        },
+        "total_num": {
+          "type": "integer",
+          "x-source": "contract-source-18"
+        },
+        "data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/log__WebhookLogData"
+          },
+          "x-source": "contract-source-18"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ],
+      "x-source": "contract-source-18"
+    }
+  },
+  "sources": [
+    {
+      "id": "contract-source-1",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-2",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-3",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-4",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-5",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-6",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-7",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-8",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-9",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-10",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-11",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-12",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-13",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-14",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-15",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-16",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-17",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-18",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-19",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-20",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+openapi: 3.1.1
+info:
+  title: TikTok Shop Webhooks
+  description: OpenAPI specification for TikTok Shop webhook notifications.
+  version: 1.0.0
+components:
+  securitySchemes:
+    TikTokShopWebhookSignature:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Lowercase hex HMAC-SHA256 of `{app_key}{raw_webhook_payload}`, keyed by the app secret. Not a bearer token; no `Bearer` prefix.
+webhooks:
+  Sample Application Status Change:
+    post:
+      summary: (56) Sample Application Status Change
+      description: Notice the developer about the sample application status change
+      operationId: receiveSampleApplicationStatusChange56
+      security:
+        - TikTokShopWebhookSignature: []
+      parameters:
+        - name: Authorization
+          in: header
+          description: Lowercase hex HMAC-SHA256 signature of `{app_key}{raw_webhook_payload}` keyed by the app secret. Not a bearer token.
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - type: object
+                  required:
+                    - shop_id
+                    - type
+                    - tts_notification_id
+                    - timestamp
+                    - data
+                  properties:
+                    shop_id:
+                      type: string
+                      description: TikTok shop ID
+                      example: "7494049642642441621"
+                    type:
+                      type: integer
+                      description: The ID of the webhook type.
+                      example: 56
+                    tts_notification_id:
+                      type: string
+                      description: The ID of the notification.
+                      example: "7327112393057371910"
+                    timestamp:
+                      type: integer
+                      description: The UNIX timestamp when this webhook was triggered.
+                      example: 1644412885
+                    data:
+                      type: object
+                      description: ""
+                      required:
+                        - application_id
+                        - new_status
+                      properties:
+                        application_id:
+                          type: string
+                          description: The id of the sample application
+                          example: "123456"
+                        new_status:
+                          type: string
+                          description: 'The status of sample applications. The possible enumerated values are: * `PENDING`: The sample application is waiting for the seller''s review. * `AWAITING_SHIPMENT`: The application is approved, and the seller needs to ship the sample. * `SHIPPED`: The sample has been shipped by the seller and is waiting for the creator to receive the package. * `CONTENT_PENDING`: The creator has received the sample package and is expected to create content. * `REJECT_CANCELLED`: The sample application has been rejected by the seller. * `OVERDUE_CANCELLED`: The sample application has expired due to being overdue. * `UNFULFILL_CANCELLED`: The creator did not fulfill the commitment to create content within the agreed timeframe. * `DEL_OPEN_COLLAB`: Open collaboration has been deleted. * `SELLER_NOT_SHIP_CANCELLED`: The seller did not ship the sample within the required timeframe. * `WITHDRAW_CANCELLED`: The creator withdrew the sample application before the seller approved it. * `UNFULFILLABLE_CANCELLED`: The application was cancelled due to reasons beyond the creator''s control, making it impossible to create content. * `OPS_CANCELLED`: The application was manually cancelled by operations staff. * `OPS_FAILED`: The application was marked as failed by operations staff. * `OPS_COMPLETED`: The application was manually marked as completed by operations staff. * `COMPLETED`: The application is complete, and the creator has posted the content. This field allows for tracking the status of a sample application throughout its lifecycle, providing visibility into each stage of the process for sellers and creators.'
+                          example: PENDING
+                        creator:
+                          type: object
+                          description: Creator detailed information. It includes various details such as the creator's TikTok user name and TikTok user id.
+                          properties:
+                            creator_open_id:
+                              type: string
+                              description: Creator Open ID. [More details](https://partner.tiktokshop.com/docv2/page/3obfokj6)
+                              example: uACafQAAAABmUU2qon4R0vUYvUVS3QC6CICP2m5A2-wd77j8R9G0yg
+                        product:
+                          type: object
+                          description: Product information.
+                          properties:
+                            id:
+                              type: string
+                              description: The product identifier.
+                              example: "1729859829942358814"
+                            sku_id:
+                              type: string
+                              description: The unique id of product sku which the creator applied for as a sample.
+                              example: "1729859567502267166"
+                        timestamp:
+                          type: integer
+                          description: The UNIX timestamp when this webhook was triggered.
+                          example: 1644412885
+                        event_id:
+                          type: string
+                          description: ""
+      responses:
+        "200":
+          description: Notification accepted. Return HTTP 200 with an empty body within 3 seconds; TikTok Shop treats the notification as delivered.
+        "401":
+          description: Signature or authentication failed. Return an empty body. This is a valid semantic response but not a success acknowledgement; TikTok Shop treats it as a failed delivery and may retry per the retry schedule.
+        default:
+          description: Timeout, network failure, or any non-200 response. Delivery failed or was not acknowledged in time; TikTok Shop retries per the retry schedule.

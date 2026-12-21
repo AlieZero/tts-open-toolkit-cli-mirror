@@ -1,0 +1,12 @@
+{
+  "pagePath": "/dev/api-testing-tool",
+  "authorizationPath": "/oauth/shop_redirect",
+  "authorizationOrigins": {
+    "production": "https://auth.tiktok-shops.com"
+  },
+  "partnerOrigins": {
+    "ROW": "https://partner.tiktokshop.com",
+    "US_TTP": "https://partner.us.tiktokshop.com",
+    "EU_TTP": "https://partner.eu.tiktokshop.com"
+  }
+}

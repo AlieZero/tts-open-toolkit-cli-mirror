@@ -1,0 +1,93 @@
+openapi: 3.1.1
+info:
+  title: TikTok Shop Webhooks
+  description: OpenAPI specification for TikTok Shop webhook notifications.
+  version: 1.0.0
+components:
+  securitySchemes:
+    TikTokShopWebhookSignature:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Lowercase hex HMAC-SHA256 of `{app_key}{raw_webhook_payload}`, keyed by the app secret. Not a bearer token; no `Bearer` prefix.
+webhooks:
+  Invoice Status Change:
+    post:
+      summary: (36) Invoice status change
+      description: |-
+        Get upload invoice status.
+        **Note**: Applicable only for local sellers in the Brazil market.
+      operationId: receiveInvoiceStatusChange36
+      security:
+        - TikTokShopWebhookSignature: []
+      parameters:
+        - name: Authorization
+          in: header
+          description: Lowercase hex HMAC-SHA256 signature of `{app_key}{raw_webhook_payload}` keyed by the app secret. Not a bearer token.
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - type: object
+                  required:
+                    - shop_id
+                    - type
+                    - tts_notification_id
+                    - timestamp
+                    - data
+                  properties:
+                    shop_id:
+                      type: string
+                      description: The TikTok Shop ID.
+                      example: "7494049642642441621"
+                    type:
+                      type: integer
+                      description: The ID of this webhook topic, which is 36.
+                      example: 36
+                    tts_notification_id:
+                      type: string
+                      description: The ID of this webhook notification.
+                      example: "7327112393057371910"
+                    timestamp:
+                      type: integer
+                      description: The time when this webhook is triggered. Unix timestamp.
+                      example: 1644412885
+                    data:
+                      type: object
+                      description: ""
+                      required:
+                        - package_id
+                        - order_ids
+                        - invoice_status
+                      properties:
+                        package_id:
+                          type: string
+                          description: The ID of the package.
+                          example: "123456"
+                        order_ids:
+                          type: array
+                          description: List of order IDs in the corresponding `package_id`.
+                          example:
+                            - "152523"
+                            - "532123"
+                        invoice_status:
+                          type: string
+                          description: 'The status of the invoice upload. Possible values: * `SUCCESS` * `PROCESSING` * `FAILED` * `INVALID`'
+                          example: SUCCESS
+                        invalid_reason:
+                          type: string
+                          description: 'The reason why `invoice_status = INVALID`. Possible values: * `UNKNOWN`: Internal system error. Please try again later. * `FAILED`: The NFe file or access key is invalid. Please check the XML file for correctness. * `NOT_FOUND`: The NFe was not found. This may be due to data delay. Please try again later. * `NOT_AUTHORIZED`: The NFe is not legally authorized. It may not have been issued or has been canceled. * `ACCESS_KEY_DUPLICATE`: The access key already exists. You cannot upload an invoice with duplicate access key. * `CNPJ_NOT_MATCH`：Ensure the NF-e has the same 8-digit prefix as the CNPJ you provided during onboarding. * `UF_Inconsistent_Required`: NF-e validation failed: The CNPJ used to issue the NF-e is registered in a different state from your warehouse. * `UF_Inconsistent_Dismisse_Retirada_missing`: NF-e validation failed: The CNPJ used to issue the NF-e is registered in a different state from your warehouse. To issue a valid NF-e with this CNPJ, include warehouse information (Pickup Location Identification) in your NF-e. * `UF_Inconsistent_Dismissed_Retirada_Inconsistent`: The CNPJ used to issue the NF-e is registered in a different state from your warehouse. To issue a valid NF-e with this CNPJ, include warehouse information (Pickup Location Identification) in your NF-e.'
+                          example: NOT_FOUND
+      responses:
+        "200":
+          description: Notification accepted. Return HTTP 200 with an empty body within 3 seconds; TikTok Shop treats the notification as delivered.
+        "401":
+          description: Signature or authentication failed. Return an empty body. This is a valid semantic response but not a success acknowledgement; TikTok Shop treats it as a failed delivery and may retry per the retry schedule.
+        default:
+          description: Timeout, network failure, or any non-200 response. Delivery failed or was not acknowledged in time; TikTok Shop retries per the retry schedule.

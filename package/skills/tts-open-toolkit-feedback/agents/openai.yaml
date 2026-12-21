@@ -1,0 +1,4 @@
+interface:
+  display_name: "TTS Open Toolkit Feedback"
+  short_description: "Report TTS development friction with user confirmation"
+  default_prompt: "Use $tts-open-toolkit-feedback to summarize this TTS issue and ask me before submitting it."

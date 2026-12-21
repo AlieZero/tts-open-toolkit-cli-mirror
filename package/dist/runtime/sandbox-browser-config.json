@@ -1,0 +1,103 @@
+{
+  "markets": {
+    "eu": [
+      "GB",
+      "IE",
+      "ES",
+      "DE",
+      "FR",
+      "IT",
+      "PL",
+      "BE",
+      "NL",
+      "AT",
+      "CZ",
+      "GR",
+      "PT",
+      "HU"
+    ],
+    "euDirect": [
+      "ES",
+      "FR",
+      "DE",
+      "IT",
+      "IE",
+      "PL",
+      "NL",
+      "BE",
+      "GB"
+    ],
+    "ukToEu": [
+      "AT",
+      "BE",
+      "CZ",
+      "DE",
+      "ES",
+      "FR",
+      "GR",
+      "HU",
+      "IT",
+      "NL",
+      "PL",
+      "PT"
+    ],
+    "euToUk": [
+      "BE",
+      "DE",
+      "ES",
+      "FR",
+      "IE",
+      "IT",
+      "NL",
+      "PL"
+    ],
+    "ukSellerRegion": "uk"
+  },
+  "partnerOrigins": {
+    "ROW": "https://partner.tiktokshop.com",
+    "US": "https://partner.us.tiktokshop.com",
+    "EU": "https://partner.eu.tiktokshop.com"
+  },
+  "sandboxPaths": {
+    "guide": "/v2_sandbox/guide",
+    "accounts": "/v2_sandbox/config?activeTab=manage_account",
+    "testing": "/v2_sandbox/config?activeTab=test_function"
+  },
+  "sellerPaths": {
+    "home": "/homepage",
+    "orders": "/order",
+    "product-create": "/product/create",
+    "onboarding": "/settle/verification",
+    "bind-account": "/profile/bind-account?tab=official_account"
+  },
+  "sellerOrigins": {
+    "chinaCB": "https://seller.tiktokshopglobalselling.com",
+    "globalCB": "https://seller-global.tiktok.com",
+    "globalEU": "https://seller-global-eu.tiktok.com",
+    "euFallback": "https://seller-de-accounts.tiktok.com",
+    "tokopedia": "https://seller-id.tokopedia.com",
+    "localPage": "https://seller-{region}.tiktok.com",
+    "localLogin": "https://seller-{region}-accounts.tiktok.com"
+  },
+  "loginPath": "/account/ticket-login",
+  "authorizationPaths": {
+    "custom": "/services/market/custom-authorize",
+    "public": "/services/market/service-detail"
+  },
+  "passportAppIds": {
+    "interop": 4068,
+    "global": 6556
+  },
+  "draftStatuses": [
+    1,
+    2,
+    3,
+    11
+  ],
+  "accountStates": {
+    "active": 1,
+    "settled": 4,
+    "local": 2,
+    "crossBorder": 1
+  }
+}

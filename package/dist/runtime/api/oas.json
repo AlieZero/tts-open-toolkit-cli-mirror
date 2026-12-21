@@ -1,0 +1,632 @@
+{
+  "module": "oas",
+  "schemaVersion": 2,
+  "defaults": {
+    "responseOmitFields": [],
+    "enumMappings": {},
+    "sources": [],
+    "routing": {
+      "strategy": "account-site"
+    }
+  },
+  "interfaces": [
+    {
+      "id": "GET:/api/v1/open_toolkit/oas/index",
+      "command": null,
+      "description": "Get the Toolkit OAS Index of OpenAPI operations visible to the current identity",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/open_toolkit/oas/index",
+        "auth": "optional",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/GetOASIndexForToolkitRequest"
+        },
+        "query": {
+          "fields": [],
+          "required": []
+        },
+        "body": null,
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/GetOASIndexForToolkitResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": "updateOASIndex",
+        "risk": {
+          "consequence": "Read the OAS index visible to the current identity. Without a Token, only Public APIs are returned.",
+          "effect": "read",
+          "level": "L1",
+          "requiresConfirmation": false,
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "No Authorization header is accepted and returns Public coverage",
+            "A valid Toolkit OAuth Bearer token with complete account, partner and master-partner identity adds Custom coverage"
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "code=0 indicates success; data.coverage is public without Authorization and public_custom with a valid token",
+            "A malformed Bearer value is rejected as not logged in instead of falling back to Public coverage"
+          ]
+        },
+        "runtimeNote": "The CLI sends only a valid, unexpired Toolkit OAuth token. Missing, expired, unreadable or unknown-expiry credentials produce an anonymous request without login or refresh. Explicit authentication rejection allows at most one anonymous read retry; received coverage must match the auth mode actually used."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2",
+          "contract-source-3",
+          "contract-source-5",
+          "contract-source-6"
+        ],
+        "ownership": {
+          "source": "contract-source-2",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetOASIndexForToolkit",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-deployment-and-environment-verification"
+        ]
+      }
+    },
+    {
+      "id": "GET:/api/v1/open_toolkit/oas/schema",
+      "command": null,
+      "description": "Get one OpenAPI operation schema selected from the Toolkit OAS Index",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/open_toolkit/oas/schema",
+        "auth": "optional",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/GetOASSchemaForToolkitRequest"
+        },
+        "query": {
+          "fields": [
+            "api_id",
+            "oas_version",
+            "path",
+            "method"
+          ],
+          "required": [
+            "api_id",
+            "path",
+            "method"
+          ]
+        },
+        "body": null,
+        "defaults": {},
+        "descriptions": {
+          "input.api_id": "API ID from the OAS Index",
+          "input.oas_version": "Six-digit YYYYMM API version sent as query parameter version; omitted uses latest",
+          "input.path": "Resolved API path from the selected Index version, used for consistency checks",
+          "input.method": "HTTP method code from the selected Index version"
+        },
+        "policies": {
+          "status": "verified",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/GetOASSchemaForToolkitResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": "getOASOperation",
+        "risk": {
+          "consequence": "Read one OpenAPI operation definition visible to the current identity. The server checks visibility on every request.",
+          "effect": "read",
+          "level": "L1",
+          "requiresConfirmation": false,
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "verified",
+          "items": [
+            "Public operations are readable without Authorization",
+            "Custom operations require a valid Toolkit OAuth Bearer token whose identity can see the API"
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "code=0 indicates success; data.content is the OAS YAML and content_sha256 is its lowercase SHA-256",
+            "The returned api_id, version, path, method and external_version match the selected Index operation"
+          ]
+        },
+        "runtimeNote": "The CLI uses the same optional auth decision as the OAS Index request and validates the response against the locally selected Index operation."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-1",
+          "contract-source-2",
+          "contract-source-4",
+          "contract-source-5",
+          "contract-source-6"
+        ],
+        "ownership": {
+          "source": "contract-source-2",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetOASSchemaForToolkit",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-deployment-and-environment-verification"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "GetOASIndexForToolkitRequest": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "x-binding": {
+            "api.path": "version"
+          },
+          "x-proto-type": "string"
+        }
+      },
+      "x-source": "contract-source-1"
+    },
+    "ToolkitOASMethod": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "x-protocol-enum": [
+        {
+          "symbol": "POST",
+          "value": 1,
+          "description": "POST"
+        },
+        {
+          "symbol": "GET",
+          "value": 2,
+          "description": "GET"
+        },
+        {
+          "symbol": "PUT",
+          "value": 3,
+          "description": "PUT"
+        },
+        {
+          "symbol": "DELETE",
+          "value": 4,
+          "description": "DELETE"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-source": "contract-source-1",
+      "x-business-mapping-sources": [
+        "contract-source-1",
+        "contract-source-7"
+      ],
+      "description": "Protocol values for Method; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "ToolkitOASAvailableVersion": {
+      "type": "object",
+      "required": [
+        "version",
+        "path",
+        "method",
+        "external_version"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$",
+          "description": "YYYYMM"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/",
+          "description": "Resolved path for this version"
+        },
+        "method": {
+          "$ref": "#/$defs/ToolkitOASMethod",
+          "description": "Protocol values for Method; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-status": "protocol-documented",
+          "x-description-sources": [
+            "contract-source-1",
+            "contract-source-7"
+          ]
+        },
+        "external_version": {
+          "type": "integer",
+          "x-proto-type": "int32",
+          "description": "Source comment: API Factory's original External Version.",
+          "x-description-status": "source-comment",
+          "x-description-sources": [
+            "contract-source-1",
+            "contract-source-7"
+          ]
+        }
+      },
+      "x-source": "contract-source-1"
+    },
+    "ToolkitOASAPIInfo": {
+      "type": "object",
+      "required": [
+        "api_id",
+        "api_name",
+        "first_level_path",
+        "is_public",
+        "is_custom",
+        "latest_version"
+      ],
+      "properties": {
+        "api_id": {
+          "type": "string",
+          "description": "Source comment: APIInfo.api_info.id",
+          "x-description-status": "source-comment",
+          "x-description-sources": [
+            "contract-source-1",
+            "contract-source-7"
+          ]
+        },
+        "api_name": {
+          "type": "string"
+        },
+        "first_level_path": {
+          "type": "string",
+          "description": "Source comment: local CLI directory for split modules.",
+          "x-description-status": "source-comment",
+          "x-description-sources": [
+            "contract-source-1",
+            "contract-source-7"
+          ]
+        },
+        "is_public": {
+          "type": "boolean"
+        },
+        "is_custom": {
+          "type": "boolean"
+        },
+        "latest_version": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$"
+        },
+        "available_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ToolkitOASAvailableVersion"
+          }
+        }
+      },
+      "x-source": "contract-source-1"
+    },
+    "GetOASIndexForToolkitResponseData": {
+      "type": "object",
+      "required": [
+        "format_version",
+        "coverage",
+        "revision",
+        "generated_at"
+      ],
+      "properties": {
+        "format_version": {
+          "type": "integer",
+          "x-proto-type": "int32",
+          "description": "Currently 1"
+        },
+        "coverage": {
+          "type": "string",
+          "enum": [
+            "public",
+            "public_custom"
+          ],
+          "x-business-mapping-status": "documented",
+          "description": "Identity-based visibility scope of this OAS index. It is not sufficient proof of permission to call an API.",
+          "x-protocol-enum": [
+            {
+              "symbol": "public",
+              "value": "public",
+              "description": "Anonymous identity: visibility scope for public, online NEW APIs."
+            },
+            {
+              "symbol": "public_custom",
+              "value": "public_custom",
+              "description": "Authenticated identity: Public APIs and visible, non-Forbidden Custom APIs under the identity's valid Service. This does not mean all Custom APIs are visible."
+            }
+          ],
+          "x-business-mapping-sources": [
+            "contract-source-8",
+            "contract-source-9",
+            "contract-source-3"
+          ],
+          "x-description-status": "source-comment",
+          "x-description-sources": [
+            "contract-source-8",
+            "contract-source-9",
+            "contract-source-3"
+          ]
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "Source comment: SHA-256 of the normalized Index business content, encoded as lowercase hexadecimal.",
+          "x-description-status": "source-comment",
+          "x-description-sources": [
+            "contract-source-1",
+            "contract-source-7"
+          ]
+        },
+        "generated_at": {
+          "type": "integer",
+          "x-proto-type": "int64",
+          "description": "Milliseconds since epoch"
+        },
+        "apis": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ToolkitOASAPIInfo"
+          }
+        }
+      },
+      "x-source": "contract-source-1"
+    },
+    "GetOASIndexForToolkitResponse": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-proto-type": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/GetOASIndexForToolkitResponseData"
+        }
+      },
+      "x-source": "contract-source-1"
+    },
+    "GetOASSchemaForToolkitRequest": {
+      "type": "object",
+      "required": [
+        "api_id",
+        "path",
+        "method"
+      ],
+      "properties": {
+        "api_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$",
+          "x-binding": {
+            "api.query": "api_id"
+          },
+          "x-proto-type": "string",
+          "description": "Source comment: APIInfo.api_info.id",
+          "x-description-status": "source-comment",
+          "x-description-sources": [
+            "contract-source-1",
+            "contract-source-7"
+          ]
+        },
+        "oas_version": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$",
+          "x-binding": {
+            "api.query": "version"
+          },
+          "x-proto-type": "string",
+          "description": "Source comment: six-digit YYYYMM; uses latest when omitted.",
+          "x-description-status": "source-comment",
+          "x-description-sources": [
+            "contract-source-1"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/",
+          "x-binding": {
+            "api.query": "path"
+          },
+          "x-proto-type": "string",
+          "description": "Source comment: resolved path, used for consistency and cache Key validation.",
+          "x-description-status": "source-comment",
+          "x-description-sources": [
+            "contract-source-1",
+            "contract-source-7"
+          ]
+        },
+        "method": {
+          "$ref": "#/$defs/ToolkitOASMethod",
+          "x-binding": {
+            "api.query": "method"
+          },
+          "description": "Protocol values for Method; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-status": "protocol-documented",
+          "x-description-sources": [
+            "contract-source-1",
+            "contract-source-7"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "x-binding": {
+            "api.path": "version"
+          },
+          "x-proto-type": "string"
+        }
+      },
+      "x-source": "contract-source-1"
+    },
+    "GetOASSchemaForToolkitResponseData": {
+      "type": "object",
+      "required": [
+        "api_id",
+        "version",
+        "path",
+        "method",
+        "external_id",
+        "external_version",
+        "online_dsl_version",
+        "file_name",
+        "content",
+        "content_sha256"
+      ],
+      "properties": {
+        "api_id": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "method": {
+          "$ref": "#/$defs/ToolkitOASMethod",
+          "description": "Protocol values for Method; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-status": "protocol-documented",
+          "x-description-sources": [
+            "contract-source-1",
+            "contract-source-7"
+          ]
+        },
+        "external_id": {
+          "type": "string"
+        },
+        "external_version": {
+          "type": "integer",
+          "x-proto-type": "int32"
+        },
+        "online_dsl_version": {
+          "type": "integer",
+          "x-proto-type": "int32"
+        },
+        "file_name": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string",
+          "description": "OAS YAML document"
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "x-source": "contract-source-1"
+    },
+    "GetOASSchemaForToolkitResponse": {
+      "type": "object",
+      "required": [
+        "code",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "integer",
+          "x-proto-type": "int32"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/GetOASSchemaForToolkitResponseData"
+        }
+      },
+      "x-source": "contract-source-1"
+    }
+  },
+  "sources": [
+    {
+      "id": "contract-source-1",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-2",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-3",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-4",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-5",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-6",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-7",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-8",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-9",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    }
+  ]
+}

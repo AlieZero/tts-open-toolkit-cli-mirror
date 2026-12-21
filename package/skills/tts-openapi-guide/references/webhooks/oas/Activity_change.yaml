@@ -1,0 +1,131 @@
+openapi: 3.1.1
+info:
+  title: TikTok Shop Webhooks
+  description: OpenAPI specification for TikTok Shop webhook notifications.
+  version: 1.0.0
+components:
+  securitySchemes:
+    TikTokShopWebhookSignature:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: Lowercase hex HMAC-SHA256 of `{app_key}{raw_webhook_payload}`, keyed by the app secret. Not a bearer token; no `Bearer` prefix.
+webhooks:
+  Activity change:
+    post:
+      summary: (63) Activity change
+      description: This webhook is triggered when there is a change in the information of the products associated with the activity or the activity itself
+      operationId: receiveActivityChange63
+      security:
+        - TikTokShopWebhookSignature: []
+      parameters:
+        - name: Authorization
+          in: header
+          description: Lowercase hex HMAC-SHA256 signature of `{app_key}{raw_webhook_payload}` keyed by the app secret. Not a bearer token.
+          required: true
+          schema:
+            type: string
+            pattern: ^[0-9a-f]{64}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              allOf:
+                - type: object
+                  required:
+                    - shop_id
+                    - timestamp
+                    - tts_notification_id
+                    - type
+                    - data
+                  properties:
+                    shop_id:
+                      type: string
+                      description: The ID of the shop.
+                      example: "7494049642642441621"
+                    timestamp:
+                      type: integer
+                      description: The time when this webhook was triggered, represented by Unix timestamp.
+                      example: 1732526400
+                    tts_notification_id:
+                      type: string
+                      description: The ID of the notification.
+                      example: "7327112393057371910"
+                    type:
+                      type: integer
+                      description: The ID of the webhook type.
+                      example: 63
+                    data:
+                      type: object
+                      description: ""
+                      required:
+                        - activity_id
+                        - update_time
+                        - change_type
+                      properties:
+                        activity_id:
+                          type: string
+                          description: The ID of the promotion activity.
+                          example: "7136104329798256386"
+                        update_time:
+                          type: integer
+                          description: The time when the status changed, represented as a Unix timestamp (seconds).
+                          example: 1732526465
+                        change_type:
+                          type: string
+                          description: The type of activity changes. * CREATE * UPDATE * DEACTIVATE
+                          example: CREATE
+                        product_update_list:
+                          type: object
+                          description: Products included in an updated scope.
+                          properties:
+                            product_ids:
+                              type: array
+                              description: Included product IDs.
+                              example:
+                                - "123456"
+                                - "789012"
+                            exclude_product_ids:
+                              type: array
+                              description: 'IDs of the BXGY exclude products to remove. Max count: 100.'
+                              example:
+                                - "345678"
+                            benefit_product_ids:
+                              type: array
+                              description: TikTokShop product ID list.
+                              example:
+                                - "456789"
+                        product_remove_list:
+                          type: object
+                          description: Products removed from the activity.
+                          properties:
+                            product_ids:
+                              type: array
+                              description: Removed product IDs.
+                              example:
+                                - "111222"
+                                - "333444"
+                            sku_ids:
+                              type: array
+                              description: Removed SKU IDs.
+                              example:
+                                - "111"
+                                - "222"
+                            benefit_product_ids:
+                              type: array
+                              description: TikTokShop product ID list.
+                              example:
+                                - "555666"
+                            exclude_product_ids:
+                              type: array
+                              description: 'IDs of the BXGY exclude products to remove. Max count: 100.'
+                              example:
+                                - "345678"
+      responses:
+        "200":
+          description: Notification accepted. Return HTTP 200 with an empty body within 3 seconds; TikTok Shop treats the notification as delivered.
+        "401":
+          description: Signature or authentication failed. Return an empty body. This is a valid semantic response but not a success acknowledgement; TikTok Shop treats it as a failed delivery and may retry per the retry schedule.
+        default:
+          description: Timeout, network failure, or any non-200 response. Delivery failed or was not acknowledged in time; TikTok Shop retries per the retry schedule.

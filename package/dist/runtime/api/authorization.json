@@ -1,0 +1,4142 @@
+{
+  "module": "authorization",
+  "schemaVersion": 2,
+  "defaults": {
+    "responseOmitFields": [],
+    "enumMappings": {},
+    "sources": [],
+    "routing": {
+      "strategy": "account-site"
+    }
+  },
+  "interfaces": [
+    {
+      "id": "GET:/api/v1/open/authorization/open_api/list",
+      "command": [
+        "authorization",
+        "open-api",
+        "list"
+      ],
+      "description": "List OpenAPI permissions for a package",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/open/authorization/open_api/list",
+        "auth": "required",
+        "owner": "developer-center",
+        "runtimeAdapter": null
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/developer__open_serv_ListAPIInfosRequest"
+        },
+        "query": {
+          "fields": [
+            "pkg_id",
+            "app_key"
+          ],
+          "required": [
+            "pkg_id"
+          ]
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {},
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/developer__open_serv_ListAPIInfosResponse"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": null,
+        "risk": {
+          "consequence": "Read the OpenAPI permission list for a permission package.",
+          "effect": "read",
+          "level": "L1",
+          "requiresConfirmation": false,
+          "source": "docs/api-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": []
+        },
+        "outcomes": {
+          "status": "unreviewed",
+          "items": []
+        },
+        "runtimeNote": null
+      },
+      "compatibility": [
+        {
+          "catalog": "oauth",
+          "name": "authorization-open-api-list",
+          "order": 6,
+          "methodName": "authorizationOpenApiList"
+        }
+      ],
+      "provenance": {
+        "sources": [
+          "contract-source-2",
+          "contract-source-1",
+          "contract-source-6",
+          "contract-source-3",
+          "contract-source-5"
+        ],
+        "ownership": {
+          "source": "contract-source-1",
+          "fallback": null
+        },
+        "route": {
+          "handler": "ListAPIInfos",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "field-meaning-and-policy-review",
+          "normalized-input-schema",
+          "normalized-output-schema",
+          "outcomes-and-result-judges",
+          "permissions-and-prerequisites"
+        ]
+      }
+    },
+    {
+      "id": "GET:/api/v1/partner/subscription/search_list_v3",
+      "command": [
+        "authorization",
+        "list"
+      ],
+      "description": "Search ISV authorization records",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/partner/subscription/search_list_v3",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null,
+        "routing": {
+          "strategy": "target-market",
+          "discoveryApi": "common:region-domain",
+          "marketSchema": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_common_region_d_ts__CountryCode"
+          },
+          "marketFields": [
+            "market"
+          ],
+          "allowMissingMarket": false,
+          "source": "contract-source-12"
+        }
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SearchSubscriptionListV3Request"
+        },
+        "query": {
+          "fields": [
+            "partner_id",
+            "subscription_id",
+            "type",
+            "sort_key",
+            "sort_ascending",
+            "market",
+            "global_service_id",
+            "shop_id",
+            "start_ts",
+            "business_role",
+            "status",
+            "category_id",
+            "expiring_days",
+            "reply_status",
+            "only_with_seller_review",
+            "category_id_list",
+            "offset",
+            "limit"
+          ],
+          "required": [
+            "market",
+            "offset",
+            "limit"
+          ]
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {
+          "business_role": 8
+        },
+        "descriptions": {
+          "subscription_id": "Authorization ID (string)",
+          "market": "Market abbreviation for the authorization record",
+          "global_service_id": "Partner App GlobalService ID, not an App Key",
+          "shop_id": "Shop ID",
+          "start_ts": "Inclusive lower bound for the authorization start time, in milliseconds.",
+          "offset": "Record offset starting at 1",
+          "limit": "Records per page",
+          "business_role": "ISV role, fixed at 8"
+        },
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [],
+          "injected": [
+            "business_role"
+          ]
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SearchSubscriptionListV3Response"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": "authorizationList",
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Read authorization records accessible to the current account.",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "Requires the current Partner account's permissions and OAuth admission for the target market."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "Return a list and total or the complete details of one record. An empty result applies only to the current filters.",
+            "Top-level status does not mean every child authorization is valid."
+          ]
+        },
+        "runtimeNote": "The pinned frontend and backend have been checked; live OAuth/TCC admission is unverified. Do not bypass a server denial."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-20",
+          "contract-source-19",
+          "contract-source-10",
+          "contract-source-22",
+          "contract-source-11",
+          "contract-source-12",
+          "contract-source-13",
+          "contract-source-14",
+          "contract-source-15",
+          "contract-source-16",
+          "contract-source-17",
+          "contract-source-18"
+        ],
+        "ownership": {
+          "source": "contract-source-13",
+          "fallback": null
+        },
+        "route": {
+          "handler": "SearchSubscriptionV3List",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-and-environment-verification",
+          "enum-business-mapping-review"
+        ]
+      }
+    },
+    {
+      "id": "GET:/api/v1/partner/subscription/get_detail_v3",
+      "command": [
+        "authorization",
+        "get"
+      ],
+      "description": "Get a complete authorization record",
+      "protocol": {
+        "interfaceType": "http",
+        "method": "GET",
+        "path": "/api/v1/partner/subscription/get_detail_v3",
+        "auth": "required",
+        "owner": "partner-center",
+        "runtimeAdapter": null,
+        "routing": {
+          "strategy": "target-market",
+          "discoveryApi": "common:region-domain",
+          "marketSchema": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_common_region_d_ts__CountryCode"
+          },
+          "marketFields": [
+            "market"
+          ],
+          "allowMissingMarket": false,
+          "source": "contract-source-12"
+        }
+      },
+      "input": {
+        "schema": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetSubscriptionDetailV3Request"
+        },
+        "query": {
+          "fields": [
+            "subscription_id",
+            "market"
+          ],
+          "required": [
+            "subscription_id",
+            "market"
+          ]
+        },
+        "body": {
+          "fields": [],
+          "required": []
+        },
+        "defaults": {},
+        "descriptions": {
+          "subscription_id": "Authorization ID (string)",
+          "market": "Market abbreviation for the authorization record"
+        },
+        "policies": {
+          "status": "unreviewed",
+          "hidden": [
+            "version"
+          ],
+          "sensitive": [],
+          "injected": []
+        }
+      },
+      "output": {
+        "schema": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetSubscriptionDetailV3Response"
+        },
+        "omitFields": []
+      },
+      "execution": {
+        "handler": "authorizationGet",
+        "risk": {
+          "level": "L1",
+          "effect": "read",
+          "requiresConfirmation": false,
+          "consequence": "Read authorization records accessible to the current account.",
+          "source": "docs/cli-design-standard.md"
+        },
+        "availability": {
+          "status": "available",
+          "reason": null
+        },
+        "prerequisites": {
+          "status": "unreviewed",
+          "items": [
+            "Requires the current Partner account's permissions and OAuth admission for the target market."
+          ]
+        },
+        "outcomes": {
+          "status": "verified",
+          "items": [
+            "Return a list and total or the complete details of one record. An empty result applies only to the current filters.",
+            "Top-level status does not mean every child authorization is valid."
+          ]
+        },
+        "runtimeNote": "The pinned frontend and backend have been checked; live OAuth/TCC admission is unverified. Do not bypass a server denial."
+      },
+      "compatibility": [],
+      "provenance": {
+        "sources": [
+          "contract-source-20",
+          "contract-source-19",
+          "contract-source-10",
+          "contract-source-22",
+          "contract-source-11",
+          "contract-source-12",
+          "contract-source-13",
+          "contract-source-14",
+          "contract-source-15",
+          "contract-source-16",
+          "contract-source-17",
+          "contract-source-18"
+        ],
+        "ownership": {
+          "source": "contract-source-13",
+          "fallback": null
+        },
+        "route": {
+          "handler": "GetSubscriptionV3Detail",
+          "idlAgreement": true
+        }
+      },
+      "completeness": {
+        "status": "incomplete",
+        "gaps": [
+          "runtime-oauth-allowlist-and-environment-verification",
+          "enum-business-mapping-review"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "developer__open_serv_ListAPIInfosRequest": {
+      "properties": {
+        "app_key": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "pkg_id": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "int32"
+        }
+      },
+      "required": [
+        "pkg_id"
+      ],
+      "type": "object",
+      "x-source": "contract-source-3"
+    },
+    "developer__open_serv_ListAPIInfosResponse": {
+      "properties": {
+        "api_list": {
+          "items": {
+            "$ref": "#/$defs/developer__operation_open_APIInfo"
+          },
+          "type": "array",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "message"
+        },
+        "code": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "int32"
+        },
+        "message": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "total": {
+          "type": "integer",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "int32"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "total"
+      ],
+      "type": "object",
+      "x-source": "contract-source-3"
+    },
+    "developer__operation_open_APIAuthType": {
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "type": "integer",
+      "x-source": "contract-source-4",
+      "x-protocol-enum": [
+        {
+          "symbol": "API_Auth_Type_Unknown",
+          "value": 0,
+          "description": "Unknown API authorization type"
+        },
+        {
+          "symbol": "API_Auth_Type_Seller_Auth",
+          "value": 1,
+          "description": "Seller authorization"
+        },
+        {
+          "symbol": "API_Auth_Type_Creator_Auth",
+          "value": 2,
+          "description": "Creator authorization"
+        },
+        {
+          "symbol": "API_Auth_Type_Unset_Auth",
+          "value": 3,
+          "description": "No seller/creator authorization required"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-4",
+        "contract-source-8"
+      ],
+      "description": "Protocol values for APIAuthType; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__operation_open_APIConfigVersion": {
+      "enum": [
+        1,
+        2
+      ],
+      "type": "integer",
+      "x-source": "contract-source-4",
+      "x-protocol-enum": [
+        {
+          "symbol": "LEGACY",
+          "value": 1,
+          "description": "Legacy API configuration"
+        },
+        {
+          "symbol": "NEW",
+          "value": 2,
+          "description": "New API configuration"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-4",
+        "contract-source-8"
+      ],
+      "description": "Protocol values for APIConfigVersion; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "developer__operation_open_APIInfo": {
+      "properties": {
+        "api_config_version": {
+          "$ref": "#/$defs/developer__operation_open_APIConfigVersion",
+          "x-binding": {},
+          "x-description-status": "protocol-documented",
+          "x-proto-type": "enum",
+          "description": "Protocol values for APIConfigVersion; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-sources": [
+            "contract-source-4"
+          ]
+        },
+        "api_description": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "api_name": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "auth_type": {
+          "$ref": "#/$defs/developer__operation_open_APIAuthType",
+          "x-binding": {},
+          "x-description-status": "protocol-documented",
+          "x-proto-type": "enum",
+          "description": "Protocol values for APIAuthType; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-sources": [
+            "contract-source-4",
+            "contract-source-7"
+          ]
+        },
+        "document_id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "source-comment",
+          "x-proto-type": "string",
+          "description": "Source comment: docor_id",
+          "x-description-sources": [
+            "contract-source-4"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        },
+        "method": {
+          "$ref": "#/$defs/developer__operation_open_APIMethod",
+          "x-binding": {},
+          "x-description-status": "protocol-documented",
+          "x-proto-type": "enum",
+          "description": "Protocol values for APIMethod; the applicable business conditions have not yet been jointly reviewed.",
+          "x-description-sources": [
+            "contract-source-4"
+          ]
+        },
+        "path": {
+          "type": "string",
+          "x-binding": {},
+          "x-description-status": "unreviewed",
+          "x-proto-type": "string"
+        }
+      },
+      "type": "object",
+      "x-source": "contract-source-4"
+    },
+    "developer__operation_open_APIMethod": {
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "type": "integer",
+      "x-source": "contract-source-4",
+      "x-protocol-enum": [
+        {
+          "symbol": "API_METHOD_Unknown",
+          "value": 0,
+          "description": "Unknown HTTP method"
+        },
+        {
+          "symbol": "API_METHOD_POST",
+          "value": 1,
+          "description": "POST"
+        },
+        {
+          "symbol": "API_METHOD_GET",
+          "value": 2,
+          "description": "GET"
+        },
+        {
+          "symbol": "API_METHOD_PUT",
+          "value": 3,
+          "description": "PUT"
+        },
+        {
+          "symbol": "API_METHOD_DELETE",
+          "value": 4,
+          "description": "DELETE"
+        }
+      ],
+      "x-business-mapping-status": "documented",
+      "x-business-mapping-sources": [
+        "contract-source-4",
+        "contract-source-8"
+      ],
+      "description": "Protocol values for APIMethod; the applicable business conditions have not yet been jointly reviewed."
+    },
+    "authorization__apps_partner_center_src_api_common_region_d_ts__CountryCode": {
+      "x-source": "contract-source-9",
+      "type": "integer",
+      "enum": [
+        0,
+        4,
+        8,
+        10,
+        12,
+        16,
+        20,
+        24,
+        28,
+        31,
+        32,
+        36,
+        40,
+        44,
+        48,
+        50,
+        51,
+        52,
+        56,
+        60,
+        64,
+        68,
+        70,
+        72,
+        74,
+        76,
+        84,
+        86,
+        90,
+        92,
+        96,
+        100,
+        104,
+        108,
+        112,
+        116,
+        120,
+        124,
+        132,
+        136,
+        140,
+        144,
+        148,
+        152,
+        156,
+        158,
+        162,
+        166,
+        170,
+        174,
+        175,
+        178,
+        180,
+        184,
+        188,
+        191,
+        192,
+        196,
+        203,
+        204,
+        208,
+        212,
+        214,
+        218,
+        222,
+        226,
+        231,
+        232,
+        233,
+        234,
+        238,
+        239,
+        242,
+        246,
+        248,
+        250,
+        254,
+        258,
+        260,
+        262,
+        266,
+        268,
+        270,
+        275,
+        276,
+        288,
+        292,
+        296,
+        300,
+        304,
+        308,
+        312,
+        316,
+        320,
+        324,
+        328,
+        332,
+        334,
+        336,
+        340,
+        344,
+        348,
+        352,
+        356,
+        360,
+        364,
+        368,
+        372,
+        376,
+        380,
+        384,
+        388,
+        392,
+        398,
+        400,
+        404,
+        408,
+        410,
+        414,
+        417,
+        418,
+        422,
+        426,
+        428,
+        430,
+        434,
+        438,
+        440,
+        442,
+        446,
+        450,
+        454,
+        458,
+        462,
+        466,
+        470,
+        474,
+        478,
+        480,
+        484,
+        492,
+        496,
+        498,
+        499,
+        500,
+        504,
+        508,
+        512,
+        516,
+        520,
+        524,
+        528,
+        531,
+        533,
+        534,
+        535,
+        540,
+        548,
+        554,
+        558,
+        562,
+        566,
+        570,
+        574,
+        578,
+        580,
+        581,
+        583,
+        584,
+        585,
+        586,
+        591,
+        598,
+        600,
+        604,
+        608,
+        612,
+        616,
+        620,
+        624,
+        626,
+        630,
+        634,
+        638,
+        642,
+        643,
+        646,
+        652,
+        654,
+        659,
+        660,
+        662,
+        663,
+        666,
+        670,
+        674,
+        678,
+        682,
+        686,
+        688,
+        690,
+        694,
+        702,
+        703,
+        704,
+        705,
+        706,
+        710,
+        716,
+        724,
+        728,
+        729,
+        732,
+        740,
+        744,
+        748,
+        752,
+        756,
+        760,
+        762,
+        764,
+        768,
+        772,
+        776,
+        780,
+        784,
+        788,
+        792,
+        795,
+        796,
+        798,
+        800,
+        804,
+        807,
+        818,
+        826,
+        831,
+        832,
+        833,
+        834,
+        840,
+        850,
+        854,
+        858,
+        860,
+        862,
+        876,
+        882,
+        887,
+        894
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "UNKNOWN",
+          "value": 0
+        },
+        {
+          "symbol": "AF",
+          "value": 4
+        },
+        {
+          "symbol": "AL",
+          "value": 8
+        },
+        {
+          "symbol": "AQ",
+          "value": 10
+        },
+        {
+          "symbol": "DZ",
+          "value": 12
+        },
+        {
+          "symbol": "AS",
+          "value": 16
+        },
+        {
+          "symbol": "AD",
+          "value": 20
+        },
+        {
+          "symbol": "AO",
+          "value": 24
+        },
+        {
+          "symbol": "AG",
+          "value": 28
+        },
+        {
+          "symbol": "AZ",
+          "value": 31
+        },
+        {
+          "symbol": "AR",
+          "value": 32
+        },
+        {
+          "symbol": "AU",
+          "value": 36
+        },
+        {
+          "symbol": "AT",
+          "value": 40
+        },
+        {
+          "symbol": "BS",
+          "value": 44
+        },
+        {
+          "symbol": "BH",
+          "value": 48
+        },
+        {
+          "symbol": "BD",
+          "value": 50
+        },
+        {
+          "symbol": "AM",
+          "value": 51
+        },
+        {
+          "symbol": "BB",
+          "value": 52
+        },
+        {
+          "symbol": "BE",
+          "value": 56
+        },
+        {
+          "symbol": "BM",
+          "value": 60
+        },
+        {
+          "symbol": "BT",
+          "value": 64
+        },
+        {
+          "symbol": "BO",
+          "value": 68
+        },
+        {
+          "symbol": "BA",
+          "value": 70
+        },
+        {
+          "symbol": "BW",
+          "value": 72
+        },
+        {
+          "symbol": "BV",
+          "value": 74
+        },
+        {
+          "symbol": "BR",
+          "value": 76
+        },
+        {
+          "symbol": "BZ",
+          "value": 84
+        },
+        {
+          "symbol": "IO",
+          "value": 86
+        },
+        {
+          "symbol": "SB",
+          "value": 90
+        },
+        {
+          "symbol": "VG",
+          "value": 92
+        },
+        {
+          "symbol": "BN",
+          "value": 96
+        },
+        {
+          "symbol": "BG",
+          "value": 100
+        },
+        {
+          "symbol": "MM",
+          "value": 104
+        },
+        {
+          "symbol": "BI",
+          "value": 108
+        },
+        {
+          "symbol": "BY",
+          "value": 112
+        },
+        {
+          "symbol": "KH",
+          "value": 116
+        },
+        {
+          "symbol": "CM",
+          "value": 120
+        },
+        {
+          "symbol": "CA",
+          "value": 124
+        },
+        {
+          "symbol": "CV",
+          "value": 132
+        },
+        {
+          "symbol": "KY",
+          "value": 136
+        },
+        {
+          "symbol": "CF",
+          "value": 140
+        },
+        {
+          "symbol": "LK",
+          "value": 144
+        },
+        {
+          "symbol": "TD",
+          "value": 148
+        },
+        {
+          "symbol": "CL",
+          "value": 152
+        },
+        {
+          "symbol": "CN",
+          "value": 156
+        },
+        {
+          "symbol": "TW",
+          "value": 158
+        },
+        {
+          "symbol": "CX",
+          "value": 162
+        },
+        {
+          "symbol": "CC",
+          "value": 166
+        },
+        {
+          "symbol": "CO",
+          "value": 170
+        },
+        {
+          "symbol": "KM",
+          "value": 174
+        },
+        {
+          "symbol": "YT",
+          "value": 175
+        },
+        {
+          "symbol": "CG",
+          "value": 178
+        },
+        {
+          "symbol": "CD",
+          "value": 180
+        },
+        {
+          "symbol": "CK",
+          "value": 184
+        },
+        {
+          "symbol": "CR",
+          "value": 188
+        },
+        {
+          "symbol": "HR",
+          "value": 191
+        },
+        {
+          "symbol": "CU",
+          "value": 192
+        },
+        {
+          "symbol": "CY",
+          "value": 196
+        },
+        {
+          "symbol": "CZ",
+          "value": 203
+        },
+        {
+          "symbol": "BJ",
+          "value": 204
+        },
+        {
+          "symbol": "DK",
+          "value": 208
+        },
+        {
+          "symbol": "DM",
+          "value": 212
+        },
+        {
+          "symbol": "DO",
+          "value": 214
+        },
+        {
+          "symbol": "EC",
+          "value": 218
+        },
+        {
+          "symbol": "SV",
+          "value": 222
+        },
+        {
+          "symbol": "GQ",
+          "value": 226
+        },
+        {
+          "symbol": "ET",
+          "value": 231
+        },
+        {
+          "symbol": "ER",
+          "value": 232
+        },
+        {
+          "symbol": "EE",
+          "value": 233
+        },
+        {
+          "symbol": "FO",
+          "value": 234
+        },
+        {
+          "symbol": "FK",
+          "value": 238
+        },
+        {
+          "symbol": "GS",
+          "value": 239
+        },
+        {
+          "symbol": "FJ",
+          "value": 242
+        },
+        {
+          "symbol": "FI",
+          "value": 246
+        },
+        {
+          "symbol": "AX",
+          "value": 248
+        },
+        {
+          "symbol": "FR",
+          "value": 250
+        },
+        {
+          "symbol": "GF",
+          "value": 254
+        },
+        {
+          "symbol": "PF",
+          "value": 258
+        },
+        {
+          "symbol": "TF",
+          "value": 260
+        },
+        {
+          "symbol": "DJ",
+          "value": 262
+        },
+        {
+          "symbol": "GA",
+          "value": 266
+        },
+        {
+          "symbol": "GE",
+          "value": 268
+        },
+        {
+          "symbol": "GM",
+          "value": 270
+        },
+        {
+          "symbol": "PS",
+          "value": 275
+        },
+        {
+          "symbol": "DE",
+          "value": 276
+        },
+        {
+          "symbol": "GH",
+          "value": 288
+        },
+        {
+          "symbol": "GI",
+          "value": 292
+        },
+        {
+          "symbol": "KI",
+          "value": 296
+        },
+        {
+          "symbol": "GR",
+          "value": 300
+        },
+        {
+          "symbol": "GL",
+          "value": 304
+        },
+        {
+          "symbol": "GD",
+          "value": 308
+        },
+        {
+          "symbol": "GP",
+          "value": 312
+        },
+        {
+          "symbol": "GU",
+          "value": 316
+        },
+        {
+          "symbol": "GT",
+          "value": 320
+        },
+        {
+          "symbol": "GN",
+          "value": 324
+        },
+        {
+          "symbol": "GY",
+          "value": 328
+        },
+        {
+          "symbol": "HT",
+          "value": 332
+        },
+        {
+          "symbol": "HM",
+          "value": 334
+        },
+        {
+          "symbol": "VA",
+          "value": 336
+        },
+        {
+          "symbol": "HN",
+          "value": 340
+        },
+        {
+          "symbol": "HK",
+          "value": 344
+        },
+        {
+          "symbol": "HU",
+          "value": 348
+        },
+        {
+          "symbol": "IS",
+          "value": 352
+        },
+        {
+          "symbol": "IN",
+          "value": 356
+        },
+        {
+          "symbol": "ID",
+          "value": 360
+        },
+        {
+          "symbol": "IR",
+          "value": 364
+        },
+        {
+          "symbol": "IQ",
+          "value": 368
+        },
+        {
+          "symbol": "IE",
+          "value": 372
+        },
+        {
+          "symbol": "IL",
+          "value": 376
+        },
+        {
+          "symbol": "IT",
+          "value": 380
+        },
+        {
+          "symbol": "CI",
+          "value": 384
+        },
+        {
+          "symbol": "JM",
+          "value": 388
+        },
+        {
+          "symbol": "JP",
+          "value": 392
+        },
+        {
+          "symbol": "KZ",
+          "value": 398
+        },
+        {
+          "symbol": "JO",
+          "value": 400
+        },
+        {
+          "symbol": "KE",
+          "value": 404
+        },
+        {
+          "symbol": "KP",
+          "value": 408
+        },
+        {
+          "symbol": "KR",
+          "value": 410
+        },
+        {
+          "symbol": "KW",
+          "value": 414
+        },
+        {
+          "symbol": "KG",
+          "value": 417
+        },
+        {
+          "symbol": "LA",
+          "value": 418
+        },
+        {
+          "symbol": "LB",
+          "value": 422
+        },
+        {
+          "symbol": "LS",
+          "value": 426
+        },
+        {
+          "symbol": "LV",
+          "value": 428
+        },
+        {
+          "symbol": "LR",
+          "value": 430
+        },
+        {
+          "symbol": "LY",
+          "value": 434
+        },
+        {
+          "symbol": "LI",
+          "value": 438
+        },
+        {
+          "symbol": "LT",
+          "value": 440
+        },
+        {
+          "symbol": "LU",
+          "value": 442
+        },
+        {
+          "symbol": "MO",
+          "value": 446
+        },
+        {
+          "symbol": "MG",
+          "value": 450
+        },
+        {
+          "symbol": "MW",
+          "value": 454
+        },
+        {
+          "symbol": "MY",
+          "value": 458
+        },
+        {
+          "symbol": "MV",
+          "value": 462
+        },
+        {
+          "symbol": "ML",
+          "value": 466
+        },
+        {
+          "symbol": "MT",
+          "value": 470
+        },
+        {
+          "symbol": "MQ",
+          "value": 474
+        },
+        {
+          "symbol": "MR",
+          "value": 478
+        },
+        {
+          "symbol": "MU",
+          "value": 480
+        },
+        {
+          "symbol": "MX",
+          "value": 484
+        },
+        {
+          "symbol": "MC",
+          "value": 492
+        },
+        {
+          "symbol": "MN",
+          "value": 496
+        },
+        {
+          "symbol": "MD",
+          "value": 498
+        },
+        {
+          "symbol": "ME",
+          "value": 499
+        },
+        {
+          "symbol": "MS",
+          "value": 500
+        },
+        {
+          "symbol": "MA",
+          "value": 504
+        },
+        {
+          "symbol": "MZ",
+          "value": 508
+        },
+        {
+          "symbol": "OM",
+          "value": 512
+        },
+        {
+          "symbol": "NA",
+          "value": 516
+        },
+        {
+          "symbol": "NR",
+          "value": 520
+        },
+        {
+          "symbol": "NP",
+          "value": 524
+        },
+        {
+          "symbol": "NL",
+          "value": 528
+        },
+        {
+          "symbol": "CW",
+          "value": 531
+        },
+        {
+          "symbol": "AW",
+          "value": 533
+        },
+        {
+          "symbol": "SX",
+          "value": 534
+        },
+        {
+          "symbol": "BQ",
+          "value": 535
+        },
+        {
+          "symbol": "NC",
+          "value": 540
+        },
+        {
+          "symbol": "VU",
+          "value": 548
+        },
+        {
+          "symbol": "NZ",
+          "value": 554
+        },
+        {
+          "symbol": "NI",
+          "value": 558
+        },
+        {
+          "symbol": "NE",
+          "value": 562
+        },
+        {
+          "symbol": "NG",
+          "value": 566
+        },
+        {
+          "symbol": "NU",
+          "value": 570
+        },
+        {
+          "symbol": "NF",
+          "value": 574
+        },
+        {
+          "symbol": "NO",
+          "value": 578
+        },
+        {
+          "symbol": "MP",
+          "value": 580
+        },
+        {
+          "symbol": "UM",
+          "value": 581
+        },
+        {
+          "symbol": "FM",
+          "value": 583
+        },
+        {
+          "symbol": "MH",
+          "value": 584
+        },
+        {
+          "symbol": "PW",
+          "value": 585
+        },
+        {
+          "symbol": "PK",
+          "value": 586
+        },
+        {
+          "symbol": "PA",
+          "value": 591
+        },
+        {
+          "symbol": "PG",
+          "value": 598
+        },
+        {
+          "symbol": "PY",
+          "value": 600
+        },
+        {
+          "symbol": "PE",
+          "value": 604
+        },
+        {
+          "symbol": "PH",
+          "value": 608
+        },
+        {
+          "symbol": "PN",
+          "value": 612
+        },
+        {
+          "symbol": "PL",
+          "value": 616
+        },
+        {
+          "symbol": "PT",
+          "value": 620
+        },
+        {
+          "symbol": "GW",
+          "value": 624
+        },
+        {
+          "symbol": "TL",
+          "value": 626
+        },
+        {
+          "symbol": "PR",
+          "value": 630
+        },
+        {
+          "symbol": "QA",
+          "value": 634
+        },
+        {
+          "symbol": "RE",
+          "value": 638
+        },
+        {
+          "symbol": "RO",
+          "value": 642
+        },
+        {
+          "symbol": "RU",
+          "value": 643
+        },
+        {
+          "symbol": "RW",
+          "value": 646
+        },
+        {
+          "symbol": "BL",
+          "value": 652
+        },
+        {
+          "symbol": "SH",
+          "value": 654
+        },
+        {
+          "symbol": "KN",
+          "value": 659
+        },
+        {
+          "symbol": "AI",
+          "value": 660
+        },
+        {
+          "symbol": "LC",
+          "value": 662
+        },
+        {
+          "symbol": "MF",
+          "value": 663
+        },
+        {
+          "symbol": "PM",
+          "value": 666
+        },
+        {
+          "symbol": "VC",
+          "value": 670
+        },
+        {
+          "symbol": "SM",
+          "value": 674
+        },
+        {
+          "symbol": "ST",
+          "value": 678
+        },
+        {
+          "symbol": "SA",
+          "value": 682
+        },
+        {
+          "symbol": "SN",
+          "value": 686
+        },
+        {
+          "symbol": "RS",
+          "value": 688
+        },
+        {
+          "symbol": "SC",
+          "value": 690
+        },
+        {
+          "symbol": "SL",
+          "value": 694
+        },
+        {
+          "symbol": "SG",
+          "value": 702
+        },
+        {
+          "symbol": "SK",
+          "value": 703
+        },
+        {
+          "symbol": "VN",
+          "value": 704
+        },
+        {
+          "symbol": "SI",
+          "value": 705
+        },
+        {
+          "symbol": "SO",
+          "value": 706
+        },
+        {
+          "symbol": "ZA",
+          "value": 710
+        },
+        {
+          "symbol": "ZW",
+          "value": 716
+        },
+        {
+          "symbol": "ES",
+          "value": 724
+        },
+        {
+          "symbol": "SS",
+          "value": 728
+        },
+        {
+          "symbol": "SD",
+          "value": 729
+        },
+        {
+          "symbol": "EH",
+          "value": 732
+        },
+        {
+          "symbol": "SR",
+          "value": 740
+        },
+        {
+          "symbol": "SJ",
+          "value": 744
+        },
+        {
+          "symbol": "SZ",
+          "value": 748
+        },
+        {
+          "symbol": "SE",
+          "value": 752
+        },
+        {
+          "symbol": "CH",
+          "value": 756
+        },
+        {
+          "symbol": "SY",
+          "value": 760
+        },
+        {
+          "symbol": "TJ",
+          "value": 762
+        },
+        {
+          "symbol": "TH",
+          "value": 764
+        },
+        {
+          "symbol": "TG",
+          "value": 768
+        },
+        {
+          "symbol": "TK",
+          "value": 772
+        },
+        {
+          "symbol": "TO",
+          "value": 776
+        },
+        {
+          "symbol": "TT",
+          "value": 780
+        },
+        {
+          "symbol": "AE",
+          "value": 784
+        },
+        {
+          "symbol": "TN",
+          "value": 788
+        },
+        {
+          "symbol": "TR",
+          "value": 792
+        },
+        {
+          "symbol": "TM",
+          "value": 795
+        },
+        {
+          "symbol": "TC",
+          "value": 796
+        },
+        {
+          "symbol": "TV",
+          "value": 798
+        },
+        {
+          "symbol": "UG",
+          "value": 800
+        },
+        {
+          "symbol": "UA",
+          "value": 804
+        },
+        {
+          "symbol": "MK",
+          "value": 807
+        },
+        {
+          "symbol": "EG",
+          "value": 818
+        },
+        {
+          "symbol": "GB",
+          "value": 826
+        },
+        {
+          "symbol": "GG",
+          "value": 831
+        },
+        {
+          "symbol": "JE",
+          "value": 832
+        },
+        {
+          "symbol": "IM",
+          "value": 833
+        },
+        {
+          "symbol": "TZ",
+          "value": 834
+        },
+        {
+          "symbol": "US",
+          "value": 840
+        },
+        {
+          "symbol": "VI",
+          "value": 850
+        },
+        {
+          "symbol": "BF",
+          "value": 854
+        },
+        {
+          "symbol": "UY",
+          "value": 858
+        },
+        {
+          "symbol": "UZ",
+          "value": 860
+        },
+        {
+          "symbol": "VE",
+          "value": 862
+        },
+        {
+          "symbol": "WF",
+          "value": 876
+        },
+        {
+          "symbol": "WS",
+          "value": 882
+        },
+        {
+          "symbol": "YE",
+          "value": 887
+        },
+        {
+          "symbol": "ZM",
+          "value": 894
+        }
+      ]
+    },
+    "authorization__Market": {
+      "type": "string",
+      "enum": [
+        "AF",
+        "AL",
+        "AQ",
+        "DZ",
+        "AS",
+        "AD",
+        "AO",
+        "AG",
+        "AZ",
+        "AR",
+        "AU",
+        "AT",
+        "BS",
+        "BH",
+        "BD",
+        "AM",
+        "BB",
+        "BE",
+        "BM",
+        "BT",
+        "BO",
+        "BA",
+        "BW",
+        "BV",
+        "BR",
+        "BZ",
+        "IO",
+        "SB",
+        "VG",
+        "BN",
+        "BG",
+        "MM",
+        "BI",
+        "BY",
+        "KH",
+        "CM",
+        "CA",
+        "CV",
+        "KY",
+        "CF",
+        "LK",
+        "TD",
+        "CL",
+        "CN",
+        "TW",
+        "CX",
+        "CC",
+        "CO",
+        "KM",
+        "YT",
+        "CG",
+        "CD",
+        "CK",
+        "CR",
+        "HR",
+        "CU",
+        "CY",
+        "CZ",
+        "BJ",
+        "DK",
+        "DM",
+        "DO",
+        "EC",
+        "SV",
+        "GQ",
+        "ET",
+        "ER",
+        "EE",
+        "FO",
+        "FK",
+        "GS",
+        "FJ",
+        "FI",
+        "AX",
+        "FR",
+        "GF",
+        "PF",
+        "TF",
+        "DJ",
+        "GA",
+        "GE",
+        "GM",
+        "PS",
+        "DE",
+        "GH",
+        "GI",
+        "KI",
+        "GR",
+        "GL",
+        "GD",
+        "GP",
+        "GU",
+        "GT",
+        "GN",
+        "GY",
+        "HT",
+        "HM",
+        "VA",
+        "HN",
+        "HK",
+        "HU",
+        "IS",
+        "IN",
+        "ID",
+        "IR",
+        "IQ",
+        "IE",
+        "IL",
+        "IT",
+        "CI",
+        "JM",
+        "JP",
+        "KZ",
+        "JO",
+        "KE",
+        "KP",
+        "KR",
+        "KW",
+        "KG",
+        "LA",
+        "LB",
+        "LS",
+        "LV",
+        "LR",
+        "LY",
+        "LI",
+        "LT",
+        "LU",
+        "MO",
+        "MG",
+        "MW",
+        "MY",
+        "MV",
+        "ML",
+        "MT",
+        "MQ",
+        "MR",
+        "MU",
+        "MX",
+        "MC",
+        "MN",
+        "MD",
+        "ME",
+        "MS",
+        "MA",
+        "MZ",
+        "OM",
+        "NA",
+        "NR",
+        "NP",
+        "NL",
+        "CW",
+        "AW",
+        "SX",
+        "BQ",
+        "NC",
+        "VU",
+        "NZ",
+        "NI",
+        "NE",
+        "NG",
+        "NU",
+        "NF",
+        "NO",
+        "MP",
+        "UM",
+        "FM",
+        "MH",
+        "PW",
+        "PK",
+        "PA",
+        "PG",
+        "PY",
+        "PE",
+        "PH",
+        "PN",
+        "PL",
+        "PT",
+        "GW",
+        "TL",
+        "PR",
+        "QA",
+        "RE",
+        "RO",
+        "RU",
+        "RW",
+        "BL",
+        "SH",
+        "KN",
+        "AI",
+        "LC",
+        "MF",
+        "PM",
+        "VC",
+        "SM",
+        "ST",
+        "SA",
+        "SN",
+        "RS",
+        "SC",
+        "SL",
+        "SG",
+        "SK",
+        "VN",
+        "SI",
+        "SO",
+        "ZA",
+        "ZW",
+        "ES",
+        "SS",
+        "SD",
+        "EH",
+        "SR",
+        "SJ",
+        "SZ",
+        "SE",
+        "CH",
+        "SY",
+        "TJ",
+        "TH",
+        "TG",
+        "TK",
+        "TO",
+        "TT",
+        "AE",
+        "TN",
+        "TR",
+        "TM",
+        "TC",
+        "TV",
+        "UG",
+        "UA",
+        "MK",
+        "EG",
+        "GB",
+        "GG",
+        "JE",
+        "IM",
+        "TZ",
+        "US",
+        "VI",
+        "BF",
+        "UY",
+        "UZ",
+        "VE",
+        "WF",
+        "WS",
+        "YE",
+        "ZM"
+      ],
+      "x-business-mapping-status": "documented",
+      "x-source": "contract-source-9",
+      "description": "The subscription API's market is a country abbreviation, converted only from the pinned CountryCode enum."
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SearchSubscriptionListV3Request": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "partner_id": {
+          "type": "string"
+        },
+        "subscription_id": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SearchType"
+        },
+        "sort_key": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SortKey"
+        },
+        "sort_ascending": {
+          "type": "boolean"
+        },
+        "market": {
+          "$ref": "#/$defs/authorization__Market"
+        },
+        "global_service_id": {
+          "type": "string"
+        },
+        "shop_id": {
+          "type": "string"
+        },
+        "start_ts": {
+          "type": "number"
+        },
+        "business_role": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessRole"
+        },
+        "status": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubscriptionStatus"
+        },
+        "category_id": {
+          "type": "string"
+        },
+        "expiring_days": {
+          "type": "number"
+        },
+        "reply_status": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ReviewReplyStatus"
+        },
+        "only_with_seller_review": {
+          "type": "boolean"
+        },
+        "category_id_list": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "offset": {
+          "type": "number"
+        },
+        "limit": {
+          "type": "number"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "market",
+        "offset",
+        "limit"
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SearchType": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "TT_UID",
+          "value": 1
+        },
+        {
+          "symbol": "KEYWORD",
+          "value": 2
+        },
+        {
+          "symbol": "SUBSCRIPTION_ID",
+          "value": 3
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SortKey": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "NONE",
+          "value": 1
+        },
+        {
+          "symbol": "SUBSCRIPTION_START_TIME",
+          "value": 2
+        },
+        {
+          "symbol": "SUBSCRIPTION_END_TIME",
+          "value": 3
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessRole": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        6,
+        7,
+        8
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "TSP_ROLE",
+          "value": 1
+        },
+        {
+          "symbol": "MCN_ROLE",
+          "value": 2
+        },
+        {
+          "symbol": "TALENT_SCOUT_ROLE",
+          "value": 6
+        },
+        {
+          "symbol": "AFFILIATE_PARTNER_ROLE",
+          "value": 7
+        },
+        {
+          "symbol": "ISV_ROLE",
+          "value": 8
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubscriptionStatus": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "DRAFT",
+          "value": 1
+        },
+        {
+          "symbol": "CREATED",
+          "value": 2
+        },
+        {
+          "symbol": "COMPLETED",
+          "value": 3
+        },
+        {
+          "symbol": "CANCELLED",
+          "value": 4
+        },
+        {
+          "symbol": "CLOSED_BY_PLATFORM",
+          "value": 5
+        },
+        {
+          "symbol": "PARTIALLY_CLOSED_BY_PLATFORM",
+          "value": 6
+        },
+        {
+          "symbol": "PENDING",
+          "value": 7
+        },
+        {
+          "symbol": "COMPLETE_PENDING",
+          "value": 8
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ReviewReplyStatus": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "REPLY_STATUS_ALL",
+          "value": 0
+        },
+        {
+          "symbol": "ISV_REPLIED",
+          "value": 1
+        },
+        {
+          "symbol": "ISV_NOT_REPLIED",
+          "value": 2
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SearchSubscriptionListV3Response": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SearchSubscriptionListV2Data"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SearchSubscriptionListV2Data": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "subscription_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubscriptionInfoV2"
+          }
+        },
+        "total": {
+          "type": "number"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubscriptionInfoV2": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "global_seller_id": {
+          "type": "string"
+        },
+        "global_seller_name": {
+          "type": "string"
+        },
+        "shop_id": {
+          "type": "string"
+        },
+        "shop_name": {
+          "type": "string"
+        },
+        "partner_id": {
+          "type": "string"
+        },
+        "partner_name": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "service_name": {
+          "type": "string"
+        },
+        "service_logo": {
+          "type": "string"
+        },
+        "item_id": {
+          "type": "string"
+        },
+        "global_service_id": {
+          "type": "string"
+        },
+        "subscription_start_time": {
+          "type": "number"
+        },
+        "subscription_duration_time": {
+          "type": "number"
+        },
+        "subscription_end_time": {
+          "type": "number"
+        },
+        "status": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubscriptionStatus"
+        },
+        "shop_logo": {
+          "type": "string"
+        },
+        "authorize_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AuthorizationType"
+          }
+        },
+        "uid_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__UidInfo"
+          }
+        },
+        "order": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__OrderInfo"
+        },
+        "business_role": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessRole"
+        },
+        "group_id": {
+          "type": "string"
+        },
+        "is_unlimited": {
+          "type": "boolean"
+        },
+        "is_extended": {
+          "type": "boolean"
+        },
+        "tsp_access_auth_info": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__TspAccessAuthInfo"
+        },
+        "contract_statistics_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ContractStatisticsByStatus"
+          }
+        },
+        "review_info": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ReviewInfo"
+        },
+        "support_ticket": {
+          "type": "boolean"
+        },
+        "fulfillment_entity_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FulfillmentEntity"
+          }
+        },
+        "latest_cancel_approval": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubscriptionCancelApproval"
+        },
+        "category_id": {
+          "type": "string"
+        },
+        "category_name": {
+          "type": "string"
+        },
+        "support_sign": {
+          "type": "boolean"
+        },
+        "full_sign_config": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FullSignConfig"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AuthorizationType": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        6,
+        4,
+        5
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "OFFICIAL_BIND",
+          "value": 1
+        },
+        {
+          "symbol": "SHOP_BIND",
+          "value": 2
+        },
+        {
+          "symbol": "CREATOR_BIND",
+          "value": 3
+        },
+        {
+          "symbol": "CREATOR_DATA_BIND",
+          "value": 6
+        },
+        {
+          "symbol": "SELLER_WITH_API",
+          "value": 4
+        },
+        {
+          "symbol": "CREATOR_WITH_API",
+          "value": 5
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__UidInfo": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__UidStatus"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__UidStatus": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "UID_BIND",
+          "value": 1
+        },
+        {
+          "symbol": "UID_UNBIND",
+          "value": 2
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__OrderInfo": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "order_id": {
+          "type": "string"
+        },
+        "order_time": {
+          "type": "number"
+        },
+        "order_status": {
+          "type": "number"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__TspAccessAuthInfo": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "access_status": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__TspAccessAuthStatus"
+        },
+        "access_auth_url": {
+          "type": "string"
+        },
+        "sc_login_url": {
+          "type": "string"
+        },
+        "live_url": {
+          "type": "string"
+        },
+        "video_url": {
+          "type": "string"
+        },
+        "message_center_url": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__TspAccessAuthStatus": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "TspAccessAuthStatus_NotShopOperation",
+          "value": 1
+        },
+        {
+          "symbol": "TspAccessAuthStatus_NeedAuthorize",
+          "value": 2
+        },
+        {
+          "symbol": "TspAccessAuthStatus_Authorized",
+          "value": 3
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ContractStatisticsByStatus": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SvcMarketContractStatus"
+        },
+        "count": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "status",
+        "count"
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SvcMarketContractStatus": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        3,
+        7,
+        8
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "CONTRACT_PENDING_REVIEW",
+          "value": 1
+        },
+        {
+          "symbol": "CONTRACT_APPROVED",
+          "value": 3
+        },
+        {
+          "symbol": "CONTRACT_REJECTED",
+          "value": 7
+        },
+        {
+          "symbol": "CONTRACT_DELETED",
+          "value": 8
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ReviewInfo": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "review_id": {
+          "type": "string"
+        },
+        "score": {
+          "type": "number"
+        },
+        "content": {
+          "type": "string"
+        },
+        "global_service_id": {
+          "type": "string"
+        },
+        "local_service_id": {
+          "type": "string"
+        },
+        "subscription_id": {
+          "type": "string"
+        },
+        "seller_id": {
+          "type": "string"
+        },
+        "shop_id": {
+          "type": "string"
+        },
+        "partner_id": {
+          "type": "string"
+        },
+        "create_time": {
+          "type": "number"
+        },
+        "market": {
+          "type": "string"
+        },
+        "seller_type": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SellerType"
+        },
+        "first_review_id": {
+          "type": "string"
+        },
+        "reply_to_review_id": {
+          "type": "string"
+        },
+        "display_status": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ReviewDisplayStatus"
+        },
+        "review_type": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ReviewType"
+        },
+        "gne_status": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ReviewGNEStatus"
+        },
+        "risk_status": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ReviewRiskStatus"
+        },
+        "service_name": {
+          "type": "string"
+        },
+        "partner_name": {
+          "type": "string"
+        },
+        "has_isv_reply": {
+          "type": "boolean"
+        },
+        "isv_reply_count": {
+          "type": "number"
+        },
+        "latest_isv_reply_time": {
+          "type": "number"
+        },
+        "replies": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ReviewInfo"
+          }
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SellerType": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "CB",
+          "value": 1
+        },
+        {
+          "symbol": "L2L",
+          "value": 2
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ReviewDisplayStatus": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "INVISIBLE",
+          "value": 0
+        },
+        {
+          "symbol": "SELF_ONLY_VISIBLE",
+          "value": 1
+        },
+        {
+          "symbol": "PUBLIC_VISIBLE",
+          "value": 2
+        },
+        {
+          "symbol": "HIDDEN",
+          "value": 3
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ReviewType": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "SELLER_REVIEW_LEGACY",
+          "value": 0
+        },
+        {
+          "symbol": "SELLER_REVIEW",
+          "value": 1
+        },
+        {
+          "symbol": "ISV_REPLY",
+          "value": 2
+        },
+        {
+          "symbol": "SELLER_FOLLOWUP",
+          "value": 3
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ReviewGNEStatus": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "REVIEW_GNE_NOT_SUBMITTED",
+          "value": 0
+        },
+        {
+          "symbol": "REVIEW_GNE_PENDING",
+          "value": 1
+        },
+        {
+          "symbol": "REVIEW_GNE_APPROVED",
+          "value": 2
+        },
+        {
+          "symbol": "REVIEW_GNE_REJECTED",
+          "value": 3
+        },
+        {
+          "symbol": "REVIEW_GNE_WITHDRAWN",
+          "value": 4
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ReviewRiskStatus": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "REVIEW_RISK_NOT_SUBMITTED",
+          "value": 0
+        },
+        {
+          "symbol": "REVIEW_RISK_PENDING",
+          "value": 1
+        },
+        {
+          "symbol": "REVIEW_RISK_APPROVED",
+          "value": 2
+        },
+        {
+          "symbol": "REVIEW_RISK_REJECTED",
+          "value": 3
+        },
+        {
+          "symbol": "REVIEW_RISK_WITHDRAWN",
+          "value": 4
+        },
+        {
+          "symbol": "REVIEW_RISK_NEED_SUPPLEMENT",
+          "value": 5
+        },
+        {
+          "symbol": "REVIEW_RISK_PROCESSING",
+          "value": 6
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FulfillmentEntity": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "fulfillment_overview_id": {
+          "type": "string"
+        },
+        "fulfillment_entity_id": {
+          "type": "string"
+        },
+        "subscription_id": {
+          "type": "number"
+        },
+        "status": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FulfillmentEntityStatus"
+        },
+        "partner_id": {
+          "type": "string"
+        },
+        "shop_id": {
+          "type": "string"
+        },
+        "fulfillment_entity_type": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FulfillmentEntityType"
+        },
+        "create_time": {
+          "type": "number"
+        },
+        "update_time": {
+          "type": "number"
+        },
+        "market": {
+          "type": "string"
+        },
+        "remark": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FulfillmentEntityStatus": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "Unauthorized",
+          "value": 1
+        },
+        {
+          "symbol": "Authorized",
+          "value": 2
+        },
+        {
+          "symbol": "Pending",
+          "value": 3
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FulfillmentEntityType": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        11
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "Oauth",
+          "value": 1
+        },
+        {
+          "symbol": "TspAccess",
+          "value": 2
+        },
+        {
+          "symbol": "Ticket",
+          "value": 3
+        },
+        {
+          "symbol": "UIDAuth",
+          "value": 4
+        },
+        {
+          "symbol": "DataCompass",
+          "value": 5
+        },
+        {
+          "symbol": "ShopAuth",
+          "value": 6
+        },
+        {
+          "symbol": "ServiceReport",
+          "value": 11
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubscriptionCancelApproval": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "approval_id": {
+          "type": "string"
+        },
+        "subscription_id": {
+          "type": "string"
+        },
+        "operator_partner_id": {
+          "type": "string"
+        },
+        "reason": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubscriptionCancelApprovalReason"
+        },
+        "reason_detail": {
+          "type": "string"
+        },
+        "create_time": {
+          "type": "number"
+        },
+        "update_time": {
+          "type": "number"
+        },
+        "status": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubscriptionCancelApprovalStatus"
+        },
+        "market": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubscriptionCancelApprovalReason": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "SubscriptionCancelApprovalReason_SellerReason",
+          "value": 1
+        },
+        {
+          "symbol": "SubscriptionCancelApprovalReason_PartnerReason",
+          "value": 2
+        },
+        {
+          "symbol": "SubscriptionCancelApprovalReason_Others",
+          "value": 3
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubscriptionCancelApprovalStatus": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "SubscriptionCancelApprovalStatus_UnderReview",
+          "value": 1
+        },
+        {
+          "symbol": "SubscriptionCancelApprovalStatus_Approved",
+          "value": 2
+        },
+        {
+          "symbol": "SubscriptionCancelApprovalStatus_Reject",
+          "value": 3
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FullSignConfig": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "default_group_name": {
+          "type": "string"
+        },
+        "default_group_id": {
+          "type": "string"
+        },
+        "default_service_name": {
+          "type": "string"
+        },
+        "business_identity": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentity"
+        },
+        "identity_group_list": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentity": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "identity_id": {
+          "type": "string"
+        },
+        "type": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentityType"
+        },
+        "country": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "category_id": {
+          "type": "string"
+        },
+        "category_name": {
+          "type": "string"
+        },
+        "category_type": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__CategoryType"
+        },
+        "biz_role": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessRole"
+        },
+        "category_parent_name": {
+          "type": "string"
+        },
+        "category_parent_id": {
+          "type": "string"
+        },
+        "category_name_starling_key": {
+          "type": "string"
+        },
+        "entity_role": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityRole"
+        },
+        "category_parent_name_starling_key": {
+          "type": "string"
+        },
+        "category_description": {
+          "type": "string"
+        },
+        "category_description_starling_key": {
+          "type": "string"
+        },
+        "category_icon": {
+          "type": "string"
+        },
+        "category_icon_starling_key": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentityType": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "PUBLIC",
+          "value": 1
+        },
+        {
+          "symbol": "CUSTOM",
+          "value": 2
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__CategoryType": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        50
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "MCN",
+          "value": 1
+        },
+        {
+          "symbol": "SELF_DEVELOPED",
+          "value": 2
+        },
+        {
+          "symbol": "OTHERS",
+          "value": 50
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__EntityRole": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "ENTITY_AGENCY",
+          "value": 1
+        },
+        {
+          "symbol": "ENTITY_ISV",
+          "value": 2
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetSubscriptionDetailV3Request": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "market": {
+          "$ref": "#/$defs/authorization__Market"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "subscription_id",
+        "market"
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetSubscriptionDetailV3Response": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "number"
+        },
+        "message": {
+          "type": "string"
+        },
+        "data": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetSubscriptionDetailData"
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__GetSubscriptionDetailData": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "subscription_id": {
+          "type": "string"
+        },
+        "global_seller_id": {
+          "type": "string"
+        },
+        "global_seller_name": {
+          "type": "string"
+        },
+        "shop_id": {
+          "type": "string"
+        },
+        "shop_name": {
+          "type": "string"
+        },
+        "partner_id": {
+          "type": "string"
+        },
+        "partner_name": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "phone": {
+          "type": "string"
+        },
+        "item_id": {
+          "type": "string"
+        },
+        "global_service_id": {
+          "type": "string"
+        },
+        "service_name": {
+          "type": "string"
+        },
+        "service_logo": {
+          "type": "string"
+        },
+        "subscription_start_time": {
+          "type": "number"
+        },
+        "subscription_duration_time": {
+          "type": "number"
+        },
+        "subscription_end_time": {
+          "type": "number"
+        },
+        "status": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubscriptionStatus"
+        },
+        "shop_logo": {
+          "type": "string"
+        },
+        "business_role": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessRole"
+        },
+        "shop_code": {
+          "type": "string"
+        },
+        "group_id": {
+          "type": "string"
+        },
+        "orderInfo": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__OrderInfo"
+        },
+        "record_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubscriptionRecord"
+          }
+        },
+        "auth_detail": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AuthorizationDetail"
+          }
+        },
+        "is_unlimited": {
+          "type": "boolean"
+        },
+        "is_extended": {
+          "type": "boolean"
+        },
+        "review_info": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ReviewInfo"
+        },
+        "shop_bind": {
+          "type": "boolean"
+        },
+        "tsp_account_info_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AuthorizationAccount"
+          }
+        },
+        "ticket_support": {
+          "type": "boolean"
+        },
+        "access_authorization": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AccessAuthorization"
+        },
+        "data_compass_authorization": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__DataCompassAuthorization"
+        },
+        "latest_cancel_approval": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubscriptionCancelApproval"
+        },
+        "settlement_type": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_data_sign_d_ts__SignSettlementType"
+        },
+        "account_service_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_data_sign_d_ts__AccountServiceInfo"
+          }
+        },
+        "tsp_function_authorization": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__TspFunctionAuthorization"
+        },
+        "extra_data": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_data_sign_d_ts__SignExtraData"
+          }
+        },
+        "tsp_function_authorization_config": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__TspFunctionAuthorizationConfig"
+        },
+        "business_identity": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__BusinessIdentity"
+        },
+        "full_sign_config": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__FullSignConfig"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__SubscriptionRecord": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__OperationType"
+        },
+        "operation_content": {
+          "type": "string"
+        },
+        "operator": {
+          "type": "string"
+        },
+        "operation_time": {
+          "type": "number"
+        },
+        "extend_info": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ExtendInfo"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__OperationType": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "CLIENT_SUBSCRIPTION",
+          "value": 1
+        },
+        {
+          "symbol": "CLIENT_UNSUBSCRIPTION",
+          "value": 2
+        },
+        {
+          "symbol": "SERVICE_COMPLETION",
+          "value": 3
+        },
+        {
+          "symbol": "SUBSCRIPTION_PARTIALLY_CLOSED",
+          "value": 4
+        },
+        {
+          "symbol": "SUBSCRIPTION_CLOSED",
+          "value": 5
+        },
+        {
+          "symbol": "CLIENT_EXTEND",
+          "value": 6
+        },
+        {
+          "symbol": "SHOP_UNBIND_UID",
+          "value": 7
+        },
+        {
+          "symbol": "UNBIND_ALL_UID",
+          "value": 8
+        },
+        {
+          "symbol": "CreateCancelApproval",
+          "value": 9
+        },
+        {
+          "symbol": "ApproveCancelApproval",
+          "value": 10
+        },
+        {
+          "symbol": "RejectCancelApproval",
+          "value": 11
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__ExtendInfo": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "is_unlimited": {
+          "type": "boolean"
+        },
+        "until_time": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "is_unlimited"
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AuthorizationDetail": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "shop_name": {
+          "type": "string"
+        },
+        "shop_id": {
+          "type": "string"
+        },
+        "market": {
+          "type": "string"
+        },
+        "shop": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AuthorizationShop"
+        },
+        "account_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AuthorizationAccount"
+          }
+        }
+      },
+      "required": [
+        "shop_id"
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AuthorizationShop": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "shop_id": {
+          "type": "string"
+        },
+        "shop_name": {
+          "type": "string"
+        },
+        "start_time": {
+          "type": "number"
+        },
+        "end_time": {
+          "type": "number"
+        },
+        "shop_logo": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AuthorizationStatus"
+        },
+        "auth_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AuthorizationType"
+          }
+        }
+      },
+      "required": [
+        "shop_id",
+        "shop_name",
+        "start_time",
+        "end_time",
+        "status"
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AuthorizationStatus": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "AUTHORIZATION_OPEN",
+          "value": 1
+        },
+        {
+          "symbol": "AUTHORIZATION_BANNED",
+          "value": 2
+        },
+        {
+          "symbol": "AUTHORIZATION_UNLINKED",
+          "value": 3
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AuthorizationAccount": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "user_name": {
+          "type": "string"
+        },
+        "uid": {
+          "type": "string"
+        },
+        "start_time": {
+          "type": "number"
+        },
+        "end_time": {
+          "type": "number"
+        },
+        "avatar": {
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AuthorizationStatus"
+        },
+        "role": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__TTUidType"
+        },
+        "auth_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AuthorizationType"
+          }
+        }
+      },
+      "required": [
+        "uid",
+        "start_time",
+        "end_time",
+        "status"
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__TTUidType": {
+      "x-source": "contract-source-19",
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "OFFICIAL",
+          "value": 1
+        },
+        {
+          "symbol": "MARKET",
+          "value": 2
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AccessAuthorization": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "role_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AccessRole"
+          }
+        },
+        "msg_category_type_info_list": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__MsgCategoryTypeInfo"
+          }
+        },
+        "allow_appstore_access": {
+          "type": "boolean"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__AccessRole": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "role_key": {
+          "type": "string"
+        },
+        "desc": {
+          "type": "string"
+        },
+        "create_time": {
+          "type": "string"
+        },
+        "update_time": {
+          "type": "string"
+        },
+        "role_id_str": {
+          "type": "string"
+        },
+        "name_starling_key": {
+          "type": "string"
+        },
+        "desc_starling_key": {
+          "type": "string"
+        },
+        "menu_id_list": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "name_starling_value": {
+          "type": "string"
+        },
+        "desc_starling_value": {
+          "type": "string"
+        },
+        "is_granted": {
+          "type": "boolean"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__MsgCategoryTypeInfo": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "category_type": {
+          "type": "number"
+        },
+        "category_level": {
+          "type": "number"
+        },
+        "is_leaf_node": {
+          "type": "boolean"
+        },
+        "category_name": {
+          "type": "string"
+        },
+        "category_starling_name": {
+          "type": "string"
+        },
+        "category_description": {
+          "type": "string"
+        },
+        "parent_category_type": {
+          "type": "number"
+        },
+        "category_starling_name_value": {
+          "type": "string"
+        },
+        "category_type_str": {
+          "type": "string"
+        },
+        "is_granted": {
+          "type": "boolean"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__DataCompassAuthorization": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "compass_category": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__CompassCategory"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__CompassCategory": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "menu_id": {
+          "type": "number"
+        },
+        "starling": {
+          "type": "string"
+        },
+        "is_granted": {
+          "type": "boolean"
+        },
+        "recommended": {
+          "type": "boolean"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__CompassCategory"
+          }
+        },
+        "subpages": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__CompassCategory"
+          }
+        },
+        "starling_value": {
+          "type": "string"
+        },
+        "menu_key": {
+          "type": "string"
+        },
+        "menu_id_str": {
+          "type": "string"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_data_sign_d_ts__SignSettlementType": {
+      "x-source": "contract-source-21",
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "SignSettlementType_Online",
+          "value": 1
+        },
+        {
+          "symbol": "SignSettlementType_Offline",
+          "value": 2
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_data_sign_d_ts__AccountServiceInfo": {
+      "x-source": "contract-source-21",
+      "type": "object",
+      "properties": {
+        "account_id": {
+          "type": "string"
+        },
+        "account_type": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_data_sign_d_ts__AccountServiceType"
+        },
+        "service_start_time": {
+          "type": "string"
+        },
+        "service_end_time": {
+          "type": "string"
+        },
+        "account_name": {
+          "type": "string"
+        },
+        "account_status": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_data_sign_d_ts__AccountStatus"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_data_sign_d_ts__AccountServiceType": {
+      "x-source": "contract-source-21",
+      "type": "integer",
+      "enum": [
+        1
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "AccountServiceType_TTUID",
+          "value": 1
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_data_sign_d_ts__AccountStatus": {
+      "x-source": "contract-source-21",
+      "type": "integer",
+      "enum": [
+        1,
+        2
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "Active",
+          "value": 1
+        },
+        {
+          "symbol": "Terminated",
+          "value": 2
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__TspFunctionAuthorization": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "ticket_support": {
+          "type": "boolean"
+        },
+        "auth_shop_data": {
+          "type": "boolean"
+        },
+        "auth_account_data": {
+          "type": "boolean"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_data_sign_d_ts__SignExtraData": {
+      "x-source": "contract-source-21",
+      "type": "object",
+      "properties": {
+        "extra_data_key": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_data_sign_d_ts__SignExtraDataKey"
+        },
+        "affiliate_gmv": {
+          "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_data_sign_d_ts__SignExtraDataAffiliateGmv"
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_data_sign_d_ts__SignExtraDataKey": {
+      "x-source": "contract-source-21",
+      "type": "integer",
+      "enum": [
+        1
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "SignAffiliateGmv",
+          "value": 1
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_data_sign_d_ts__SignExtraDataAffiliateGmv": {
+      "x-source": "contract-source-21",
+      "type": "object",
+      "properties": {
+        "affiliate_gmv_type": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/authorization__apps_partner_center_src_api_open_data_sign_d_ts__AffiliateGmvType"
+          }
+        }
+      },
+      "required": []
+    },
+    "authorization__apps_partner_center_src_api_open_data_sign_d_ts__AffiliateGmvType": {
+      "x-source": "contract-source-21",
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "x-business-mapping-status": "unreviewed",
+      "x-protocol-enum": [
+        {
+          "symbol": "AffiliateGmvType_Public",
+          "value": 1
+        },
+        {
+          "symbol": "AffiliateGmvType_Target",
+          "value": 2
+        },
+        {
+          "symbol": "AffiliateGmvType_TAP",
+          "value": 3
+        }
+      ]
+    },
+    "authorization__apps_partner_center_src_api_open_serv_oec_open_partner_center_api_d_ts__TspFunctionAuthorizationConfig": {
+      "x-source": "contract-source-19",
+      "type": "object",
+      "properties": {
+        "need_shop_data_auth": {
+          "type": "boolean"
+        },
+        "need_account_data_auth": {
+          "type": "boolean"
+        },
+        "need_ticket_auth": {
+          "type": "boolean"
+        }
+      },
+      "required": []
+    }
+  },
+  "sources": [
+    {
+      "id": "contract-source-1",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-2",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-3",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-4",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-5",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-6",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-7",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-8",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-9",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-10",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-11",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-12",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-13",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-14",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-15",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-16",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-17",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-18",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-19",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-20",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-21",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    },
+    {
+      "id": "contract-source-22",
+      "note": "Runtime contract included with TTS Open Toolkit."
+    }
+  ]
+}
